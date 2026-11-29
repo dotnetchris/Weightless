@@ -61,12 +61,12 @@
           "decoder": {
             "file": "PracticalImageDecoder.dll",
             "bytes": 6656,
-            "sha256": "1C73230B5FB12C6A691C29F936BCA24A54ED5BC2F8A8EA4878AD606576801A50"
+            "sha256": "D42E6DB7D069C04060A95288E1D3717D146C622470658E09513192C21BC82DDB"
           },
           "bundleDecoder": {
             "file": "PracticalBundleDecoder.dll",
-            "bytes": 5632,
-            "sha256": "B3B42683FBCEF3F340AF7542EE6B755B76B5B474F0AAA1B528166D467A3B9D94"
+            "bytes": 5120,
+            "sha256": "5A87B312A44806437148A19AF6D1A3330A2795636B830A6A4612347684D03FA1"
           },
           "independent": {
             "files": [
@@ -776,20 +776,20 @@
               "percentSaved": 8.87,
               "outcome": "shrank"
             },
-            "commonSharedBytes": 12288,
+            "commonSharedBytes": 11776,
             "addedSharedDecoderBytes": 0,
             "charged": {
-              "baselineBytes": 12491,
-              "candidateBytes": 12473,
+              "baselineBytes": 11979,
+              "candidateBytes": 11961,
               "bytesSaved": 18,
-              "percentSaved": 0.14,
+              "percentSaved": 0.15,
               "outcome": "shrank"
             },
             "sharedVersusStrongestIndependentCharged": {
               "baselineBytes": 187,
-              "candidateBytes": 12473,
-              "bytesSaved": -12286,
-              "percentSaved": -6570.05,
+              "candidateBytes": 11961,
+              "bytesSaved": -11774,
+              "percentSaved": -6296.26,
               "outcome": "grew"
             },
             "callerBehavior": "tested"

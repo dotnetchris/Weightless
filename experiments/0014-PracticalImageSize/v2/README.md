@@ -29,9 +29,9 @@ Both bundles have the same fixed entry order and the same 28 bytes of framing an
 | Bundle comparison | Unshared bytes | Shared bytes | Bytes saved | Percent saved |
 | --- | ---: | ---: | ---: | ---: |
 | Complete bundle files | 203 | 185 | +18 | +8.87% |
-| With both decoders charged once per bundle | 12,491 | 12,473 | +18 | +0.14% |
+| With both decoders charged once per bundle | 11,979 | 11,961 | +18 | +0.15% |
 
-The deployable shared bundle uses **12,473 bytes**, growing by **12,286 bytes** against the 187-byte independent v1 deployment.
+The deployable shared bundle uses **11,961 bytes**, growing by **11,774 bytes** against the 187-byte independent v1 deployment. The bundle reader contributes 5,120 bytes to each bundle deployment.
 
 ## Behavior and counterexamples
 
@@ -56,7 +56,7 @@ With the three canonical programs included, eight images save 28 bytes before de
 
 ## Replay
 
-From the repository root with the .NET 10 SDK, run the experiment. SDK 10.0.401 generated the retained evidence.
+From the repository root with the .NET 10 SDK, run the experiment. SDK 10.0.401 on Windows generated the retained evidence and reproduced all 52 files byte for byte in a second source tree.
 
 ```sh
 dotnet run -c Release --project experiments/0014-PracticalImageSize/v2 -- artifacts/labs
