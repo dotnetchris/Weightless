@@ -1,5 +1,7 @@
 # Complete image size for the practical programs
 
+[Native v2 results](v2/README.md) compare three compact field encodings and a shared checked Add with the strongest v1 files. The v2 replay record and deployable files are retained in [evidence-v2](evidence-v2/).
+
 Does storing each complete v1 program as a separate zlib stream save bytes while preserving its behavior? The baseline is the retained program passed to the v1 decoder. The candidate is the entire file written by the .NET 10 `ZLibStream` encoder at `CompressionLevel.SmallestSize`, including the zlib header and checksum. The same rule applies to every file.
 
 | Program | Baseline bytes | Candidate bytes | Bytes saved | Percent saved | Outcome |
