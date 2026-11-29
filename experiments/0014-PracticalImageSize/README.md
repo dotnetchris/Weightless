@@ -15,6 +15,8 @@ Bytes saved equal baseline minus candidate. The percentage uses the baseline as 
 
 ## Replay
 
+The [practical size handoff](../../docs/PRACTICAL-SIZE-HANDOFF.md) uses these measurements and Roslyn's view of the C# methods to propose three native encoding experiments.
+
 Run from the repository root with the .NET 10 SDK. The retained candidate images were generated with SDK 10.0.401.
 
 ```sh
