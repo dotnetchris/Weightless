@@ -95,7 +95,9 @@ internal static class MilestoneAccounting
         var coverageComplete = findings.All(finding => finding.Kind != Shortfall.Coverage);
 
         // The ratio is decided only over a complete collection. Dropping a program cannot be allowed to rescue it.
-        if (coverageComplete && checked(RequiredRatio * charged) > baseline)
+        // For nonnegative integers, baseline >= 10 × charged exactly when charged <= floor(baseline / 10).
+        // Dividing the baseline gives the same verdict without overflowing near long.MaxValue.
+        if (coverageComplete && charged > baseline / RequiredRatio)
             findings.Add(new(Shortfall.Ratio, collection.Name,
                 $"Charged {charged} B ({programBytes} B programs + {shared} B shared) exceeds the {baseline / RequiredRatio} B budget for {baseline} B of baseline."));
 

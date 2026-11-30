@@ -29,11 +29,21 @@ Case("four-byte vocabulary passes at the boundary", () =>
         ?? ExpectFindings(result);
 });
 
-// 3. The way to charge a vocabulary twice is to list it twice. The rule rejects the collection instead of guessing.
+// 3. Every shared cost is charged, not only the vocabulary. A separate 1-byte decoder extension takes case 2 to 41 bytes.
+//    Charging only the first shared cost would report 40 and pass.
+Case("second shared cost is charged", () =>
+{
+    var result = MilestoneAccounting.Evaluate(new Collection("decoder-extension", [Ledger(), Receipt()],
+        [Vocabulary(4), new SharedCost("decoder-extension", 1)]));
+    return Expect(result, passed: false, baseline: 400, programs: 36, shared: 5, charged: 41, budget: 40, ratio: 400m / 41m)
+        ?? ExpectFindings(result, (Shortfall.Ratio, "decoder-extension"));
+});
+
+// 4. The way to charge a vocabulary twice is to list it twice. The rule rejects the collection instead of guessing.
 Case("a shared cost listed twice is rejected", () => ExpectThrows<ArgumentException>(() =>
     MilestoneAccounting.Evaluate(new Collection("listed-twice", [Ledger(), Receipt()], [Vocabulary(4), Vocabulary(4)]))));
 
-// 4. Full coverage: an unrepresented program fails the collection. Dropping it would leave case 2, which passes.
+// 5. Full coverage: an unrepresented program fails the collection. Dropping it would leave case 2, which passes.
 //    The ratio is withheld so the represented subset cannot be published as the collection's result.
 Case("unrepresented program fails the collection", () =>
 {
@@ -43,7 +53,7 @@ Case("unrepresented program fails the collection", () =>
         ?? ExpectFindings(result, (Shortfall.Coverage, "reconcile"));
 });
 
-// 5. Counted fallback: the stored 100-byte image and its 1-byte routing tag both enter the total.
+// 6. Counted fallback: the stored 100-byte image and its 1-byte routing tag both enter the total.
 //    Dropping the program would report 40 and pass. Omitting the framing would report 140.
 Case("fallback bytes and framing are charged", () =>
 {
@@ -53,7 +63,7 @@ Case("fallback bytes and framing are charged", () =>
         ?? ExpectFindings(result, (Shortfall.Ratio, "fallback"));
 });
 
-// 6. A fallback is allowed. When the encoded programs compress well enough, the collection passes with it counted.
+// 7. A fallback is allowed. When the encoded programs compress well enough, the collection passes with it counted.
 Case("collection can pass with a counted fallback", () =>
 {
     var hard = new HeldOutProgram("reconcile", 100, new Fallback(ImageBytes: 100, FramingBytes: 1), ObservationsMatch: true);
@@ -62,7 +72,7 @@ Case("collection can pass with a counted fallback", () =>
         ?? ExpectFindings(result);
 });
 
-// 7. Size alone does not pass. The boundary collection from case 2 fails when one program's observations differ.
+// 8. Size alone does not pass. The boundary collection from case 2 fails when one program's observations differ.
 Case("behavior mismatch fails a collection within budget", () =>
 {
     var result = MilestoneAccounting.Evaluate(Of("behavior", 4, Ledger(), Receipt(matches: false)));
@@ -70,7 +80,30 @@ Case("behavior mismatch fails a collection within budget", () =>
         ?? ExpectFindings(result, (Shortfall.Behavior, "receipt"));
 });
 
-// 8. Malformed inputs are errors, not results.
+// 9. Valid totals near long.MaxValue (9,223,372,036,854,775,807). The budget is 922,337,203,685,477,580 bytes.
+//    One byte over must be a ratio failure. Multiplying the charged total by 10 overflows here instead.
+Case("one byte over budget at long.MaxValue", () =>
+{
+    var large = new HeldOutProgram("large", long.MaxValue, new Encoded(922_337_203_685_477_581), ObservationsMatch: true);
+    var result = MilestoneAccounting.Evaluate(new Collection("max-over", [large], []));
+    return Expect(result, passed: false, baseline: long.MaxValue, programs: 922_337_203_685_477_581, shared: 0,
+            charged: 922_337_203_685_477_581, budget: 922_337_203_685_477_580,
+            ratio: 9_223_372_036_854_775_807m / 922_337_203_685_477_581m, count: 1)
+        ?? ExpectFindings(result, (Shortfall.Ratio, "max-over"));
+});
+
+// 10. Exactly at that budget passes. This catches rounding the budget the wrong way.
+Case("exactly at budget at long.MaxValue", () =>
+{
+    var large = new HeldOutProgram("large", long.MaxValue, new Encoded(922_337_203_685_477_580), ObservationsMatch: true);
+    var result = MilestoneAccounting.Evaluate(new Collection("max-at", [large], []));
+    return Expect(result, passed: true, baseline: long.MaxValue, programs: 922_337_203_685_477_580, shared: 0,
+            charged: 922_337_203_685_477_580, budget: 922_337_203_685_477_580,
+            ratio: 9_223_372_036_854_775_807m / 922_337_203_685_477_580m, count: 1)
+        ?? ExpectFindings(result);
+});
+
+// 11. Malformed inputs are errors, not results.
 Case("empty collection is rejected", () => ExpectThrows<ArgumentException>(() =>
     MilestoneAccounting.Evaluate(new Collection("empty", [], [Vocabulary(4)]))));
 Case("duplicate program is rejected", () => ExpectThrows<ArgumentException>(() =>
