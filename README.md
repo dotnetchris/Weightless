@@ -36,6 +36,8 @@ Encoding each complete v1 file as a separate zlib stream **saved 37 bytes on the
 
 ## What works today
 
+The smallest tested deployment of the three inventory components uses **187 bytes** on the common host. It keeps the guard and history raw and compresses the map, saving **37 bytes (16.52%)** against all-raw v1. Native v2 shrank the three images further to **175 bytes**, and shipping its decoder brought the total to **6,831 bytes**. [Experiment settlement](docs/PRACTICAL-SIZE-HANDOFF.md#settlement-at-db5766a)
+
 The inventory experiment connects three decoded programs in C#. With quantities `8 + 2`, threshold `3` and deltas `[3, 0, -2]`, the guarded sum feeds the mapping and the mapped stock quantity feeds the history. Swapping the two getter IDs changes **two bytes** in the map. The row changes from `(10, 3)` to `(3, 10)` and the same history program returns **`4` instead of `11`**. [Executable workflow and observations](experiments/0013-ProductSettlement/evidence-v1/result.json)
 
 | Completed work | Result so far |

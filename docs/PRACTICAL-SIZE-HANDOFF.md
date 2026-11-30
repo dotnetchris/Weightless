@@ -1,5 +1,20 @@
 # Agent handoff for reducing the practical program images
 
+## Settlement at `db5766a`
+
+**Keep 187 bytes as the deployment baseline for these three programs.** On the experiment's common .NET 10 host, the existing header dispatch can load a raw guard (39 B), zlib map (117 B) and raw history (31 B). Selecting those files at build time saved 37 B (16.52%) against all-raw v1 and 5 B against all-zlib v1, with zero added decoder or manifest bytes. A fresh Release replay reproduced all 52 evidence files byte for byte. All 575 wire, behavior and control checks passed. [Measurements and host contract](../experiments/0014-PracticalImageSize/evidence-v2/result.json)
+
+| Question | Measured result | What it settles |
+| --- | --- | --- |
+| Did the three field changes work? | Guard 39 → 33 B, map 117 → 114 B, history 31 → 28 B. All three predictions held. | Smaller signed bounds, a shared name prefix and signature-derived slots saved 12 B (6.42%) against the mixed baseline. The recovered programs preserved the first rejected argument, the first setter's write on failure, and the first append on late overflow. |
+| Did they reduce deployment size? | 175 B of files + 6,656 B for one decoder = 6,831 B, up 6,644 B from 187 B. | The three images leave an 11 B maximum budget for additional shared material to achieve a strict saving. The measured DLL exceeds it. |
+| Does sharing the checked Add help? | With identical indexing and readers, sharing one 18 B body reduced the fully charged bundle from 11,979 to 11,961 B. | This is a real 18 B deployment saving **within the bundle format**. Against independent compact files, 28 B of bundle framing exceeds the 18 B recovered, even before charging the bundle reader. |
+| Will more two-guard programs pay for the decoder? | Four of five additional images shrank. The program with two extreme bounds grew 2 B. Across all eight, files saved 28 B and the charged deployment grew 6,628 B. | Each further two-guard program can save at most 6 B with this field change. Even at that rate, a positive total requires at least 1,105 **further distinct programs**. Actual break-even remains unmeasured. |
+
+**Implication for the next experiment.** Use the smallest runnable representation already supported by the host for each program. For this map, zlib already captured 37 of the 40 bytes the native codec saved over raw. For a new vocabulary entry, budget its decoder from the remaining savings against that stronger baseline. A useful next comparison would measure the incremental shipped bytes of adding reusable decoding operations to a common host, with equivalent Release builds on both sides. The current DLL size measures one implementation and packaging choice. The tenfold target still requires a frozen vocabulary and held-out programs. [V2 report and replay](../experiments/0014-PracticalImageSize/v2/README.md) · [Evaluation rules](../GOALS.md#how-we-will-recognize-tenfold-compaction)
+
+## Original brief
+
 **Start with the guard bounds.** Two small constants account for eight bytes in the 39-byte guard image. Changing one field encoding gives a six-byte prediction that an agent can test without changing the guard contract. Then try the repeated receiver names in the map and the typed argument slots in the history program. Each proposal below can be tested independently.
 
 ## Establish the baseline
