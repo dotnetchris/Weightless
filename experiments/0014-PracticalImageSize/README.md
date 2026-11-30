@@ -1,5 +1,7 @@
 # Complete image size for the practical programs
 
+[Native v2 results](v2/README.md) compare three compact field encodings and a shared checked Add with the strongest v1 files. The v2 replay record and deployable files are retained in [evidence-v2](evidence-v2/).
+
 Does storing each complete v1 program as a separate zlib stream save bytes while preserving its behavior? The baseline is the retained program passed to the v1 decoder. The candidate is the entire file written by the .NET 10 `ZLibStream` encoder at `CompressionLevel.SmallestSize`, including the zlib header and checksum. The same rule applies to every file.
 
 | Program | Baseline bytes | Candidate bytes | Bytes saved | Percent saved | Outcome |
@@ -14,6 +16,8 @@ Bytes saved equal baseline minus candidate. The percentage uses the baseline as 
 **Behavior verdict: tested.** The replay reopens all ten candidate streams, including the alternate programs, and checks the recovered bytes against their v1 files. It runs the seven inventory cases and seven controls on each representation. Reversing the mapped assignments changes the row visible after the second setter rejects its value. Delaying history appends loses the first successful write on late overflow. Both encodings reproduce these distinctions. [Inventory oracle and controls](../0013-ProductSettlement/v1/InventoryWorkflow.cs)
 
 ## Replay
+
+The [practical size handoff](../../docs/PRACTICAL-SIZE-HANDOFF.md) uses these measurements and Roslyn's view of the C# methods to propose three native encoding experiments.
 
 Run from the repository root with the .NET 10 SDK. The retained candidate images were generated with SDK 10.0.401.
 

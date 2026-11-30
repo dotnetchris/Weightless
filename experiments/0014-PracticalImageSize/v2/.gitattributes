@@ -1,0 +1,3 @@
+# The replay record carries the decoder binaries' hashes.
+decoder/*.cs text eol=lf
+bundle/*.cs text eol=lf

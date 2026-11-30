@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <Import Project="../../0006-Settlement/support-v1/LabRoute.props" />
+  <PropertyGroup>
+    <BuildInParallel>false</BuildInParallel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Remove="decoder/**/*.cs;bundle/**/*.cs" />
+    <Compile Include="../../0010-AddInputGuards/v1/GuardCodec.cs;../../0010-AddInputGuards/v1/GuardBinding.cs;../../0010-AddInputGuards/reference/GuardedAdd.cs" />
+    <Compile Include="../../0011-PropertyMapping/v1/MappingCodec.cs;../../0011-PropertyMapping/reference/StockMapping.cs" />
+    <Compile Include="../../0012-BalanceHistory/v1/HistoryCodec.cs;../../0012-BalanceHistory/reference/BalanceHistory.cs" />
+    <Compile Include="../../0013-ProductSettlement/v1/InventoryWorkflow.cs" />
+    <Reference Include="Microsoft.CodeAnalysis" HintPath="$(MSBuildSDKsPath)/../Roslyn/bincore/Microsoft.CodeAnalysis.dll" />
+    <Reference Include="Microsoft.CodeAnalysis.CSharp" HintPath="$(MSBuildSDKsPath)/../Roslyn/bincore/Microsoft.CodeAnalysis.CSharp.dll" />
+    <ProjectReference Include="decoder/PracticalImageDecoder.csproj;bundle/PracticalBundleDecoder.csproj" />
+  </ItemGroup>
+</Project>
