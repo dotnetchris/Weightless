@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-@@csp@@'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What survives a rewrite? · Weightless 0001–0005</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#172e32;--teal:#00685c;--red:#a5361d;--rule:#c8cec4;--paper:#faf9f3}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.55 system-ui,sans-serif}
+main,nav{width:min(1080px,92%);margin:auto}
+nav,header,.pair,.tools{display:flex;align-items:center;gap:1em;flex-wrap:wrap}
+nav{border-bottom:2px solid;padding:18px 0;font-size:14px}
+nav strong{margin-right:auto;font-size:18px;letter-spacing:-.04em}
+header{padding:56px 0 38px;justify-content:space-between}
+header div{flex:1 1 470px}
+aside{border-left:3px solid var(--teal);padding-left:22px;flex:1 1 230px;max-width:330px}
+h1,h2{font:normal clamp(2.9rem,6.5vw,5.4rem)/1 Georgia,serif;letter-spacing:-.048em;margin:.25em 0}
+h2{font-size:clamp(2rem,4vw,3.3rem)}
+h3{font-size:1.15em;margin:0}
+label,small,th,code,pre,.tag{font:14px/1.5 Consolas,monospace;overflow-wrap:anywhere}
+.tag,small,th{color:var(--teal);font-weight:bold;letter-spacing:.06em;text-transform:uppercase;font-size:12px}
+.bad{color:var(--red)}
+p{max-width:72ch;margin:.8em 0}
+section,article,footer{border-top:1px solid var(--rule);padding:32px 0;min-width:0}
+.pair{align-items:stretch;gap:4%}
+article{flex:1 1 350px}
+a,button{color:var(--teal);text-underline-offset:4px}
+button,input,select{font:inherit;padding:.45em .7em;border:1px solid var(--teal);background:transparent;border-radius:4px;max-width:100%}
+button{cursor:pointer;font-size:14px;font-weight:600}
+button:hover,button[aria-pressed=true],.solid{background:var(--teal);color:white}
+table{border-collapse:collapse;width:100%;font-size:15px;font-variant-numeric:tabular-nums}
+td,th{text-align:left;border-bottom:1px solid var(--rule);padding:10px 10px 10px 0}
+.scroll{overflow:auto;margin:18px 0}
+pre{white-space:pre-wrap;overflow:auto;max-height:55vh;padding:16px;background:#e9eee8}
+meter{width:100%;min-width:70px;height:21px;accent-color:var(--teal)}
+#tree{max-height:390px;overflow:auto}
+#tree button{display:block;text-align:left;width:100%;border:none;font:13px/1.6 Consolas,monospace;overflow-wrap:anywhere}
+.browser{display:grid;grid-template-columns:36% minmax(0,1fr);gap:3%;margin:20px 0}
+summary{cursor:pointer;color:var(--teal)}
+#filename{overflow-wrap:anywhere}
+@media(max-width:720px){.browser{display:block}#tree{max-height:155px;margin-bottom:20px}header{padding:26px 0}nav{gap:10px}aside{max-width:none}body{font-size:16px}}
+</style>
+</head>
+<body>
+<nav><strong>Weightless / Field notes</strong><a href="#addition">Arithmetic</a><a href="#effects">Effects</a><a href="#sizes">Sizes</a><a href="#guard">Proof</a><a href="#files">Evidence ↓</a></nav>
+<main>
+<header>
+<div><span class="tag">Experiments 0001–0005 &nbsp; / &nbsp; Retained series 01</span>
+<h1>What survives<br>a rewrite?</h1>
+<p>Moving one unit between operands can turn a valid sum into an exception. Follow the two inputs that broke the rewrite, then see how a guard changes the outcome.</p></div>
+<aside><small>From the original record</small><p><b>2 counterexamples</b> to checked transfer</p><p><b>62 comparisons</b> with compiled C# across six fixtures and two codecs</p><p><b>1 guarded rule</b> proved for pure values or overflow in Lean</p><a href="#provenance">Inspect the source revision →</a></aside>
+</header>
+<noscript>Read the findings below. To recover the files without scripts, open the HTML as text, base64-decode the contents of weightless-payload and open the resulting ZIP. Compare its SHA-256 with a trusted external record.</noscript>
+<section id="addition">
+<span class="tag bad">0001 &nbsp; / &nbsp; Addition · Refuted</span>
+<h2>Same total, different failure</h2>
+<p>Compare <code>a + b</code> with <code>(a + k) + (b − k)</code>. When <code>a</code> is already at the upper limit, adding one fails before the subtraction can compensate. At the lower limit, subtracting one from <code>b</code> fails instead.</p>
+<div class="tools"><label for="policy">Overflow policy</label><select id="policy"><option value="checkedI32">Checked</option><option value="wrappingI32">Wrapping</option></select></div>
+<div class="scroll"><table><thead><tr><th>Recorded case</th><th>a</th><th>b</th><th>k</th><th>Original</th><th>Transfer</th></tr></thead><tbody id="witnesses"></tbody></table></div>
+<p>Wrapping agreed on all four inputs. A separate replay of the two original 19-byte Add graphs matched eight observations. That replay tests the codec, leaving the rewrite refuted.</p>
+<button data-file="checked-transfer-v1.json">Transfer observations</button> <button data-file="comparison.json">Baseline replay</button>
+</section>
+<div class="pair" id="effects">
+<article><span class="tag">0002 &nbsp; / &nbsp; Hello World · Tested</span><h2>One write</h2>
+<p>Roslyn bound the call to <code>Console.WriteLine</code>. Both 31-byte programs produced one write on Windows. The line ending is part of the observation.</p>
+<pre id="hello"></pre><button data-file="HelloWorld.cs">C# seed</button> <button data-file="verification.json">Both codecs</button></article>
+<article><span class="tag">0003 &nbsp; / &nbsp; Buffer · Tested</span><h2>A write survives</h2>
+<p>The hand-built graph stored 99 before a load failed. Compare that fault with a failed store. The caller can tell them apart by inspecting the array.</p>
+<label for="case">Baseline case </label><select id="case"></select><pre id="trace"></pre>
+<button data-file="BufferSeed.cs">C# oracle</button> <button data-file="verification.json">All observations</button></article>
+</div>
+<section id="sizes"><span class="tag">0004 &nbsp; / &nbsp; Typed context · Tested</span>
+<h2>One byte per Add</h2>
+<p>When both operands are Int32, the decoder can infer the result type. The 64-Add chain falls from 334 to 270 bytes. Packed Add with a nonnegative result check fits in the same 19 bytes as plain baseline Add.</p>
+<div class="scroll"><table><thead><tr><th>Fixture</th><th>Baseline (B)</th><th>Packed (B)</th><th>Saved (B)</th><th>Reduction</th><th>0 – 20%</th></tr></thead><tbody id="sizesTable"></tbody></table></div>
+<p>All 12 graph and byte comparisons passed. Both decoders rejected eight malformed inputs each. Timing ranges overlap, so these measurements leave execution speed unresolved.</p>
+<button data-file="report.md">Retained report</button> <button data-file="timings.json">Timing samples</button> <button data-file="GRAPH-FORMAT-V1.md">Wire format</button>
+</section>
+<section id="guard"><span class="tag">0005 &nbsp; / &nbsp; Guarded addition · C# tested · Model proved</span>
+<h2>Check both intermediates first</h2>
+<p>Compute the two intermediate values in a wider type. Transfer only when both fit in Int32. Otherwise use the original sum. Both witnesses from <a href="#addition">0001</a> take the fallback.</p>
+<div class="scroll"><table><thead><tr><th>Probe</th><th>Widened left</th><th>Widened right</th><th>Route</th><th>Result</th></tr></thead><tbody id="probes"></tbody></table></div>
+<p>Of 1,331 grid cases, 773 passed the guard. In 110 of those, the final sum still overflowed. The Lean theorem covers pure operands and observes a value or overflow. It says nothing about the source location of an exception.</p>
+<button data-file="guard-v1.json">C# grid</button> <button data-file="CheckedTransfer.lean">Lean proof</button> <button data-file="lean-check.txt">Checker output</button>
+<details><summary>Trace the five recorded relationships</summary><div id="relations"></div></details>
+</section>
+<section id="provenance"><span class="tag">Provenance &nbsp; / &nbsp; Frozen inputs</span>
+<h2>Which source was measured?</h2>
+<p>The benchmark ran with uncommitted changes. The later publication matches its 17-file source fingerprint. That match covers the measured source set only. The original process IDs, samples and environment remain in the archive.</p>
+<pre id="host"></pre>
+<p>Publication revision<br><code>@@revision@@</code></p>
+<p>Snapshot SHA-256<br><code>@@snapshot@@</code></p>
+<p>Archive SHA-256<br><code>@@digest@@</code></p>
+<p>Offline viewing includes the complete declared tree. Replay requires external .NET SDK 10.0.401 and Lean 4.8.0. Compare hashes outside this document before trusting its contents.</p>
+<button data-file="provenance.json">Bindings and seed hashes</button> <button data-file="manifest.json">Archive manifest</button>
+</section>
+<section id="files"><span class="tag">Evidence &nbsp; / &nbsp; 50 original files + manifest</span><h2>Inspect the record</h2>
+<div class="tools"><input id="search" type="search" aria-label="Filter paths" placeholder="Filter by file path"><button id="zip" class="solid">Download ZIP</button><span id="count" aria-live="polite"></span></div>
+<div class="browser"><div id="tree"></div><div><h3 id="filename" tabindex="-1"></h3><p><code id="identity"></code></p><button id="save">Download file</button><pre id="source" tabindex="0"></pre></div></div>
+</section>
+<footer>Weightless · Initial experiments · Read the archived <button data-file="LICENSE">MIT license</button></footer>
+</main>
+<script id="weightless-envelope" type="application/json">@@envelope@@</script>
+<script id="weightless-payload" type="application/octet-stream">@@payload@@</script>
+<script>@@script@@</script>
+</body>
+</html>

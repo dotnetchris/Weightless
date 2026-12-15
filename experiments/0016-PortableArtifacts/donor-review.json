@@ -1,0 +1,38 @@
+{
+  "repository": "https://github.com/nexu-io/openmotion",
+  "branch": "legacy",
+  "commit": "975fb3bcb98f1777781fb4c738902d36e32c8c46",
+  "rootLicense": "Apache-2.0",
+  "rootNoticeFound": false,
+  "imports": [],
+  "review": [
+    {
+      "path": "cli/src/prompt-assemble.ts",
+      "decision": "Keep content-driven section choice. Reject remote fonts, Tailwind CDN and third-party script loading."
+    },
+    {
+      "path": "next/src/lib/templates/skills/experiment-readout/SKILL.md",
+      "decision": "Use the experiment question, comparator, evidence and decision sequence. Give counterexamples and proof assumptions their own fields."
+    },
+    {
+      "path": "next/src/lib/templates/skills/dashboard/SKILL.md",
+      "decision": "Use an overview with drill-down. Prefer accessible tables with native meters for this small corpus."
+    },
+    {
+      "path": "next/src/lib/export/download.ts",
+      "decision": "Implement user-initiated Blob downloads of preserved bytes with stable names."
+    },
+    {
+      "path": "next/src/lib/export/markdown-roundtrip.ts",
+      "decision": "Reject reconstruction from rendered markup. Preserve original Markdown and binary files."
+    },
+    {
+      "path": "next/src/components/preview-pane.tsx",
+      "decision": "Reject application iframe and same-origin script privileges. Use an offline document and a separate trusted host."
+    },
+    {
+      "path": "e2e/ui/export-menu.test.ts",
+      "decision": "Test downloaded bytes and preview behavior against the actual generated file. No application test fixtures imported."
+    }
+  ]
+}

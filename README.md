@@ -6,6 +6,8 @@ The long-term aim is to let a person specify behavior while leaving more impleme
 
 New to the repository? Replay the inventory experiment from the [agent quickstart](AGENTS.md). External contributors can propose improvements as new experiments through the [pull-request workflow](CONTRIBUTING.md).
 
+Explore [the first five experiments offline](experiments/0016-PortableArtifacts/README.md). The single HTML file lets you compare the two overflow witnesses, inspect caller-visible writes and recover the original sources and evidence. [Portable artifact implementation handoff](docs/EXPERIMENT-ARTIFACT-HANDOFF.md)
+
 ## Measured changes in encoded size
 
 | Fixture | Encoding change | Complete image size | Reduction |
