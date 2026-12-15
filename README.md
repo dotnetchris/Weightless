@@ -6,7 +6,7 @@ The long-term aim is to let a person specify behavior while leaving more impleme
 
 New to the repository? Replay the inventory experiment from the [agent quickstart](AGENTS.md). External contributors can propose improvements as new experiments through the [pull-request workflow](CONTRIBUTING.md).
 
-Explore [the first five experiments offline](experiments/0016-PortableArtifacts/README.md). The single HTML file lets you compare the two overflow witnesses, inspect caller-visible writes and recover the original sources and evidence. [Portable artifact implementation handoff](docs/EXPERIMENT-ARTIFACT-HANDOFF.md)
+Download [all 16 retained experiments as one interactive HTML file](experiments/0016-PortableArtifacts/evidence-v2/all-experiments.html) and open it offline. Compare counterexamples, caller-visible writes and encoded sizes, then inspect or recover the original evidence. The [first five experiments](experiments/0016-PortableArtifacts/evidence-v2/initial-experiments.html) also have an edition tied to the original benchmark source. After each replay, post-tabulate the results in HTML Anything so readers can compare observations and draw their own conclusions. [Publication workflow](docs/EXPERIMENT-PUBLICATION.md)
 
 ## Measured changes in encoded size
 

@@ -14,6 +14,10 @@ Expect `product-settlement/v1 tested (checks passed)`. Compare the generated `ar
 
 For an open investigation, the practical handoff gives independent starting points for two-sided guards, optional property updates, and importing a balance-history loop. Pick the brief that fits the task. Each has a parent version and a case that can defeat its prediction. External contributions add experiments through pull requests. Preserve earlier work and offer improvements as new comparisons. [Lab briefs](docs/PRACTICAL-LAB-HANDOFF.md#independent-v2-handoff) · [Contribution workflow](CONTRIBUTING.md)
 
+## Post-tabulate experiment results
+
+After each replay, retain the original outputs and post-tabulate the results into an offline HTML Anything publication for human comparison and inference. Put decisive inputs, expected and actual observations, faults and caller-visible state side by side. Show counterexamples, negative controls, proof assumptions and size accounting when relevant. Link each readout to retained evidence and verify the publication before sharing it. [Publication and recovery workflow](docs/EXPERIMENT-PUBLICATION.md)
+
 ## Session context and privacy
 
 The clone contains enough public context to do the work. When choosing between a first-run introduction and a shorter continuation, an agent may query one optional repository-local Git preference.

@@ -1,0 +1,510 @@
+{
+  "version": 1,
+  "title": "What survives a rewrite?",
+  "synthesis": {
+    "provider": "OpenAI",
+    "settings": "Codex authored this structured plan from the retained experiment records during implementation.",
+    "coverage": "The five original benchmark experiments."
+  },
+  "sections": [
+    {
+      "chapter": "0001",
+      "title": "Two ways to overflow during transfer",
+      "interpretation": "Both intermediate-overflow witnesses fail in checked arithmetic while the unchanged sums return Int32 endpoints. All four wrapping comparisons agree. The separate 19-byte baseline images matched all eight saved observations. A successful codec round trip leaves the checked rewrite refuted.",
+      "evidence": [
+        {
+          "path": "experiments/0001-Addition/checked-transfer-v1.json"
+        },
+        {
+          "path": "experiments/0001-Addition/baseline-v1/comparison.json"
+        }
+      ],
+      "readouts": [
+        {
+          "title": "Checked arithmetic",
+          "evidence": {
+            "path": "experiments/0001-Addition/checked-transfer-v1.json",
+            "pointer": "/observations"
+          },
+          "columns": [
+            {
+              "label": "Case",
+              "pointer": "/name"
+            },
+            {
+              "label": "a",
+              "pointer": "/a"
+            },
+            {
+              "label": "b",
+              "pointer": "/b"
+            },
+            {
+              "label": "k",
+              "pointer": "/k"
+            },
+            {
+              "label": "Original value",
+              "pointer": "/checkedI32/original/value"
+            },
+            {
+              "label": "Original exception",
+              "pointer": "/checkedI32/original/exceptionType"
+            },
+            {
+              "label": "Transfer value",
+              "pointer": "/checkedI32/candidate/value"
+            },
+            {
+              "label": "Transfer exception",
+              "pointer": "/checkedI32/candidate/exceptionType"
+            }
+          ]
+        },
+        {
+          "title": "Wrapping arithmetic",
+          "evidence": {
+            "path": "experiments/0001-Addition/checked-transfer-v1.json",
+            "pointer": "/observations"
+          },
+          "columns": [
+            {
+              "label": "Case",
+              "pointer": "/name"
+            },
+            {
+              "label": "a",
+              "pointer": "/a"
+            },
+            {
+              "label": "b",
+              "pointer": "/b"
+            },
+            {
+              "label": "k",
+              "pointer": "/k"
+            },
+            {
+              "label": "Original",
+              "pointer": "/wrappingI32/original"
+            },
+            {
+              "label": "Transfer",
+              "pointer": "/wrappingI32/candidate"
+            }
+          ]
+        },
+        {
+          "title": "Original codec replay",
+          "evidence": {
+            "path": "experiments/0001-Addition/baseline-v1/comparison.json",
+            "pointer": "/comparisons"
+          },
+          "columns": [
+            {
+              "label": "Policy",
+              "pointer": "/overflow"
+            },
+            {
+              "label": "Complete bytes",
+              "pointer": "/bytes"
+            },
+            {
+              "label": "Deterministic",
+              "pointer": "/deterministic"
+            }
+          ]
+        },
+        {
+          "title": "Baseline wrapping observations",
+          "evidence": {
+            "path": "experiments/0001-Addition/baseline-v1/comparison.json",
+            "pointer": "/comparisons/0/cases"
+          },
+          "columns": [
+            {
+              "label": "Case",
+              "pointer": "/name"
+            },
+            {
+              "label": "Expected value",
+              "pointer": "/expected/value"
+            },
+            {
+              "label": "Actual value",
+              "pointer": "/actual/value"
+            },
+            {
+              "label": "Matched",
+              "pointer": "/matches"
+            }
+          ]
+        },
+        {
+          "title": "Baseline checked observations",
+          "evidence": {
+            "path": "experiments/0001-Addition/baseline-v1/comparison.json",
+            "pointer": "/comparisons/1/cases"
+          },
+          "columns": [
+            {
+              "label": "Case",
+              "pointer": "/name"
+            },
+            {
+              "label": "Expected value",
+              "pointer": "/expected/value"
+            },
+            {
+              "label": "Actual value",
+              "pointer": "/actual/value"
+            },
+            {
+              "label": "Matched",
+              "pointer": "/matches"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "chapter": "0002",
+      "title": "One write, including its line ending",
+      "interpretation": "Roslyn bound Console.WriteLine from the C# seed. Both encodings use 31 bytes and record a single stdout write. The retained Windows CRLF belongs to this run. A replay on an LF platform supplies a separate observation.",
+      "evidence": [
+        {
+          "path": "experiments/0002-HelloWorld/HelloWorld.cs"
+        },
+        {
+          "path": "experiments/0004-TypedContext/evidence-v1/provenance.json"
+        },
+        {
+          "path": "experiments/0004-TypedContext/evidence-v1/verification.json",
+          "pointer": "/rows/6"
+        },
+        {
+          "path": "experiments/0004-TypedContext/evidence-v1/verification.json",
+          "pointer": "/rows/7"
+        }
+      ],
+      "readouts": [
+        {
+          "title": "Baseline stdout",
+          "evidence": {
+            "path": "experiments/0004-TypedContext/evidence-v1/verification.json",
+            "pointer": "/rows/6/observations"
+          },
+          "columns": [
+            {
+              "label": "Case",
+              "pointer": "/case"
+            },
+            {
+              "label": "Output",
+              "pointer": "/actual/output"
+            },
+            {
+              "label": "Effects",
+              "pointer": "/actual/effects"
+            }
+          ]
+        },
+        {
+          "title": "Packed stdout",
+          "evidence": {
+            "path": "experiments/0004-TypedContext/evidence-v1/verification.json",
+            "pointer": "/rows/7/observations"
+          },
+          "columns": [
+            {
+              "label": "Case",
+              "pointer": "/case"
+            },
+            {
+              "label": "Output",
+              "pointer": "/actual/output"
+            },
+            {
+              "label": "Effects",
+              "pointer": "/actual/effects"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "chapter": "0003",
+      "title": "The same exception can leave a different buffer",
+      "interpretation": "A hand-built graph matched C# on six cases under each codec. With a load failure after a store, the caller sees [10, 99, 30]. When the store fails, the caller sees [10, 20, 30]. Compare final buffers and the write trace alongside the exception.",
+      "evidence": [
+        {
+          "path": "experiments/0003-Buffer/BufferSeed.cs"
+        },
+        {
+          "path": "experiments/0004-TypedContext/evidence-v1/verification.json",
+          "pointer": "/rows/8"
+        },
+        {
+          "path": "experiments/0004-TypedContext/evidence-v1/verification.json",
+          "pointer": "/rows/9"
+        }
+      ],
+      "readouts": [
+        {
+          "title": "Six baseline observations",
+          "evidence": {
+            "path": "experiments/0004-TypedContext/evidence-v1/verification.json",
+            "pointer": "/rows/8/observations"
+          },
+          "columns": [
+            {
+              "label": "Case",
+              "pointer": "/case"
+            },
+            {
+              "label": "Result",
+              "pointer": "/actual/value"
+            },
+            {
+              "label": "Exception",
+              "pointer": "/actual/exceptionType"
+            },
+            {
+              "label": "Buffers after",
+              "pointer": "/actual/buffers"
+            },
+            {
+              "label": "Effects",
+              "pointer": "/actual/effects"
+            }
+          ]
+        },
+        {
+          "title": "Six packed observations",
+          "evidence": {
+            "path": "experiments/0004-TypedContext/evidence-v1/verification.json",
+            "pointer": "/rows/9/observations"
+          },
+          "columns": [
+            {
+              "label": "Case",
+              "pointer": "/case"
+            },
+            {
+              "label": "Result",
+              "pointer": "/actual/value"
+            },
+            {
+              "label": "Exception",
+              "pointer": "/actual/exceptionType"
+            },
+            {
+              "label": "Buffers after",
+              "pointer": "/actual/buffers"
+            },
+            {
+              "label": "Effects",
+              "pointer": "/actual/effects"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "chapter": "0004",
+      "title": "Type inference saves 64 bytes across 64 Adds",
+      "interpretation": "All 12 images passed 62 observations. Each decoder rejected eight malformed inputs. The chain shrinks from 334 to 270 bytes. Baseline plain and packed constrained Add both use 19 bytes, yet differ on (−1, 0). The archived timing samples carry their original dirty base; overlapping ranges leave a speed benefit unresolved.",
+      "evidence": [
+        {
+          "path": "experiments/0004-TypedContext/evidence-v1/verification.json"
+        },
+        {
+          "path": "experiments/0004-TypedContext/evidence-v1/verification.json",
+          "pointer": "/contracts"
+        },
+        {
+          "path": "experiments/0004-TypedContext/evidence-v1/report.md"
+        },
+        {
+          "path": "experiments/0004-TypedContext/evidence-v1/timings.json"
+        },
+        {
+          "path": "experiments/0004-TypedContext/evidence-v1/timings.json",
+          "pointer": "/metadata"
+        },
+        {
+          "path": "experiments/0004-TypedContext/evidence-v1/provenance.json"
+        }
+      ],
+      "readouts": [
+        {
+          "title": "Complete program image sizes",
+          "evidence": {
+            "path": "experiments/0004-TypedContext/evidence-v1/verification.json",
+            "pointer": "/rows"
+          },
+          "columns": [
+            {
+              "label": "Fixture",
+              "pointer": "/fixture"
+            },
+            {
+              "label": "Codec",
+              "pointer": "/codec"
+            },
+            {
+              "label": "Bytes",
+              "pointer": "/bytes"
+            }
+          ]
+        },
+        {
+          "title": "Plain checked Add observations",
+          "evidence": {
+            "path": "experiments/0004-TypedContext/evidence-v1/verification.json",
+            "pointer": "/rows/0/observations"
+          },
+          "columns": [
+            {
+              "label": "Case",
+              "pointer": "/case"
+            },
+            {
+              "label": "Value",
+              "pointer": "/actual/value"
+            },
+            {
+              "label": "Exception",
+              "pointer": "/actual/exceptionType"
+            }
+          ]
+        },
+        {
+          "title": "Constrained packed Add observations",
+          "evidence": {
+            "path": "experiments/0004-TypedContext/evidence-v1/verification.json",
+            "pointer": "/rows/5/observations"
+          },
+          "columns": [
+            {
+              "label": "Case",
+              "pointer": "/case"
+            },
+            {
+              "label": "Value",
+              "pointer": "/actual/value"
+            },
+            {
+              "label": "Exception",
+              "pointer": "/actual/exceptionType"
+            }
+          ]
+        },
+        {
+          "title": "Baseline rejected wires",
+          "evidence": {
+            "path": "experiments/0004-TypedContext/evidence-v1/verification.json",
+            "pointer": "/contracts/0/rejections"
+          },
+          "columns": [
+            {
+              "label": "Case",
+              "pointer": "/case"
+            },
+            {
+              "label": "Rejected",
+              "pointer": "/rejected"
+            },
+            {
+              "label": "Diagnostic",
+              "pointer": "/error"
+            }
+          ]
+        },
+        {
+          "title": "Packed rejected wires",
+          "evidence": {
+            "path": "experiments/0004-TypedContext/evidence-v1/verification.json",
+            "pointer": "/contracts/1/rejections"
+          },
+          "columns": [
+            {
+              "label": "Case",
+              "pointer": "/case"
+            },
+            {
+              "label": "Rejected",
+              "pointer": "/rejected"
+            },
+            {
+              "label": "Diagnostic",
+              "pointer": "/error"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "chapter": "0005",
+      "title": "Widen both intermediates before committing to the transfer",
+      "interpretation": "Both parent failures take the fallback. The C# run covered six named probes and 1,331 grid cases, with 773 admissions and 110 admitted final overflows. Lean proves the rule for pure operands when the observation is a value or overflow. The theorem and the implementation test establish different claims.",
+      "evidence": [
+        {
+          "path": "experiments/0005-GuardedAddition/guard-v1.json"
+        },
+        {
+          "path": "experiments/0005-GuardedAddition/CheckedTransfer.lean"
+        },
+        {
+          "path": "experiments/0005-GuardedAddition/lean-toolchain"
+        },
+        {
+          "path": "experiments/0005-GuardedAddition/lean-check.txt"
+        }
+      ],
+      "readouts": [
+        {
+          "title": "Six guarded C# probes",
+          "evidence": {
+            "path": "experiments/0005-GuardedAddition/guard-v1.json",
+            "pointer": "/selected"
+          },
+          "columns": [
+            {
+              "label": "Case",
+              "pointer": "/name"
+            },
+            {
+              "label": "a",
+              "pointer": "/a"
+            },
+            {
+              "label": "b",
+              "pointer": "/b"
+            },
+            {
+              "label": "k",
+              "pointer": "/k"
+            },
+            {
+              "label": "Widened left",
+              "pointer": "/widenedLeft"
+            },
+            {
+              "label": "Widened right",
+              "pointer": "/widenedRight"
+            },
+            {
+              "label": "Transfer taken",
+              "pointer": "/transferred"
+            },
+            {
+              "label": "Guarded outcome",
+              "pointer": "/guarded"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

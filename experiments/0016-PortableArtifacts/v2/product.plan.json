@@ -1,0 +1,93 @@
+{
+  "version": 1,
+  "title": "Inventory results and caller state",
+  "synthesis": {
+    "provider": "OpenAI",
+    "settings": "Codex authored this structured plan from the retained experiment records during implementation.",
+    "coverage": "Product Settlement v1 reference cases and changed-image controls."
+  },
+  "sections": [
+    {
+      "chapter": "0013",
+      "title": "Inventory programs agree on seven reference cases",
+      "interpretation": "The decoded guard, property map and running-history programs preserve the tested C# outputs and caller state. Changing which value the history appends preserves return 11 and changes [90, 13, 13, 11] to [90, 3, 0, −2]. The separate staged-commit control loses the first append on overflow.",
+      "evidence": [
+        {
+          "path": "experiments/0013-ProductSettlement/evidence-v1/result.json"
+        },
+        {
+          "path": "experiments/0013-ProductSettlement/evidence-v1/result.json",
+          "pointer": "/finding/evidence/inventory/controls/5"
+        }
+      ],
+      "readouts": [
+        {
+          "title": "Seven controlled image changes",
+          "evidence": {
+            "path": "experiments/0013-ProductSettlement/evidence-v1/result.json",
+            "pointer": "/finding/evidence/inventory/controls"
+          },
+          "columns": [
+            {
+              "label": "Change",
+              "pointer": "/change"
+            },
+            {
+              "label": "Input",
+              "pointer": "/input"
+            },
+            {
+              "label": "Control return",
+              "pointer": "/actual/value"
+            },
+            {
+              "label": "Control fault",
+              "pointer": "/actual/fault"
+            },
+            {
+              "label": "Control caller history",
+              "pointer": "/actual/history"
+            },
+            {
+              "label": "Matches expected control",
+              "pointer": "/match"
+            }
+          ]
+        },
+        {
+          "title": "Reference versus decoded inventory",
+          "evidence": {
+            "path": "experiments/0013-ProductSettlement/evidence-v1/result.json",
+            "pointer": "/finding/evidence/inventory/cases"
+          },
+          "columns": [
+            {
+              "label": "Case",
+              "pointer": "/input/name"
+            },
+            {
+              "label": "Reference return",
+              "pointer": "/reference/value"
+            },
+            {
+              "label": "Decoded return",
+              "pointer": "/decoded/value"
+            },
+            {
+              "label": "Decoded fault",
+              "pointer": "/decoded/fault"
+            },
+            {
+              "label": "Reference history",
+              "pointer": "/reference/history"
+            },
+            {
+              "label": "Decoded history",
+              "pointer": "/decoded/history"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

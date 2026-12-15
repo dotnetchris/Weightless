@@ -4,6 +4,12 @@
 
 **Tested on the initial series.** Download [What survives a rewrite?](evidence-v1/initial.html) and open the saved HTML in a browser. Switch overflow policies, compare the two buffer faults, inspect the byte savings and follow the original failures into the guarded probes. The evidence browser includes the source, raw timings, rejected wires, checker output, license and a ZIP download. [Implementation handoff and next gates](../../docs/EXPERIMENT-ARTIFACT-HANDOFF.md)
 
+## Publications
+
+- [All experiments 0001–0016](evidence-v2/all-experiments.html) covers the retained corpus at `621914a`, including the fixed pilot in chapter 0016. Each chapter links to retained versions, comparisons and evidence.
+- [Experiments 0001–0005](evidence-v2/initial-experiments.html) carries the exact 50 Git blobs recovered from the fixed pilot. Use this edition to replay the original benchmark source. The all-experiments collection includes the later host.
+- [Verification record](evidence-v2/report.md) · [Publisher and recovery commands](../../docs/EXPERIMENT-PUBLICATION.md) · [Format and implementation decisions](../../docs/EXPERIMENT-ARTIFACT-FORMAT.md)
+
 ## Fixed control
 
 The [first publication](https://github.com/dotnetchris/Weightless/tree/f9a46e728410d55c018e0fdd41c68883685b0de0) contains exactly experiments 0001–0005 and their semantic cube. The pilot archives every blob in that revision's `experiments` and `src/Weightless` trees plus `LICENSE`, `Weightless.slnx`, the graph format and Thanksgiving brief. This is a complete copy of those 50 files. External tools, the rest of the repository, local edits and Git history are outside the boundary. Only the original authors' retained observations are historical results.

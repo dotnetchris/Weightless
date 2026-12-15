@@ -1,5 +1,7 @@
 # Portable experiment artifacts · Implementation handoff
 
+**Implementation.** The public publisher and all-experiments collection live in [0016/v2](../experiments/0016-PortableArtifacts/README.md#publications). Use the [operator workflow](EXPERIMENT-PUBLICATION.md) and the [public format](EXPERIMENT-ARTIFACT-FORMAT.md) for current commands and decisions. The requirements below describe the settled handoff that v2 tests.
+
 **Decision for v1.** Publish a frozen Weightless experiment as one offline HTML file. A .NET library owns capture, verification, recovery and assembly. A separate, replaceable presentation plan explains the results. Browser JavaScript supplies interaction. A Windows viewer consumes the same file. Keep the evidence authoritative even when the presentation is wrong, incomplete or unavailable.
 
 **Start here.** Run the [0016 pilot check](../experiments/0016-PortableArtifacts/README.md#reproduce-the-publication), open the [initial series](../experiments/0016-PortableArtifacts/evidence-v1/initial.html) offline and inspect the two failed transfers. The first implementation PR should introduce the package library, strict reader and recovery tests in **0016/v2**, retaining v1 as the control. Make a branch from the reviewed handoff, follow [CONTRIBUTING](../CONTRIBUTING.md) and preserve earlier versions. Do not copy a private brief or machine paths into the repository.
@@ -82,7 +84,7 @@ Every view includes searchable paths, source/hex inspection, all entries and met
 
 ## 5 · Operator interface and optional Windows host
 
-Proposed commands for the sibling executable, shown after `dotnet run -c Release --project src/Weightless.Publish --`. Only the pilot's `build` and `check` exist today.
+Commands for the sibling executable, shown after `dotnet run -c Release --project src/Weightless.Publish --`. See the [operator workflow](EXPERIMENT-PUBLICATION.md) for scope and plan options, independent recovery and the optional Windows viewer.
 
 ```text
 pack scope.json --output series.html [--plan reading.json] [--strict]

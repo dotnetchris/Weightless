@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "id": "weightless-0001-0016",
+  "revision": "621914a2b0f8060546b2f2ca3e133debf56214a4",
+  "roots": [
+    "LICENSE",
+    "GOALS.md",
+    "Weightless.slnx",
+    "src/Weightless",
+    "experiments",
+    "docs/GRAPH-FORMAT-V1.md",
+    "docs/THANKSGIVING-AGENT-HANDOFF.md",
+    "docs/LAB-HANDOFF.md",
+    "docs/PRACTICAL-LAB-HANDOFF.md",
+    "docs/PRODUCT-SETTLEMENT-2026-11-24.md",
+    "docs/PRACTICAL-SIZE-HANDOFF.md",
+    "docs/SETTLEMENT-2026-11-23.md",
+    "docs/EXPERIMENT-ARTIFACT-HANDOFF.md"
+  ],
+  "dependencies": [
+    {
+      "name": ".NET SDK",
+      "version": "10.0.401",
+      "sha256": null,
+      "retrieval": "https://dotnet.microsoft.com/download/dotnet/10.0",
+      "effect": "Replay the core suite and labs."
+    },
+    {
+      "name": "Lean",
+      "version": "4.8.0",
+      "sha256": null,
+      "retrieval": "https://releases.lean-lang.org/",
+      "effect": "Recheck the archived model theorem."
+    }
+  ],
+  "reproduction": [
+    "dotnet run -c Release --project src/Weightless -- suite artifacts/replay",
+    "dotnet run -c Release --project experiments/0013-ProductSettlement/v1 -- artifacts/labs",
+    "dotnet run -c Release --project experiments/0014-PracticalImageSize/v2 -- artifacts/labs",
+    "dotnet run -c Release --project experiments/0015-MilestoneAccounting/regression-v1"
+  ],
+  "previousPayloadSha256": "74DBDACFF2D8F63E81CB2B2E6554503B15FDD630AC6F34E7775BCECAD7701A6A"
+}
