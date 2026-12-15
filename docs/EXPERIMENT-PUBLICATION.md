@@ -2,7 +2,19 @@
 
 Post-tabulate every Weightless experiment after its replay and evidence retention step. Give readers an offline HTML file they can compare and inspect directly. Lead with the question, comparator, deciding observations and verdict. Put competing outcomes in the same table when that helps a reader infer what changed. Include negative controls, counterexamples, caller-visible state, proof assumptions, unresolved questions and comparable byte accounting. Cite the original file or JSON Pointer behind each readout. The saved experiment remains the authority.
 
-[Download all retained experiments](../experiments/0016-PortableArtifacts/evidence-v2/all-experiments.html) · [Download the fixed-provenance first five](../experiments/0016-PortableArtifacts/evidence-v2/initial-experiments.html) · [Example plans](../experiments/0016-PortableArtifacts/v2)
+[All retained experiments](../experiments/0016-PortableArtifacts/evidence-v2/all-experiments.html) · [The fixed-provenance first five](../experiments/0016-PortableArtifacts/evidence-v2/initial-experiments.html) · [Example plans](../experiments/0016-PortableArtifacts/v2)
+
+## Read in a browser
+
+GitHub's repository file view shows source or a download prompt. Choose **Download raw file** and open the saved HTML to read offline. For a shareable interactive link, use the project's [GitHub Pages deployment](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages).
+
+The [manual workflow](../.github/workflows/experiment-pages.yml) publishes only the two retained editions. Each contains its full evidence archive. Review the embedded inputs for public release first. A Pages deployment replaces any existing project site.
+
+1. After merging to `main`, select **Settings → Pages → Build and deployment → Source → GitHub Actions**.
+2. In **Actions → Publish experiment editions**, run the workflow on `main`. Both files must pass the CLI verifier as complete before deployment. Nothing publishes on a push or pull request.
+3. Share the deployment URL for the full collection. Append `#experiment-0013` for Product Settlement or `initial-experiments.html` for the historical edition. The default project URL is `https://dotnetchris.github.io/Weightless/`. Check the deployment result before advertising it.
+
+The site serves the same bytes as the offline editions. **Download HTML** in the evidence explorer saves a local copy. The original [verification record](../experiments/0016-PortableArtifacts/evidence-v2/report.md) lists the expected hashes.
 
 ## After each run
 
@@ -24,7 +36,7 @@ dotnet run -c Release --project $tool -- unpack artifacts/experiments.html --out
 dotnet run -c Release --project $tool -- render artifacts/experiments.html --output artifacts/experiments-baseline.html
 ```
 
-Omit `--strict-plan` to use the deterministic baseline when the plan is invalid or unavailable. `--strict` requires complete declared evidence. `archive HTML --output ZIP` saves the exact embedded ZIP. `view HTML` verifies the document and displays viewing instructions. The optional Windows viewer uses the same file.
+Omit `--strict-plan` to use the deterministic baseline when the plan is invalid or unavailable. `--strict` rejects declared omissions and unresolved semantic-cube references. `archive HTML --output ZIP` saves the exact embedded ZIP. `view HTML` verifies the document and displays viewing instructions. The optional Windows viewer uses the same file.
 
 ```powershell
 dotnet run -c Release --project src/Weightless.Viewer -- artifacts/experiments.html

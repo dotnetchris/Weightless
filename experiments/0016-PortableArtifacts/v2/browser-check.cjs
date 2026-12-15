@@ -10,9 +10,13 @@ const { chromium, firefox } = require(process.env.WEIGHTLESS_PLAYWRIGHT || "play
 
 const [collection, initial, screenshot, large] = process.argv.slice(2);
 assert(collection && initial, "Pass the collection and first-five HTML paths.");
-let content;
+const hosted = new Map([
+    ["/Weightless/", readFileSync(collection)],
+    ["/Weightless/initial-experiments.html", readFileSync(initial)]
+]);
 const server = createServer((request, response) => {
-    if (request.url !== "/experiment.html") { response.writeHead(404).end(); return; }
+    const content = hosted.get(request.url);
+    if (!content) { response.writeHead(404).end(); return; }
     response.writeHead(200, { "Content-Type": "text/html; charset=utf-8" }).end(content);
 });
 
@@ -95,13 +99,17 @@ async function main() {
             assert.match(await staticPage.locator("#replay").innerText(), /standard padded base64/);
             await plain.close();
 
-            content = expected;
             const online = await browser.newPage();
             await online.route("**/*", route => route.request().url().startsWith(loopback + "/")
                 ? route.continue() : route.abort());
-            await online.goto(loopback + "/experiment.html");
+            await online.goto(loopback + "/Weightless/#experiment-0013");
             assert.equal(await online.locator(".chapter").count(), 16);
+            assert.equal(await online.locator(":target").getAttribute("id"), "experiment-0013");
+            await exactDownload(online, "#save-html", expected);
             await exactDownload(online, "#zip", embeddedZip(expected));
+            await online.goto(loopback + "/Weightless/initial-experiments.html");
+            assert.equal(await online.locator(".chapter").count(), 5);
+            await exactDownload(online, "#save-html", readFileSync(initial));
             await online.close();
             console.log(engine.name(), browser.version(), { startupMs: startup, filterMs: search });
             if (large) await checkLarge(browser, engine.name());

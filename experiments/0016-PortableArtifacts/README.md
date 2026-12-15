@@ -10,6 +10,14 @@
 - [Experiments 0001–0005](evidence-v2/initial-experiments.html) carries the exact 50 Git blobs recovered from the fixed pilot. Use this edition to replay the original benchmark source. The all-experiments collection includes the later host.
 - [Verification record](evidence-v2/report.md) · [Publisher and recovery commands](../../docs/EXPERIMENT-PUBLICATION.md) · [Format and implementation decisions](../../docs/EXPERIMENT-ARTIFACT-FORMAT.md)
 
+### Review checks
+
+Keep commit `621914a2b0f8060546b2f2ca3e133debf56214a4` reachable when merging. The full corpus and product scopes need that exact Git tree for a rebuild. Verification, viewing and extraction work without Git history.
+
+The follow-up review passed 304 headless checks and verified both retained HTML hashes from a separate CRLF build. A scope containing only the semantic cube left 14 references unresolved. Strict publication exited 4 without creating a file. A Unicode plan that exceeded the budget after JSON escaping fell back to the baseline while preserving the archive.
+
+Chromium and Firefox opened both local files and the [project Pages paths](../../docs/EXPERIMENT-PUBLICATION.md#read-in-a-browser) on loopback, including the Product Settlement fragment. HTML downloads matched the retained files. The native WebView2 probe passed with both opening orders after correcting profile cleanup. The original v2 publications and measurement record remain unchanged.
+
 ## Fixed control
 
 The [first publication](https://github.com/dotnetchris/Weightless/tree/f9a46e728410d55c018e0fdd41c68883685b0de0) contains exactly experiments 0001–0005 and their semantic cube. The pilot archives every blob in that revision's `experiments` and `src/Weightless` trees plus `LICENSE`, `Weightless.slnx`, the graph format and Thanksgiving brief. This is a complete copy of those 50 files. External tools, the rest of the repository, local edits and Git history are outside the boundary. Only the original authors' retained observations are historical results.
