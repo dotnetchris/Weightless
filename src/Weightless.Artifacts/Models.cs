@@ -10,7 +10,7 @@ public sealed record Snapshot(string Id, string? Revision, string[] Roots, strin
     Dependency[] Dependencies, Omission[] Omissions, string[] Reproduction, Relationship[] Relationships,
     string? PreviousPayloadSha256, Entry[] Entries)
 {
-    public bool Complete => Omissions.Length == 0;
+    public bool Complete => Omissions.Length == 0 && Relationships.All(r => r.Unresolved.Length == 0);
 }
 
 public sealed record Manifest(string Schema, string SnapshotId, Snapshot Snapshot);

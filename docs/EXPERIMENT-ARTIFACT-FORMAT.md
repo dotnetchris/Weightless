@@ -23,9 +23,11 @@ Format JSON uses recursively ordinal properties, compact UTF-8, the .NET 10 defa
 | Manifest | 4 MiB |
 | Paths including manifest and empty directories | 4,096 |
 | Archive path | 512 UTF-8 bytes |
-| Plan input | 256 KiB |
+| Plan input and canonical encoded plan | 256 KiB each |
 
 Capture enumerates the full Git revision with replacement objects disabled. Explicit published outputs are checked for reparse points and captured twice with matching inventories and bytes. Use a completed LabRun directory or a sealed snapshot with a cooperating writer. The extraction caller controls the output parent for the duration of the operation.
+
+Declared omissions or unresolved semantic-cube references make the snapshot incomplete. Verification recomputes the relationships from the archived cube and inventory. A strict publication rejects incomplete evidence. If canonical JSON escaping expands a plan beyond its budget, the normal policy uses the baseline and strict-plan mode rejects it.
 
 `import-pilot` accepts the single pinned 0016/v1 HTML by its external SHA-256 and verifies its ZIP digest. It creates a public package with the same original evidence file bytes, a new manifest and a link to the legacy ZIP digest. Use the fixed v1 control to recover the original ZIP bytes.
 

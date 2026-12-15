@@ -18,7 +18,7 @@ internal static class Reader
         <html lang="en">
         <head>
         <meta charset="utf-8">
-        """ + "\n" + $"""
+        """.ReplaceLineEndings("\n") + "\n" + $"""
         <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-{Hash(Script)}'; style-src 'sha256-{Hash(Css)}'; base-uri 'none'; form-action 'none'; frame-src 'none'; object-src 'none'; worker-src 'none'">
         """ + "\n";
 
@@ -47,7 +47,7 @@ internal static class Reader
             <nav aria-label="Publication"><a href="#main" class="brand">Weightless / Lab records</a>
             <a href="#results">Results</a><a href="#relations">Relationships</a><a href="#files">Evidence</a><a href="#replay">Reproduce</a></nav>
             <main id="main"><header class="hero"><div><p class="eyebrow">Retained experiment evidence</p><h1>
-            """).Append(H(plan.Title)).Append("</h1><p>Compare what each experiment measured, what the caller observed, and which claims the evidence defeated.</p></div>")
+            """.ReplaceLineEndings("\n")).Append(H(plan.Title)).Append("</h1><p>Compare what each experiment measured, what the caller observed, and which claims the evidence defeated.</p></div>")
             .Append("<dl class=\"stats\"><div><dt>Experiments</dt><dd>").Append(Number(chapters.Length))
             .Append("</dd></div><div><dt>Evidence files</dt><dd>").Append(Number(entries.Count))
             .Append("</dd></div><div><dt>Declared evidence</dt><dd>").Append(artifact.Complete ? "Complete" : "Incomplete")
@@ -120,7 +120,7 @@ internal static class Reader
             <input id="filter" type="search" placeholder="Filter by original path"><span id="count" aria-live="polite"></span>
             <button type="button" id="zip">Download ZIP</button><button type="button" id="save-html">Download HTML</button></div>
             <div class="explorer"><ul id="inventory" aria-label="Archive files"><li>
-            """).Append(Link("manifest.json")).Append("</li>");
+            """.ReplaceLineEndings("\n")).Append(Link("manifest.json")).Append("</li>");
         foreach (var entry in snapshot.Entries)
             html.Append("<li>").Append(Link(entry.OriginalPath)).Append("</li>");
         html.Append("""
@@ -133,7 +133,7 @@ internal static class Reader
             Compare its length and SHA-256 with the envelope and a trusted external digest. Inspect <code>manifest.json</code>
             and verify each listed file before recovering it into a fresh directory.</p>
             <dl class="provenance">
-            """);
+            """.ReplaceLineEndings("\n"));
         Meta("Snapshot ID", artifact.SnapshotId);
         Meta("ZIP SHA-256", artifact.PayloadSha256);
         Meta("ZIP bytes", Number(artifact.PayloadBytes));

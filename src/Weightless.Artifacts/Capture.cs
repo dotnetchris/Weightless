@@ -199,11 +199,21 @@ public static class Capture
         }
     }
 
-    internal static Relationship[] ReadCube(SortedDictionary<string, byte[]> files)
+    internal static Relationship[] ReadCube(IReadOnlyDictionary<string, byte[]> files)
+    {
+        try { return ParseCube(files); }
+        catch (Exception error) when (error is JsonException or InvalidOperationException or KeyNotFoundException or ArgumentException)
+        {
+            throw new ArtifactException(ArtifactError.Invalid, "Malformed semantic cube.");
+        }
+    }
+
+    private static Relationship[] ParseCube(IReadOnlyDictionary<string, byte[]> files)
     {
         if (!files.TryGetValue("evidence/experiments/semantic-cube-v1.json", out var bytes)) return [];
         using var document = JsonDocument.Parse(bytes);
         var cube = document.RootElement;
+        Format.Require(cube.GetProperty("version").GetInt32() == 1, "Unsupported semantic cube version.");
         var graphs = cube.GetProperty("graphs").EnumerateArray().ToDictionary(g => g.GetProperty("id").GetString()!,
             g => "experiments/" + g.GetProperty("artifact").GetString(), StringComparer.Ordinal);
         return cube.GetProperty("relationships").EnumerateArray().Select(r =>

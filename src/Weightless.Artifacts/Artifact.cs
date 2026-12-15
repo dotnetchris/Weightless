@@ -47,6 +47,9 @@ public sealed class Artifact
         var manifest = Format.ReadJson<Manifest>(files["manifest.json"]);
         Format.Require(files["manifest.json"].AsSpan().SequenceEqual(Format.Canonical(manifest)), "Noncanonical manifest.");
         Validate(manifest, files);
+        Format.Require(Format.Canonical(manifest.Snapshot.Relationships).AsSpan()
+            .SequenceEqual(Format.Canonical(Capture.ReadCube(files))),
+            "Manifest relationships differ from the retained semantic cube.", ArtifactError.Corrupt);
         return new Artifact(manifest, files, archive);
     }
 

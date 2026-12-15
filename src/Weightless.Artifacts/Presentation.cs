@@ -26,14 +26,17 @@ internal static class Plans
         {
             var plan = Format.ReadJson<PresentationPlan>(Format.ReadFile(file, Format.MaxPlan));
             Validate(artifact, plan);
-            return new Presentation("validated-plan", Format.Hash(Format.Canonical(plan)), plan);
+            // A compact UTF-8 plan may grow when the HTML-safe encoder escapes non-ASCII text.
+            var canonical = Format.Canonical(plan);
+            Format.Require(canonical.Length <= Format.MaxPlan, "Encoded presentation plan exceeds format size limit.");
+            return new Presentation("validated-plan", Format.Hash(canonical), plan);
         }
-        catch (Exception error) when (error is IOException or JsonException or ArtifactException
+        catch (Exception error) when (error is IOException or UnauthorizedAccessException or JsonException or ArtifactException
             or ArgumentException or InvalidOperationException or NullReferenceException)
         {
             var detail = error is ArtifactException known ? " " + known.Message : "";
             Format.Require(!strict, "Presentation plan was unavailable or failed validation." + detail, ArtifactError.Policy);
-            return Baseline(error is IOException ? "plan-unavailable" : "plan-rejected");
+            return Baseline(error is IOException or UnauthorizedAccessException ? "plan-unavailable" : "plan-rejected");
         }
     }
 

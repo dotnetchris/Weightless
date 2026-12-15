@@ -17,6 +17,12 @@ var path = (string name) => Path.Combine(directory, name);
 var checkCount = 0;
 var scope = Capture.ReadScope(Lab + "/v2/all.scope.json");
 var all = Capture.Freeze(scope, root);
+Require(all.Complete, "Full scope resolves every semantic cube reference");
+var partial = Capture.Freeze(scope with { Roots = ["experiments/semantic-cube-v1.json"] }, root);
+Require(!partial.Complete && partial.Inspect().Snapshot.Relationships.Any(r => r.Unresolved.Length > 0),
+    "Unresolved semantic cube references make a scope incomplete even without declared omissions");
+Require(!Publication.Write(partial, path("partial.html")).Artifact.Complete,
+    "Incomplete relationship coverage survives publication and verification");
 var reordered = Capture.Freeze(scope with { Roots = scope.Roots.Reverse().ToArray() }, root);
 Require(all.PayloadSha256 == reordered.PayloadSha256, "Git enumeration order");
 Require(all.PayloadSha256 == "4735238792822DC691AA27B482FE999A586FB149835251E1C1E8A3CCF5903B81", "Corpus ZIP golden vector");
@@ -43,6 +49,10 @@ Require(File.ReadAllText(path("theorem-first.html")).IndexOf("class=\"chapter\" 
     "Alternate reading order begins with theorem");
 
 var publication = Publication.Write(all, path("all.html"), Lab + "/v2/all.plan.json", strictPlan: true);
+Require(publication.HtmlSha256 == Publication.Read(Lab + "/evidence-v2/all-experiments.html").HtmlSha256,
+    "Rebuilt corpus matches the retained publication regardless of checkout line endings");
+Require(chronological.HtmlSha256 == Publication.Read(Lab + "/evidence-v2/initial-experiments.html").HtmlSha256,
+    "Rebuilt initial series matches the retained publication");
 Require(Publication.Read(path("all.html")).HtmlSha256 == publication.HtmlSha256, "Headless round trip");
 Publication.SaveVerified(publication, path("same.html"));
 Require(File.ReadAllBytes(path("same.html")).AsSpan().SequenceEqual(File.ReadAllBytes(path("all.html"))), "Exact HTML save");
@@ -103,6 +113,20 @@ Require(unavailable.PresentationStatus == "plan-unavailable" && unavailable.Arti
     "Unavailable model plan preserves evidence");
 Reject(() => Publication.Write(all, path("strict.html"), invalidPlan, true), "Strict invalid plan");
 Require(!File.Exists(path("strict.html")), "Strict plan failure is atomic");
+
+var expandedPlan = path("unicode-plan.json");
+var section = new Section("0001", "Original observations", new string('界', 1450),
+    [new Reference("experiments/0001-Addition/checked-transfer-v1.json")]);
+var unicodePlan = new PresentationPlan(1, "Unicode", Enumerable.Repeat(section, 33).ToArray());
+File.WriteAllText(expandedPlan, JsonSerializer.Serialize(unicodePlan, new JsonSerializerOptions(JsonSerializerDefaults.Web)
+{
+    Encoder = System.Text.Encodings.Web.JavaScriptEncoder.UnsafeRelaxedJsonEscaping
+}));
+Require(new FileInfo(expandedPlan).Length < 256 * 1024, "Unicode fixture fits before canonical encoding");
+var expandedFallback = Publication.Write(initial, path("unicode-fallback.html"), expandedPlan);
+Require(expandedFallback.PresentationStatus == "plan-rejected" &&
+    expandedFallback.Artifact.PayloadSha256 == initial.PayloadSha256, "Oversized encoded plan falls back before assembly");
+Reject(() => Publication.Write(initial, path("unicode-strict.html"), expandedPlan, true), "Strict oversized encoded plan");
 
 var stagedRelative = Path.GetRelativePath(root, Path.GetFullPath(path("published"))).Replace('\\', '/');
 var staged = Path.GetFullPath(path("published"));

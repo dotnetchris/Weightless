@@ -24,13 +24,16 @@ internal static class Program
             window.Loaded += async (_, _) =>
             {
                 var result = 0;
-                try { await window.Probe(first, second); }
+                try
+                {
+                    try { await window.Probe(first, second); }
+                    finally { await window.Release(); }
+                }
                 catch (Exception error)
                 {
                     Console.Error.WriteLine(error);
                     result = 1;
                 }
-                await window.Release();
                 application.Shutdown(result);
             };
         }
@@ -97,12 +100,21 @@ internal sealed class ReaderWindow : Window
         };
         Closing += async (_, args) =>
         {
-            if (closing) return;
+            if (closing || (!busy && reader is null)) return;
             args.Cancel = true;
             if (busy) return;
-            await Release();
-            closing = true;
-            Close();
+            busy = true;
+            try
+            {
+                await Release();
+                closing = true;
+                await Dispatcher.InvokeAsync(Close);
+            }
+            catch (Exception error) when (error is IOException or UnauthorizedAccessException)
+            {
+                status.Text = "Unable to clean up the temporary profile. " + error.Message;
+                busy = false;
+            }
         };
 
         Button Add(string label, Func<Task> action)
@@ -112,7 +124,8 @@ internal sealed class ReaderWindow : Window
             {
                 if (busy) return;
                 try { await action(); }
-                catch (Exception error) when (error is IOException or UnauthorizedAccessException or InvalidOperationException)
+                catch (Exception error) when (error is IOException or UnauthorizedAccessException or InvalidOperationException
+                    or ArtifactException or System.Runtime.InteropServices.COMException)
                 { status.Text = error.Message; }
             };
             toolbar.Children.Add(button);
@@ -149,14 +162,15 @@ internal sealed class ReaderWindow : Window
 
     internal async Task Release()
     {
-        if (reader is not null)
-        {
-            content.Children.Remove(reader.View);
-            await reader.DisposeAsync();
-            reader = null;
-        }
+        // Detach native commands and the session before awaiting profile cleanup. A locked
+        // file must never leave a disposed WebView reachable by Open or Closing.
+        var session = reader;
+        reader = null;
         verified = null;
         save.IsEnabled = extract.IsEnabled = false;
+        if (session is null) return;
+        content.Children.Remove(session.View);
+        await session.DisposeAsync();
     }
 
     internal async Task Probe(string first, string second)
@@ -275,15 +289,19 @@ internal sealed class ReaderSession : IAsyncDisposable
         View.Dispose();
         if (environment is not null)
         {
-            try { await exited.Task.WaitAsync(TimeSpan.FromSeconds(3)); }
+            try { await exited.Task.WaitAsync(TimeSpan.FromSeconds(10)); }
             catch (TimeoutException) { }
         }
         if (!Directory.Exists(directory)) return;
+        // Crashpad may release its file handles after the browser process exits.
         for (var attempt = 0; ; attempt++)
         {
             try { Directory.Delete(directory, recursive: true); return; }
-            catch (IOException) when (attempt < 4) { await Task.Delay(150); }
-            catch (UnauthorizedAccessException) when (attempt < 4) { await Task.Delay(150); }
+            catch (DirectoryNotFoundException) { return; }
+            catch (Exception error) when (attempt < 10 && error is IOException or UnauthorizedAccessException)
+            {
+                await Task.Delay(Math.Min(100 << attempt, 1000));
+            }
         }
     }
 }
