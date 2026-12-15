@@ -3,3 +3,5 @@ experiments/*/evidence-v*/result.json text eol=lf
 *.wlb binary
 *.wlp binary
 *.zlib binary
+experiments/0016-PortableArtifacts/evidence-v1/initial.html -text -diff
+experiments/0016-PortableArtifacts/evidence-v2/*.html -text -diff

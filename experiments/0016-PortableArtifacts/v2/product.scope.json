@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "id": "product-settlement-v1",
+  "revision": "621914a2b0f8060546b2f2ca3e133debf56214a4",
+  "roots": [
+    "LICENSE",
+    "src/Weightless",
+    "experiments/0001-Addition/baseline-v1/add-checked.wlb",
+    "experiments/0006-Settlement/support-v1",
+    "experiments/0007-Capacity/v3/RunPackedCodec.cs",
+    "experiments/0008-Transfer/v3/SelectorCodec.cs",
+    "experiments/0008-Transfer/evidence-v3/selector.wlb",
+    "experiments/0008-Transfer/evidence-v3/selector.wlp",
+    "experiments/0010-AddInputGuards",
+    "experiments/0011-PropertyMapping",
+    "experiments/0012-BalanceHistory",
+    "experiments/0013-ProductSettlement",
+    "docs/PRODUCT-SETTLEMENT-2026-11-24.md"
+  ],
+  "dependencies": [
+    {
+      "name": ".NET SDK",
+      "version": "10.0.401",
+      "sha256": null,
+      "retrieval": "https://dotnet.microsoft.com/download/dotnet/10.0",
+      "effect": "Replay the core suite and labs."
+    }
+  ],
+  "reproduction": [
+    "dotnet run -c Release --project experiments/0013-ProductSettlement/v1 -- artifacts/labs"
+  ],
+  "previousPayloadSha256": null
+}

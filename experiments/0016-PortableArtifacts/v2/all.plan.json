@@ -1,0 +1,1020 @@
+{
+  "version": 1,
+  "title": "What the caller can observe",
+  "synthesis": {
+    "provider": "OpenAI",
+    "settings": "Codex authored this structured plan from the retained experiment records during implementation.",
+    "coverage": "All retained numbered experiments 0001–0016."
+  },
+  "sections": [
+    {
+      "chapter": "0001",
+      "title": "Two ways to overflow during transfer",
+      "interpretation": "Both intermediate-overflow witnesses fail in checked arithmetic while the unchanged sums return Int32 endpoints. All four wrapping comparisons agree. The separate 19-byte baseline images matched all eight saved observations. A successful codec round trip leaves the checked rewrite refuted.",
+      "evidence": [
+        {
+          "path": "experiments/0001-Addition/checked-transfer-v1.json"
+        },
+        {
+          "path": "experiments/0001-Addition/baseline-v1/comparison.json"
+        }
+      ],
+      "readouts": [
+        {
+          "title": "Checked arithmetic",
+          "evidence": {
+            "path": "experiments/0001-Addition/checked-transfer-v1.json",
+            "pointer": "/observations"
+          },
+          "columns": [
+            {
+              "label": "Case",
+              "pointer": "/name"
+            },
+            {
+              "label": "a",
+              "pointer": "/a"
+            },
+            {
+              "label": "b",
+              "pointer": "/b"
+            },
+            {
+              "label": "k",
+              "pointer": "/k"
+            },
+            {
+              "label": "Original value",
+              "pointer": "/checkedI32/original/value"
+            },
+            {
+              "label": "Original exception",
+              "pointer": "/checkedI32/original/exceptionType"
+            },
+            {
+              "label": "Transfer value",
+              "pointer": "/checkedI32/candidate/value"
+            },
+            {
+              "label": "Transfer exception",
+              "pointer": "/checkedI32/candidate/exceptionType"
+            }
+          ]
+        },
+        {
+          "title": "Wrapping arithmetic",
+          "evidence": {
+            "path": "experiments/0001-Addition/checked-transfer-v1.json",
+            "pointer": "/observations"
+          },
+          "columns": [
+            {
+              "label": "Case",
+              "pointer": "/name"
+            },
+            {
+              "label": "a",
+              "pointer": "/a"
+            },
+            {
+              "label": "b",
+              "pointer": "/b"
+            },
+            {
+              "label": "k",
+              "pointer": "/k"
+            },
+            {
+              "label": "Original",
+              "pointer": "/wrappingI32/original"
+            },
+            {
+              "label": "Transfer",
+              "pointer": "/wrappingI32/candidate"
+            }
+          ]
+        },
+        {
+          "title": "Original codec replay",
+          "evidence": {
+            "path": "experiments/0001-Addition/baseline-v1/comparison.json",
+            "pointer": "/comparisons"
+          },
+          "columns": [
+            {
+              "label": "Policy",
+              "pointer": "/overflow"
+            },
+            {
+              "label": "Complete bytes",
+              "pointer": "/bytes"
+            },
+            {
+              "label": "Deterministic",
+              "pointer": "/deterministic"
+            }
+          ]
+        },
+        {
+          "title": "Baseline wrapping observations",
+          "evidence": {
+            "path": "experiments/0001-Addition/baseline-v1/comparison.json",
+            "pointer": "/comparisons/0/cases"
+          },
+          "columns": [
+            {
+              "label": "Case",
+              "pointer": "/name"
+            },
+            {
+              "label": "Expected value",
+              "pointer": "/expected/value"
+            },
+            {
+              "label": "Actual value",
+              "pointer": "/actual/value"
+            },
+            {
+              "label": "Matched",
+              "pointer": "/matches"
+            }
+          ]
+        },
+        {
+          "title": "Baseline checked observations",
+          "evidence": {
+            "path": "experiments/0001-Addition/baseline-v1/comparison.json",
+            "pointer": "/comparisons/1/cases"
+          },
+          "columns": [
+            {
+              "label": "Case",
+              "pointer": "/name"
+            },
+            {
+              "label": "Expected value",
+              "pointer": "/expected/value"
+            },
+            {
+              "label": "Actual value",
+              "pointer": "/actual/value"
+            },
+            {
+              "label": "Matched",
+              "pointer": "/matches"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "chapter": "0002",
+      "title": "One write, including its line ending",
+      "interpretation": "Roslyn bound Console.WriteLine from the C# seed. Both encodings use 31 bytes and record a single stdout write. The retained Windows CRLF belongs to this run. A replay on an LF platform supplies a separate observation.",
+      "evidence": [
+        {
+          "path": "experiments/0002-HelloWorld/HelloWorld.cs"
+        },
+        {
+          "path": "experiments/0004-TypedContext/evidence-v1/provenance.json"
+        },
+        {
+          "path": "experiments/0004-TypedContext/evidence-v1/verification.json",
+          "pointer": "/rows/6"
+        },
+        {
+          "path": "experiments/0004-TypedContext/evidence-v1/verification.json",
+          "pointer": "/rows/7"
+        }
+      ],
+      "readouts": [
+        {
+          "title": "Baseline stdout",
+          "evidence": {
+            "path": "experiments/0004-TypedContext/evidence-v1/verification.json",
+            "pointer": "/rows/6/observations"
+          },
+          "columns": [
+            {
+              "label": "Case",
+              "pointer": "/case"
+            },
+            {
+              "label": "Output",
+              "pointer": "/actual/output"
+            },
+            {
+              "label": "Effects",
+              "pointer": "/actual/effects"
+            }
+          ]
+        },
+        {
+          "title": "Packed stdout",
+          "evidence": {
+            "path": "experiments/0004-TypedContext/evidence-v1/verification.json",
+            "pointer": "/rows/7/observations"
+          },
+          "columns": [
+            {
+              "label": "Case",
+              "pointer": "/case"
+            },
+            {
+              "label": "Output",
+              "pointer": "/actual/output"
+            },
+            {
+              "label": "Effects",
+              "pointer": "/actual/effects"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "chapter": "0003",
+      "title": "The same exception can leave a different buffer",
+      "interpretation": "A hand-built graph matched C# on six cases under each codec. With a load failure after a store, the caller sees [10, 99, 30]. When the store fails, the caller sees [10, 20, 30]. Compare final buffers and the write trace alongside the exception.",
+      "evidence": [
+        {
+          "path": "experiments/0003-Buffer/BufferSeed.cs"
+        },
+        {
+          "path": "experiments/0004-TypedContext/evidence-v1/verification.json",
+          "pointer": "/rows/8"
+        },
+        {
+          "path": "experiments/0004-TypedContext/evidence-v1/verification.json",
+          "pointer": "/rows/9"
+        }
+      ],
+      "readouts": [
+        {
+          "title": "Six baseline observations",
+          "evidence": {
+            "path": "experiments/0004-TypedContext/evidence-v1/verification.json",
+            "pointer": "/rows/8/observations"
+          },
+          "columns": [
+            {
+              "label": "Case",
+              "pointer": "/case"
+            },
+            {
+              "label": "Result",
+              "pointer": "/actual/value"
+            },
+            {
+              "label": "Exception",
+              "pointer": "/actual/exceptionType"
+            },
+            {
+              "label": "Buffers after",
+              "pointer": "/actual/buffers"
+            },
+            {
+              "label": "Effects",
+              "pointer": "/actual/effects"
+            }
+          ]
+        },
+        {
+          "title": "Six packed observations",
+          "evidence": {
+            "path": "experiments/0004-TypedContext/evidence-v1/verification.json",
+            "pointer": "/rows/9/observations"
+          },
+          "columns": [
+            {
+              "label": "Case",
+              "pointer": "/case"
+            },
+            {
+              "label": "Result",
+              "pointer": "/actual/value"
+            },
+            {
+              "label": "Exception",
+              "pointer": "/actual/exceptionType"
+            },
+            {
+              "label": "Buffers after",
+              "pointer": "/actual/buffers"
+            },
+            {
+              "label": "Effects",
+              "pointer": "/actual/effects"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "chapter": "0004",
+      "title": "Type inference saves 64 bytes across 64 Adds",
+      "interpretation": "All 12 images passed 62 observations. Each decoder rejected eight malformed inputs. The chain shrinks from 334 to 270 bytes. Baseline plain and packed constrained Add both use 19 bytes, yet differ on (−1, 0). The archived timing samples carry their original dirty base; overlapping ranges leave a speed benefit unresolved.",
+      "evidence": [
+        {
+          "path": "experiments/0004-TypedContext/evidence-v1/verification.json"
+        },
+        {
+          "path": "experiments/0004-TypedContext/evidence-v1/verification.json",
+          "pointer": "/contracts"
+        },
+        {
+          "path": "experiments/0004-TypedContext/evidence-v1/report.md"
+        },
+        {
+          "path": "experiments/0004-TypedContext/evidence-v1/timings.json"
+        },
+        {
+          "path": "experiments/0004-TypedContext/evidence-v1/timings.json",
+          "pointer": "/metadata"
+        },
+        {
+          "path": "experiments/0004-TypedContext/evidence-v1/provenance.json"
+        }
+      ],
+      "readouts": [
+        {
+          "title": "Complete program image sizes",
+          "evidence": {
+            "path": "experiments/0004-TypedContext/evidence-v1/verification.json",
+            "pointer": "/rows"
+          },
+          "columns": [
+            {
+              "label": "Fixture",
+              "pointer": "/fixture"
+            },
+            {
+              "label": "Codec",
+              "pointer": "/codec"
+            },
+            {
+              "label": "Bytes",
+              "pointer": "/bytes"
+            }
+          ]
+        },
+        {
+          "title": "Plain checked Add observations",
+          "evidence": {
+            "path": "experiments/0004-TypedContext/evidence-v1/verification.json",
+            "pointer": "/rows/0/observations"
+          },
+          "columns": [
+            {
+              "label": "Case",
+              "pointer": "/case"
+            },
+            {
+              "label": "Value",
+              "pointer": "/actual/value"
+            },
+            {
+              "label": "Exception",
+              "pointer": "/actual/exceptionType"
+            }
+          ]
+        },
+        {
+          "title": "Constrained packed Add observations",
+          "evidence": {
+            "path": "experiments/0004-TypedContext/evidence-v1/verification.json",
+            "pointer": "/rows/5/observations"
+          },
+          "columns": [
+            {
+              "label": "Case",
+              "pointer": "/case"
+            },
+            {
+              "label": "Value",
+              "pointer": "/actual/value"
+            },
+            {
+              "label": "Exception",
+              "pointer": "/actual/exceptionType"
+            }
+          ]
+        },
+        {
+          "title": "Baseline rejected wires",
+          "evidence": {
+            "path": "experiments/0004-TypedContext/evidence-v1/verification.json",
+            "pointer": "/contracts/0/rejections"
+          },
+          "columns": [
+            {
+              "label": "Case",
+              "pointer": "/case"
+            },
+            {
+              "label": "Rejected",
+              "pointer": "/rejected"
+            },
+            {
+              "label": "Diagnostic",
+              "pointer": "/error"
+            }
+          ]
+        },
+        {
+          "title": "Packed rejected wires",
+          "evidence": {
+            "path": "experiments/0004-TypedContext/evidence-v1/verification.json",
+            "pointer": "/contracts/1/rejections"
+          },
+          "columns": [
+            {
+              "label": "Case",
+              "pointer": "/case"
+            },
+            {
+              "label": "Rejected",
+              "pointer": "/rejected"
+            },
+            {
+              "label": "Diagnostic",
+              "pointer": "/error"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "chapter": "0005",
+      "title": "Widen both intermediates before committing to the transfer",
+      "interpretation": "Both parent failures take the fallback. The C# run covered six named probes and 1,331 grid cases, with 773 admissions and 110 admitted final overflows. Lean proves the rule for pure operands when the observation is a value or overflow. The theorem and the implementation test establish different claims.",
+      "evidence": [
+        {
+          "path": "experiments/0005-GuardedAddition/guard-v1.json"
+        },
+        {
+          "path": "experiments/0005-GuardedAddition/CheckedTransfer.lean"
+        },
+        {
+          "path": "experiments/0005-GuardedAddition/lean-toolchain"
+        },
+        {
+          "path": "experiments/0005-GuardedAddition/lean-check.txt"
+        }
+      ],
+      "readouts": [
+        {
+          "title": "Six guarded C# probes",
+          "evidence": {
+            "path": "experiments/0005-GuardedAddition/guard-v1.json",
+            "pointer": "/selected"
+          },
+          "columns": [
+            {
+              "label": "Case",
+              "pointer": "/name"
+            },
+            {
+              "label": "a",
+              "pointer": "/a"
+            },
+            {
+              "label": "b",
+              "pointer": "/b"
+            },
+            {
+              "label": "k",
+              "pointer": "/k"
+            },
+            {
+              "label": "Widened left",
+              "pointer": "/widenedLeft"
+            },
+            {
+              "label": "Widened right",
+              "pointer": "/widenedRight"
+            },
+            {
+              "label": "Transfer taken",
+              "pointer": "/transferred"
+            },
+            {
+              "label": "Guarded outcome",
+              "pointer": "/guarded"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "chapter": "0006",
+      "title": "Operand order and nonnegative contracts",
+      "interpretation": "Both operand orders preserve the recorded contract across the seven pure inputs. Packed type recovery pays for the mandatory nonnegative result check in the 19-byte image. The negative input distinguishes constrained and unrestricted behavior.",
+      "evidence": [
+        {
+          "path": "experiments/0006-Settlement/evidence-v1/result.json"
+        },
+        {
+          "path": "experiments/0006-Settlement/support-v1/LabRun.cs"
+        }
+      ],
+      "readouts": [
+        {
+          "title": "Saved encodings by operand order",
+          "evidence": {
+            "path": "experiments/0006-Settlement/evidence-v1/result.json",
+            "pointer": "/finding/evidence/rows"
+          },
+          "columns": [
+            {
+              "label": "Order",
+              "pointer": "/order"
+            },
+            {
+              "label": "Contract",
+              "pointer": "/contract"
+            },
+            {
+              "label": "Codec",
+              "pointer": "/codec"
+            },
+            {
+              "label": "Bytes",
+              "pointer": "/size"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "chapter": "0007",
+      "title": "Run encoding first pays off at two Adds",
+      "interpretation": "A single Add ties packed v1. Two plain Adds shrink from 22 to 18 bytes, 64 shrink from 270 to 18, and 4,095 shrink from 20,364 to 21. The tested buffer fixture gains zero further bytes.",
+      "evidence": [
+        {
+          "path": "experiments/0007-Capacity/evidence-v3/result.json"
+        },
+        {
+          "path": "experiments/0007-Capacity/evidence-v2/result.json"
+        },
+        {
+          "path": "experiments/0007-Capacity/evidence-v1/result.json"
+        }
+      ],
+      "readouts": [
+        {
+          "title": "Complete checked-Add chain encodings",
+          "evidence": {
+            "path": "experiments/0007-Capacity/evidence-v3/result.json",
+            "pointer": "/finding/evidence/chains"
+          },
+          "columns": [
+            {
+              "label": "Adds",
+              "pointer": "/adds"
+            },
+            {
+              "label": "Contract",
+              "pointer": "/contract"
+            },
+            {
+              "label": "Packed v1 bytes",
+              "pointer": "/v1Bytes"
+            },
+            {
+              "label": "Run bytes",
+              "pointer": "/runBytes"
+            },
+            {
+              "label": "Saved bytes",
+              "pointer": "/saved"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "chapter": "0008",
+      "title": "A guard makes native transfer selectable",
+      "interpretation": "Native checked transfer was refuted in v1. The serialized v3 selector preserved both branch decisions and caller outcomes on 121 boundary pairs per codec. Swapping the branch targets exposed a different arm on (0, 1), even though both returned 1.",
+      "evidence": [
+        {
+          "path": "experiments/0008-Transfer/evidence-v1/result.json"
+        },
+        {
+          "path": "experiments/0008-Transfer/evidence-v2/result.json"
+        },
+        {
+          "path": "experiments/0008-Transfer/evidence-v3/result.json"
+        }
+      ],
+      "readouts": [
+        {
+          "title": "Selector bytes and branch coverage",
+          "evidence": {
+            "path": "experiments/0008-Transfer/evidence-v3/result.json",
+            "pointer": "/finding/evidence/runs"
+          },
+          "columns": [
+            {
+              "label": "Codec",
+              "pointer": "/codec"
+            },
+            {
+              "label": "Bytes",
+              "pointer": "/totalBytes"
+            },
+            {
+              "label": "Pairs",
+              "pointer": "/gridCases"
+            },
+            {
+              "label": "Original arm",
+              "pointer": "/original"
+            },
+            {
+              "label": "Transferred arm",
+              "pointer": "/transferred"
+            },
+            {
+              "label": "Matches",
+              "pointer": "/gridMatches"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "chapter": "0009",
+      "title": "Observing the fault site narrows the legal schedule",
+      "interpretation": "An unconditional load/store reorder was refuted. Observing the stable fault operation distinguishes 120 additional pairs. The refined guard admits 286 of 448 pairs, down from 406 under the earlier observation contract.",
+      "evidence": [
+        {
+          "path": "experiments/0009-EffectOrder/evidence-v1/result.json"
+        },
+        {
+          "path": "experiments/0009-EffectOrder/evidence-v2/result.json"
+        },
+        {
+          "path": "experiments/0009-EffectOrder/evidence-v3/result.json",
+          "pointer": "/finding/evidence/firstLegacyCounterexample"
+        },
+        {
+          "path": "experiments/0009-EffectOrder/evidence-v3/result.json"
+        }
+      ],
+      "readouts": [
+        {
+          "title": "Tested buffer layouts",
+          "evidence": {
+            "path": "experiments/0009-EffectOrder/evidence-v3/result.json",
+            "pointer": "/finding/evidence/layouts"
+          },
+          "columns": [
+            {
+              "label": "Layout",
+              "pointer": "/name"
+            },
+            {
+              "label": "Aliased",
+              "pointer": "/aliased"
+            },
+            {
+              "label": "Destination",
+              "pointer": "/destination"
+            },
+            {
+              "label": "Source",
+              "pointer": "/source"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "chapter": "0010",
+      "title": "Equivalent guards preserve which argument fails first",
+      "interpretation": "Both C# forms produce identical 39-byte images and match 72 comparisons. Reversing the order changes the reported parameter from a to b when both values are too low. Raising the first bound rejects a previously accepted −1.",
+      "evidence": [
+        {
+          "path": "experiments/0010-AddInputGuards/evidence-v1/result.json"
+        },
+        {
+          "path": "experiments/0010-AddInputGuards/evidence-v1/result.json",
+          "pointer": "/finding/evidence/controls"
+        }
+      ],
+      "readouts": [
+        {
+          "title": "Saved guard images",
+          "evidence": {
+            "path": "experiments/0010-AddInputGuards/evidence-v1/result.json",
+            "pointer": "/finding/evidence/images"
+          },
+          "columns": [
+            {
+              "label": "Image",
+              "pointer": "/file"
+            },
+            {
+              "label": "Complete bytes",
+              "pointer": "/totalBytes"
+            },
+            {
+              "label": "Guard and header bytes",
+              "pointer": "/guardAndHeaderBytes"
+            },
+            {
+              "label": "Checked sum bytes",
+              "pointer": "/checkedSumBytes"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "chapter": "0011",
+      "title": "Setter order is visible through caller aliases",
+      "interpretation": "The 154-byte image spends 140 bytes on receiver/member identity. The original row stays identifiable. When the second setter rejects −2, the original order leaves (17, 4) and the reversed order leaves (8, 4).",
+      "evidence": [
+        {
+          "path": "experiments/0011-PropertyMapping/evidence-v1/result.json"
+        },
+        {
+          "path": "experiments/0011-PropertyMapping/evidence-v1/result.json",
+          "pointer": "/finding/evidence/controls"
+        }
+      ],
+      "readouts": [
+        {
+          "title": "Mapping encodings and schema cost",
+          "evidence": {
+            "path": "experiments/0011-PropertyMapping/evidence-v1/result.json",
+            "pointer": "/finding/evidence/images"
+          },
+          "columns": [
+            {
+              "label": "Image",
+              "pointer": "/file"
+            },
+            {
+              "label": "Complete bytes",
+              "pointer": "/totalBytes"
+            },
+            {
+              "label": "Schema bytes",
+              "pointer": "/schemaBytes"
+            },
+            {
+              "label": "Header and program bytes",
+              "pointer": "/headerAndProgramBytes"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "chapter": "0012",
+      "title": "Append choice and timing survive the return value",
+      "interpretation": "The same 31-byte image matches seven cases, including 257 deltas. Appending input deltas keeps the return at 11 and changes the list. Deferring writes until successful traversal loses the caller-visible append on late overflow.",
+      "evidence": [
+        {
+          "path": "experiments/0012-BalanceHistory/evidence-v1/result.json"
+        },
+        {
+          "path": "experiments/0012-BalanceHistory/evidence-v1/result.json",
+          "pointer": "/finding/evidence/controls"
+        }
+      ],
+      "readouts": [
+        {
+          "title": "History images and traversal cost",
+          "evidence": {
+            "path": "experiments/0012-BalanceHistory/evidence-v1/result.json",
+            "pointer": "/finding/evidence/images"
+          },
+          "columns": [
+            {
+              "label": "Image",
+              "pointer": "/file"
+            },
+            {
+              "label": "Complete bytes",
+              "pointer": "/totalBytes"
+            },
+            {
+              "label": "Traversal bytes",
+              "pointer": "/traversalBytes"
+            },
+            {
+              "label": "Checked step bytes",
+              "pointer": "/checkedStepBytes"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "chapter": "0013",
+      "title": "Inventory programs agree on seven reference cases",
+      "interpretation": "The decoded guard, property map and running-history programs preserve the tested C# outputs and caller state. Changing which value the history appends preserves return 11 and changes [90, 13, 13, 11] to [90, 3, 0, −2]. The separate staged-commit control loses the first append on overflow.",
+      "evidence": [
+        {
+          "path": "experiments/0013-ProductSettlement/evidence-v1/result.json"
+        },
+        {
+          "path": "experiments/0013-ProductSettlement/evidence-v1/result.json",
+          "pointer": "/finding/evidence/inventory/controls/5"
+        }
+      ],
+      "readouts": [
+        {
+          "title": "Seven controlled image changes",
+          "evidence": {
+            "path": "experiments/0013-ProductSettlement/evidence-v1/result.json",
+            "pointer": "/finding/evidence/inventory/controls"
+          },
+          "columns": [
+            {
+              "label": "Change",
+              "pointer": "/change"
+            },
+            {
+              "label": "Input",
+              "pointer": "/input"
+            },
+            {
+              "label": "Control return",
+              "pointer": "/actual/value"
+            },
+            {
+              "label": "Control fault",
+              "pointer": "/actual/fault"
+            },
+            {
+              "label": "Control caller history",
+              "pointer": "/actual/history"
+            },
+            {
+              "label": "Matches expected control",
+              "pointer": "/match"
+            }
+          ]
+        },
+        {
+          "title": "Reference versus decoded inventory",
+          "evidence": {
+            "path": "experiments/0013-ProductSettlement/evidence-v1/result.json",
+            "pointer": "/finding/evidence/inventory/cases"
+          },
+          "columns": [
+            {
+              "label": "Case",
+              "pointer": "/input/name"
+            },
+            {
+              "label": "Reference return",
+              "pointer": "/reference/value"
+            },
+            {
+              "label": "Decoded return",
+              "pointer": "/decoded/value"
+            },
+            {
+              "label": "Decoded fault",
+              "pointer": "/decoded/fault"
+            },
+            {
+              "label": "Reference history",
+              "pointer": "/reference/history"
+            },
+            {
+              "label": "Decoded history",
+              "pointer": "/decoded/history"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "chapter": "0014",
+      "title": "Smaller images can make a larger deployment",
+      "interpretation": "The strongest retained v1 deployment uses 187 bytes. Native v2 reduces the images to 175 bytes, then rises to 6,831 after charging the shared decoder. The 575 checks exercise byte recovery, behavior and controls. Publication sizes belong to a separate measurement.",
+      "evidence": [
+        {
+          "path": "experiments/0014-PracticalImageSize/evidence-v1/result.json"
+        },
+        {
+          "path": "experiments/0014-PracticalImageSize/evidence-v2/result.json"
+        },
+        {
+          "path": "experiments/0014-PracticalImageSize/v2/README.md"
+        },
+        {
+          "path": "experiments/0014-PracticalImageSize/evidence-v2/result.json",
+          "pointer": "/finding/evidence/result/measurement"
+        }
+      ],
+      "readouts": [
+        {
+          "title": "Independent images and first-use decoder cost",
+          "evidence": {
+            "path": "experiments/0014-PracticalImageSize/evidence-v2/result.json",
+            "pointer": "/finding/evidence/result/measurement/independent/files"
+          },
+          "columns": [
+            {
+              "label": "Program",
+              "pointer": "/name"
+            },
+            {
+              "label": "Canonical image",
+              "pointer": "/canonical"
+            },
+            {
+              "label": "Strongest v1 bytes",
+              "pointer": "/baseline/bytes"
+            },
+            {
+              "label": "Compact bytes",
+              "pointer": "/candidate/bytes"
+            },
+            {
+              "label": "Image bytes saved",
+              "pointer": "/imageOnly/bytesSaved"
+            },
+            {
+              "label": "Decoder bytes",
+              "pointer": "/compactSharedBytes"
+            },
+            {
+              "label": "First-use charged bytes",
+              "pointer": "/standaloneFirstUse/candidateBytes"
+            }
+          ]
+        },
+        {
+          "title": "Five additional checked-Add programs",
+          "evidence": {
+            "path": "experiments/0014-PracticalImageSize/evidence-v2/result.json",
+            "pointer": "/finding/evidence/result/measurement/additionalPrograms/programs"
+          },
+          "columns": [
+            {
+              "label": "Program",
+              "pointer": "/name"
+            },
+            {
+              "label": "Baseline bytes",
+              "pointer": "/baseline/bytes"
+            },
+            {
+              "label": "Compact bytes",
+              "pointer": "/candidate/bytes"
+            },
+            {
+              "label": "Image bytes saved",
+              "pointer": "/imageOnly/bytesSaved"
+            },
+            {
+              "label": "Caller behavior",
+              "pointer": "/callerBehavior"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "chapter": "0015",
+      "title": "Charge shared bytes once and require every program",
+      "interpretation": "The 400-byte baseline with 36 candidate bytes passes exactly at a four-byte vocabulary, then fails at five bytes. Fourteen cases pin the budget, coverage and behavior rules. The tenfold milestone still needs a held-out corpus.",
+      "evidence": [
+        {
+          "path": "experiments/0015-MilestoneAccounting/README.md"
+        },
+        {
+          "path": "experiments/0015-MilestoneAccounting/regression-v1/Program.cs"
+        },
+        {
+          "path": "experiments/0015-MilestoneAccounting/rule-v1/MilestoneAccounting.cs"
+        }
+      ]
+    },
+    {
+      "chapter": "0016",
+      "title": "Make the experiment recoverable from one HTML file",
+      "interpretation": "The fixed pilot carries 50 original files and keeps a failed rewrite, its repair and proof in view. This collection carries the retained pilot as evidence and provides a new publication of the numbered corpus. Package and publication bytes have separate identities.",
+      "evidence": [
+        {
+          "path": "experiments/0016-PortableArtifacts/README.md"
+        },
+        {
+          "path": "experiments/0016-PortableArtifacts/evidence-v1/initial.html"
+        },
+        {
+          "path": "experiments/0016-PortableArtifacts/donor-review.json"
+        }
+      ]
+    }
+  ]
+}

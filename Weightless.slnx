@@ -1,3 +1,6 @@
 <Solution>
   <Project Path="src/Weightless/Weightless.csproj" />
+  <Project Path="src/Weightless.Artifacts/Weightless.Artifacts.csproj" />
+  <Project Path="src/Weightless.Publish/Weightless.Publish.csproj" />
+  <Project Path="experiments/0016-PortableArtifacts/v2/ArtifactChecks.csproj" />
 </Solution>

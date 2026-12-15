@@ -1,0 +1,88 @@
+name: Verify Weightless
+
+on:
+  pull_request:
+  merge_group:
+  workflow_dispatch:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  portable:
+    name: Replay and recover
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: '10.0.x'
+      - name: Select the .NET 10 SDK even on runners with a newer SDK
+        run: dotnet new globaljson --sdk-version 10.0.100 --roll-forward latestFeature
+      - name: Test repository configuration against a fake GitHub API
+        shell: pwsh
+        run: ./.github/test-configuration.ps1
+      - name: Replay the core, labs, accounting and publication checks
+        shell: pwsh
+        run: ./.github/verify.ps1
+
+  browser:
+    name: Offline and hosted editions
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - name: Exercise Chromium and Firefox
+        shell: bash
+        run: |
+          set -euo pipefail
+          npm install --prefix "$RUNNER_TEMP/browser" --no-save --ignore-scripts playwright@1.63.0
+          export WEIGHTLESS_PLAYWRIGHT="$RUNNER_TEMP/browser/node_modules/playwright"
+          node "$WEIGHTLESS_PLAYWRIGHT/cli.js" install --with-deps chromium firefox
+          lab=experiments/0016-PortableArtifacts
+          node "$lab/v2/browser-check.cjs" "$lab/evidence-v2/all-experiments.html" "$lab/evidence-v2/initial-experiments.html"
+
+  windows:
+    name: Windows pilot and WebView2
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: '10.0.x'
+      - name: Select the .NET 10 SDK even on runners with a newer SDK
+        run: dotnet new globaljson --sdk-version 10.0.100 --roll-forward latestFeature
+      - name: Check the original Windows ZIP and exercise viewer isolation
+        shell: pwsh
+        run: |
+          $PSNativeCommandUseErrorActionPreference = $true
+          $lab = 'experiments/0016-PortableArtifacts'
+          dotnet run -c Release --project "$lab/v1" -- check "$lab/evidence-v1/initial.html"
+          dotnet run -c Release --project src/Weightless.Viewer -- --probe "$lab/evidence-v2/initial-experiments.html" "$lab/evidence-v2/all-experiments.html"
+
+  gate:
+    name: Weightless verification
+    runs-on: ubuntu-latest
+    needs: [portable, browser, windows]
+    if: always()
+    steps:
+      - name: Require every verification job to succeed
+        run: |
+          test "${{ needs.portable.result }}" = success &&
+          test "${{ needs.browser.result }}" = success &&
+          test "${{ needs.windows.result }}" = success

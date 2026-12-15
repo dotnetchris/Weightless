@@ -1,0 +1,70 @@
+name: Publish experiment editions
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: experiment-pages
+  cancel-in-progress: false
+
+jobs:
+  checks:
+    if: github.ref == 'refs/heads/main' && github.repository == 'dotnetchris/Weightless'
+    uses: ./.github/workflows/verify.yml
+
+  scanning:
+    if: github.ref == 'refs/heads/main' && github.repository == 'dotnetchris/Weightless'
+    permissions:
+      contents: read
+      security-events: write
+    uses: ./.github/workflows/codeql.yml
+
+  stage:
+    needs: [checks, scanning]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+      attestations: write
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      # The read-only checks already rebuilt and verified these exact files at this SHA.
+      - name: Stage only the two verified publications
+        shell: bash
+        run: |
+          set -euo pipefail
+          edition=experiments/0016-PortableArtifacts/evidence-v2
+          mkdir site
+          cp "$edition/all-experiments.html" site/index.html
+          cp "$edition/initial-experiments.html" site/initial-experiments.html
+          sha256sum site/*.html
+      - uses: actions/attest@v4
+        with:
+          subject-path: |
+            site/index.html
+            site/initial-experiments.html
+          create-storage-record: false
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: site
+
+  deploy:
+    needs: stage
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy reviewed editions
+        id: deployment
+        uses: actions/deploy-pages@v4

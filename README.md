@@ -6,6 +6,8 @@ The long-term aim is to let a person specify behavior while leaving more impleme
 
 New to the repository? Replay the inventory experiment from the [agent quickstart](AGENTS.md). External contributors can propose improvements as new experiments through the [pull-request workflow](CONTRIBUTING.md).
 
+Explore [all 16 experiments](experiments/0016-PortableArtifacts/evidence-v2/all-experiments.html) or [the first five with their original benchmark source](experiments/0016-PortableArtifacts/evidence-v2/initial-experiments.html). On GitHub, choose **Download raw file** and open the HTML in a browser. Compare counterexamples, caller-visible writes and encoded sizes, then inspect or recover the evidence. [Browser hosting and publication workflow](docs/EXPERIMENT-PUBLICATION.md#read-in-a-browser)
+
 ## Measured changes in encoded size
 
 | Fixture | Encoding change | Complete image size | Reduction |
