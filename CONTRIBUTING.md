@@ -4,6 +4,8 @@ External contributions to Weightless are **additive experiments submitted by pul
 
 Start with one question, a public baseline, and an observation that could prove your prediction wrong. The existing briefs are starting points. New questions and counterexamples are welcome. [Research goals](GOALS.md) · [Agent quickstart](AGENTS.md) · [Independent lab briefs](docs/PRACTICAL-LAB-HANDOFF.md#independent-v2-handoff)
 
+Run `./.github/verify.ps1` from a full clone with PowerShell 7.4+ and the .NET 10 SDK. The PR also runs browser, Windows and CodeQL checks. Only the upstream `main` release workflow publishes the reviewed HTML editions. [Maintainer rollout and verification](docs/GITHUB-PROMOTION.md)
+
 ## Give the proposal its own experiment
 
 - For a variation on an existing lab, add a sibling version such as `v2/` with its own `evidence-v2/`. For a different question, add a new directory under `experiments/`. Put the experiment note and replay command in the new files.

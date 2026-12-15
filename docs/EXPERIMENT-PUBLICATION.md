@@ -8,10 +8,10 @@ Post-tabulate every Weightless experiment after its replay and evidence retentio
 
 GitHub's repository file view shows source or a download prompt. Choose **Download raw file** and open the saved HTML to read offline. For a shareable interactive link, use the project's [GitHub Pages deployment](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages).
 
-The [manual workflow](../.github/workflows/experiment-pages.yml) publishes only the two retained editions. Each contains its full evidence archive. Review the embedded inputs for public release first. A Pages deployment replaces any existing project site.
+The [Pages workflow](../.github/workflows/experiment-pages.yml) runs after a push to `main` or a manual dispatch on `main`. It publishes only the two retained editions. Each contains its full evidence archive. Review the embedded inputs for public release first. A Pages deployment replaces any existing project site.
 
-1. After merging to `main`, select **Settings → Pages → Build and deployment → Source → GitHub Actions**.
-2. In **Actions → Publish experiment editions**, run the workflow on `main`. Both files must pass the CLI verifier as complete before deployment. Nothing publishes on a push or pull request.
+1. Follow the [first promotion and verification guide](GITHUB-PROMOTION.md) to audit settings, run the first PR checks and enable Pages and branch protection before merging.
+2. Each subsequent merge reruns verification and CodeQL on the new commit. Both must succeed before the workflow attests and deploys the two HTML files. A pull request alone never publishes.
 3. Share the deployment URL for the full collection. Append `#experiment-0013` for Product Settlement or `initial-experiments.html` for the historical edition. The default project URL is `https://dotnetchris.github.io/Weightless/`. Check the deployment result before advertising it.
 
 The site serves the same bytes as the offline editions. **Download HTML** in the evidence explorer saves a local copy. The original [verification record](../experiments/0016-PortableArtifacts/evidence-v2/report.md) lists the expected hashes.
