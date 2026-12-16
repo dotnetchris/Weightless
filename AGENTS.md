@@ -2,6 +2,10 @@
 
 Weightless asks how much of a program's implementation can vary while its promises to the caller still hold. A smaller image matters only if the decoded program keeps those promises. An input that breaks a proposed equivalence is a research result worth keeping. The next milestone is tenfold compaction on programs held out until after the vocabulary is frozen, counting the cost of the vocabulary itself. [Research goals](GOALS.md)
 
+## Before starting a new branch
+
+Run `git status --short --branch` before branching for a new task. If the checkout is on another branch or has a detached HEAD, **warn the operator immediately**. Name the current branch or revision and say that the expected starting point is `main`. Base new work on `main` unless the operator specified another parent. Preserve local changes. Continuing an existing task on its own branch is expected.
+
 ## Start from a clone
 
 From the repository root with the .NET 10 SDK, replay the inventory workflow. This exercises three saved programs together and compares their results, faults, and caller-owned state with C#.
@@ -13,6 +17,8 @@ dotnet run -c Release --project experiments/0013-ProductSettlement/v1 -- artifac
 Expect `product-settlement/v1 tested (checks passed)`. Compare the generated `artifacts/labs/0006-v1/product-settlement/v1/result.json` with the retained record. In the `append-delta` case, both versions return 11 and the caller sees different lists. [Retained record](experiments/0013-ProductSettlement/evidence-v1/result.json) · [What each experiment established](docs/PRODUCT-SETTLEMENT-2026-11-24.md)
 
 For an open investigation, the practical handoff gives independent starting points for two-sided guards, optional property updates, and importing a balance-history loop. Pick the brief that fits the task. Each has a parent version and a case that can defeat its prediction. External contributions add experiments through pull requests. Preserve earlier work and offer improvements as new comparisons. [Lab briefs](docs/PRACTICAL-LAB-HANDOFF.md#independent-v2-handoff) · [Contribution workflow](CONTRIBUTING.md)
+
+For the next arithmetic investigation, start with [0017 Arithmetic Sequencing](docs/ARITHMETIC-SEQUENCING-HANDOFF.md). Test how much order the decoder must recover when addition and multiplication share an accumulator.
 
 ## Post-tabulate experiment results
 
