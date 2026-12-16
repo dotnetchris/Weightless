@@ -2,11 +2,11 @@
 
 Weightless is a .NET research prototype for expressing a program's intent as a typed graph and testing which details of its implementation can change. A candidate can use fewer bytes, choose a different arithmetic expression, or reorder operations. Its contract determines what it must preserve for the caller, including the return value, exception details, object identity and writes that happened before a failure.
 
+[Explore the experiments on the Weightless site](https://dotnetchris.github.io/Weightless/).
+
 The long-term aim is to let a person specify behavior while leaving more implementation and execution choices to the system. Today Roslyn binds selected C# forms, Weightless stores and executes versioned programs, and independent C# references check their observations. The experiments also retain inputs that defeat a proposed equivalence. [Research goals and the tenfold compaction milestone](GOALS.md) · [Product review and evidence by experiment](docs/PRODUCT-SETTLEMENT-2026-11-24.md)
 
 New to the repository? Replay the inventory experiment from the [agent quickstart](AGENTS.md). External contributors can propose improvements as new experiments through the [pull-request workflow](CONTRIBUTING.md).
-
-Explore [all 16 experiments](experiments/0016-PortableArtifacts/evidence-v2/all-experiments.html) or [the first five with their original benchmark source](experiments/0016-PortableArtifacts/evidence-v2/initial-experiments.html). On GitHub, choose **Download raw file** and open the HTML in a browser. Compare counterexamples, caller-visible writes and encoded sizes, then inspect or recover the evidence. [Browser hosting and publication workflow](docs/EXPERIMENT-PUBLICATION.md#read-in-a-browser)
 
 ## Measured changes in encoded size
 
@@ -25,6 +25,14 @@ Explore [all 16 experiments](experiments/0016-PortableArtifacts/evidence-v2/all-
 | Running balances from array to list | Balance history v1 → zlib | 31 → 35 bytes | **−12.9%** (grew) |
 
 The largest reductions came from runs of repeated operations. The run encoding expands those Adds again for execution. Applying it to the 61-byte buffer graph saved **zero further bytes** because the graph contains only one Add. The table measures complete program files, including their framing. [Core measurements](experiments/0004-TypedContext/evidence-v1/report.md) · [Run encoding](experiments/0007-Capacity/README.md#v3-experiment) · [Selector measurements](experiments/0008-Transfer/README.md#v3-experiment) · [Array schedule images](experiments/0009-EffectOrder/evidence-v3/)
+
+## Explore the experiments with HTML Anything
+
+Each HTML Anything edition brings the comparisons and their supporting evidence together in one offline file. In the [inventory experiment](https://dotnetchris.github.io/Weightless/#experiment-0013), two programs both return `11`. Compare the lists they leave behind to see why only one keeps the caller's contract.
+
+Choose **Download HTML** to keep a local copy. You can inspect the original inputs and results in the browser or [verify the file and recover its evidence archive](docs/EXPERIMENT-PUBLICATION.md#after-each-run). A clone includes [both offline editions](experiments/0016-PortableArtifacts/evidence-v2/).
+
+On the Weightless site, [explore all 16 experiments](https://dotnetchris.github.io/Weightless/) or [start with the first five and their original benchmark source](https://dotnetchris.github.io/Weightless/initial-experiments.html).
 
 ## Property mapping and array-to-list traversal
 
