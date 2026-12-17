@@ -84,6 +84,28 @@ WAF v1 stores `57 41 46 01`, the overflow policy, the evaluation mode, and the M
 
 Each collection charges the 5,064 bytes of added decoder and evaluator source once. The changed checked-direct program is excluded from equivalent size comparisons. [WAF decoder and execution](v4/DerivedCodec.cs)
 
+## V5 · A checked rewrite with the existing instructions
+
+**Tested.** The four repeats can run as `checked((x + 5) * 16 + 10)` using the original WAS evaluator. The expression keeps every return or exception type. Its 12-byte image ties the ordered WAR program. If the caller observes which operation throws, keep the checked WAR image. [V5 code](v5/Program.cs) · [Saved images and comparisons](evidence-v5/result.json)
+
+Why five? Write the same integer function as `16(x + k) + (90 − 16k)`. For the multiplication to succeed, `x + k` must lie between −134,217,728 and 134,217,727. The lowest successful original input requires `k ≥ 5` and the highest requires `k ≤ 5`. With five, the first Add and Multiply fit throughout that interval and the final Add gives the original value. Outside the interval the mathematical result is out of range, so some checked operation must throw. This reasoning depends on the prefix intersection established in v4.
+
+| Checked input | Four repeats | Shift by 4 | Shift by 5 | Shift by 6 |
+| ---: | ---: | ---: | ---: | ---: |
+| −134,217,733 | −2,147,483,638 | Multiply overflows | −2,147,483,638 | −2,147,483,638 |
+| 134,217,722 | 2,147,483,642 | 2,147,483,642 | 2,147,483,642 | Multiply overflows |
+
+The replay compares 228 cases with C# across five images. For the full-domain argument, each prefix has the form `ax + b` with positive `a`. Split the input range wherever a prefix enters or leaves the signed range. Within each interval the first failing operation is constant, and all successful programs have final coefficients 16 and 90. For shift five, the original fails in Add and the replacement in Multiply at **536,870,907** and **1,073,741,820**. The reverse happens at **2,147,483,643** and **2,147,483,644**. These are the only four differences under the operation contract. Step numbers remain diagnostic.
+
+| Caller contract | Wrapping selection | Checked selection | Two WAR images | Selected bytes | Saved |
+| --- | --- | --- | ---: | ---: | ---: |
+| Return or exception type | Direct WAS, 11 B | Shift by 5, WAS, 12 B | 24 | 23 | 1 B (4.17%) |
+| Also observe the faulting operation | Direct WAS, 11 B | Original WAR, 12 B | 24 | 23 | 1 B (4.17%) |
+
+The common .NET 10 host already reads WAS and WAR. Build-time selection adds zero shared bytes. All savings come from wrapping arithmetic. The v4 outcome pair saves another image byte but requires 5,064 bytes of additional source on this host. The shifted checked form shows how to remove five arithmetic steps at equal image size. Execution time was not measured.
+
+**Why 12 bytes is minimal within checked WAS v1.** The frame takes six bytes and each instruction takes at least two. A shorter program has at most two instructions. The successful results at 0 and 1 require an intercept of 90 and slope of 16. Two Adds or two Multiplies cannot provide both. Add then Multiply would require an integer `k` with `16k = 90`. Multiply then Add forces the direct expression that v4 refuted. This bound applies to the declared instruction set and policy.
+
 ## Replay
 
 Use the .NET 10 SDK from the repository root. Each LabRun version stages its images, invokes a separate `dotnet` process to reopen and check them, and publishes the route and its finding together.
@@ -94,6 +116,7 @@ dotnet run -c Release --project experiments/0017-ArithmeticSequencing/v1 -- arti
 dotnet run -c Release --project experiments/0017-ArithmeticSequencing/v2 -- artifacts/labs
 dotnet run -c Release --project experiments/0017-ArithmeticSequencing/v3 -- artifacts/labs
 dotnet run -c Release --project experiments/0017-ArithmeticSequencing/v4 -- artifacts/labs
+dotnet run -c Release --project experiments/0017-ArithmeticSequencing/v5 -- artifacts/labs
 ```
 
-The v1 route reports `refuted (checks passed)`. V2 through V4 report `tested (checks passed)`. The retained controls include counterexamples to the unconditional checked rewrites. These programs are development fixtures for the [frozen-vocabulary milestone](../../GOALS.md#how-we-will-recognize-tenfold-compaction). [HTML Anything comparison](../0016-PortableArtifacts/evidence-v3/all-experiments.html#experiment-0017) · [Edition verification and SHA-256](../0016-PortableArtifacts/evidence-v3/report.md)
+The v1 route reports `refuted (checks passed)`. V2 through v5 report `tested (checks passed)`. The retained controls include counterexamples to the unconditional checked rewrites. These programs are development fixtures for the [frozen-vocabulary milestone](../../GOALS.md#how-we-will-recognize-tenfold-compaction). [HTML Anything comparison](../0016-PortableArtifacts/evidence-v3/all-experiments.html#experiment-0017) · [Edition verification and SHA-256](../0016-PortableArtifacts/evidence-v3/report.md)

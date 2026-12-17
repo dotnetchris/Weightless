@@ -63,6 +63,12 @@ async function main() {
                 const repeated = chapter.getByRole("table", { name: "Ordered body and grouped control", exact: true });
                 assert.deepEqual(await repeated.locator("tbody tr").first().locator("td").allTextContents(),
                     ["Wrapping", "5", "170", "272", "272"]);
+                const shifts = chapter.getByRole("table", { name: "Distinguishing inputs across the Int32 domain", exact: true });
+                assert.deepEqual(await shifts.locator("tbody tr").filter({ hasText: "shift-5.was" }).locator("td").allTextContents(),
+                    ["shift-5.was", "0", "4"]);
+                const sizes = chapter.getByRole("table", { name: "Two programs on the existing WAS and WAR host", exact: true });
+                assert.deepEqual(await sizes.locator("tbody tr").last().locator("td").allTextContents(),
+                    ["Outcome and operation", "direct-wrapping.was", "alternating-4-checked.repeat.war", "24", "23", "1", "4.17"]);
                 await chapter.locator("a[data-pointer='/finding/evidence/inventoryControls']").click();
                 assert.match(await page.locator("#source").innerText(), /"callerEqual": false/);
             }

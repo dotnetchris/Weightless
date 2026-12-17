@@ -568,6 +568,53 @@
           ]
         }
       ]
+    },
+    {
+      "chapter": "0017",
+      "title": "V5 · How much of the addition belongs before the multiply?",
+      "interpretation": "For 16(x + k) + (90 − 16k), only k = 5 keeps both checked endpoints. Four loses the lowest input and six loses the highest. Shifting five keeps every return or exception type in 12 bytes with the existing WAS instructions. Four inputs still change which operation throws. Keep the original 12-byte checked repeat when the operation matters. Both choices pair with the 11-byte direct wrapping image. On the shared WAS and WAR host, build-time selection saves one byte across the pair and adds no decoder. The interval argument assumes four fixed repeats with no effects. The replay checks 228 cases against C#.",
+      "evidence": [
+        { "path": "experiments/0017-ArithmeticSequencing/evidence-v5/result.json", "pointer": "/finding/evidence/proof" },
+        { "path": "experiments/0017-ArithmeticSequencing/v5/Program.cs" }
+      ],
+      "readouts": [
+        {
+          "title": "Checked endpoints and fault witnesses",
+          "evidence": { "path": "experiments/0017-ArithmeticSequencing/evidence-v5/result.json", "pointer": "/finding/evidence/decisionRows" },
+          "columns": [
+            { "label": "Image", "pointer": "/image" },
+            { "label": "Input", "pointer": "/input" },
+            { "label": "Repeat C#", "pointer": "/expected/display" },
+            { "label": "Repeat replay", "pointer": "/original/display" },
+            { "label": "Replacement C#", "pointer": "/candidateExpected/display" },
+            { "label": "Replacement replay", "pointer": "/candidate/display" },
+            { "label": "Repeat fault", "pointer": "/originalFault" },
+            { "label": "Replacement fault", "pointer": "/candidateFault" }
+          ]
+        },
+        {
+          "title": "Distinguishing inputs across the Int32 domain",
+          "evidence": { "path": "experiments/0017-ArithmeticSequencing/evidence-v5/result.json", "pointer": "/finding/evidence/differences" },
+          "columns": [
+            { "label": "Image", "pointer": "/name" },
+            { "label": "Different outcome", "pointer": "/outcomes" },
+            { "label": "Same outcome, different fault operation", "pointer": "/faultsOnly" }
+          ]
+        },
+        {
+          "title": "Two programs on the existing WAS and WAR host",
+          "evidence": { "path": "experiments/0017-ArithmeticSequencing/evidence-v5/result.json", "pointer": "/finding/evidence/sizeAccounting/selections" },
+          "columns": [
+            { "label": "Contract", "pointer": "/contract" },
+            { "label": "Wrapping", "pointer": "/wrapping" },
+            { "label": "Checked", "pointer": "/checkedImage" },
+            { "label": "Baseline bytes", "pointer": "/comparison/baselineBytes" },
+            { "label": "Selected bytes", "pointer": "/comparison/candidateBytes" },
+            { "label": "Bytes saved", "pointer": "/comparison/bytesSaved" },
+            { "label": "Percent saved", "pointer": "/comparison/percentSaved" }
+          ]
+        }
+      ]
     }
   ]
 }

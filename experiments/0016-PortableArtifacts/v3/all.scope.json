@@ -36,10 +36,13 @@
     "experiments/0017-ArithmeticSequencing/v4/DerivedArithmetic.csproj",
     "experiments/0017-ArithmeticSequencing/v4/DerivedCodec.cs",
     "experiments/0017-ArithmeticSequencing/v4/Program.cs",
+    "experiments/0017-ArithmeticSequencing/v5/ShiftedArithmetic.csproj",
+    "experiments/0017-ArithmeticSequencing/v5/Program.cs",
     "experiments/0017-ArithmeticSequencing/evidence-v1",
     "experiments/0017-ArithmeticSequencing/evidence-v2",
     "experiments/0017-ArithmeticSequencing/evidence-v3",
-    "experiments/0017-ArithmeticSequencing/evidence-v4"
+    "experiments/0017-ArithmeticSequencing/evidence-v4",
+    "experiments/0017-ArithmeticSequencing/evidence-v5"
   ],
   "dependencies": [
     {
@@ -66,7 +69,8 @@
     "dotnet run -c Release --project experiments/0017-ArithmeticSequencing/v1 -- artifacts/labs",
     "dotnet run -c Release --project experiments/0017-ArithmeticSequencing/v2 -- artifacts/labs",
     "dotnet run -c Release --project experiments/0017-ArithmeticSequencing/v3 -- artifacts/labs",
-    "dotnet run -c Release --project experiments/0017-ArithmeticSequencing/v4 -- artifacts/labs"
+    "dotnet run -c Release --project experiments/0017-ArithmeticSequencing/v4 -- artifacts/labs",
+    "dotnet run -c Release --project experiments/0017-ArithmeticSequencing/v5 -- artifacts/labs"
   ],
   "previousPayloadSha256": "4735238792822DC691AA27B482FE999A586FB149835251E1C1E8A3CCF5903B81"
 }

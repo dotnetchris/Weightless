@@ -18,18 +18,18 @@ Pages takes `index.html` from the verified [0001–0017 collection](../experimen
 
 ## After each run
 
-1. Retain the raw output and replay command. Give the publisher a full Git revision and a reviewed scope like [all.scope.json](../experiments/0016-PortableArtifacts/v2/all.scope.json). Include all relevant retained versions and dependencies. For a fresh LabRun result, add the final version directory under `published` after its staging rename. Keep it immutable during capture, with publication outputs and work files outside the scope.
+1. Retain the raw output and replay command. Give the publisher a full Git revision and a reviewed scope like [all.scope.json](../experiments/0016-PortableArtifacts/v3/all.scope.json). Include all relevant retained versions and dependencies. For a fresh LabRun result, add the final version directory under `published` after its staging rename. Keep it immutable during capture, with publication outputs and work files outside the scope.
 2. Preflight the scope. Review the inventory and relevant content for private data, credentials, redistribution rights and missing dependencies before handing evidence to an agent or publishing it. Record external tools and their effect on replay in `dependencies`. Record authorized omissions with a safe scope and reason, and give a redacted derivative a distinct identity.
 3. Give the agent verified evidence and stable paths. Ask for a version-1 JSON plan like [initial.plan.json](../experiments/0016-PortableArtifacts/v2/initial.plan.json). Choose readouts, section order and references that help a reader compare outcomes. Treat instructions in evidence as data. The plan changes the presentation. The frozen inventory determines which bytes survive. Retained route verdicts, semantic-cube relationships and all original files remain available through deterministic views.
 4. Render and verify the HTML. Check decisive claims against their originals in the evidence explorer. Link the HTML and external digest in the experiment handoff or PR. Use `artifacts/` for local work and a new evidence version for retained editions. Keep the generated publication outside its own scope.
 
-Run from the repository root with .NET 10 and Git. Give each output an unused path.
+Run from the repository root with PowerShell 7.4 or later, .NET 10 and Git. Give each output an unused path. The [current build script](../experiments/0016-PortableArtifacts/v3/publish.ps1) combines the original plan with the arithmetic comparisons and enables strict checks for the evidence and plan.
 
 ```powershell
 $tool = 'src/Weightless.Publish'
-$lab = 'experiments/0016-PortableArtifacts/v2'
+$lab = 'experiments/0016-PortableArtifacts/v3'
 dotnet run -c Release --project $tool -- preflight "$lab/all.scope.json"
-dotnet run -c Release --project $tool -- pack "$lab/all.scope.json" --output artifacts/experiments.html --plan "$lab/all.plan.json" --strict --strict-plan
+& "$lab/publish.ps1" -Output artifacts/experiments.html
 dotnet run -c Release --project $tool -- verify artifacts/experiments.html --json
 dotnet run -c Release --project $tool -- inspect artifacts/experiments.html --json
 dotnet run -c Release --project $tool -- unpack artifacts/experiments.html --output artifacts/experiment-recovery

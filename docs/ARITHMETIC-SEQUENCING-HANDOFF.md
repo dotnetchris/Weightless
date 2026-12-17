@@ -2,7 +2,13 @@
 
 **Can a compact program discard the order of its arithmetic operations and still keep its promises to the caller?** Start with two instructions. Reverse them while keeping both operands fixed. Then change one operand to recover the original mathematical function and see which callers can still tell the difference.
 
-This is a proposed experiment. The numbers below are predictions for independent replay. **Implement v1 first.** Each later version asks a separate question and builds on retained evidence from its predecessor.
+## Settlement
+
+[All four proposed versions and a fifth comparison](../experiments/0017-ArithmeticSequencing/README.md) now have retained evidence. An unordered inventory loses the distinction between 13 and 16 at input 5. Storing the ordered body once recovers 170 after four repeats. Grouping the same operations gives 272.
+
+**A change of order can preserve a checked computation without widening.** For this body, moving five units before the multiplication gives `(x + 5) * 16 + 10`. It matches all checked returns and exception types. Four inputs still distinguish the faulting operation. On a host with both existing codecs, keep the 12-byte checked repeat when the caller observes that operation. The wrapping program alone shrinks from 12 to 11 bytes. [V5 witnesses and accounting](../experiments/0017-ArithmeticSequencing/evidence-v5/result.json)
+
+The original predictions follow. For a further comparison, test whether this shift works for a different body. A useful negative control is `checked((x + 3) * 0)` at `int.MaxValue`. The final mathematical value is zero, but the first Add faults. Any rule based only on the final range must account for this case.
 
 ## Starting point
 

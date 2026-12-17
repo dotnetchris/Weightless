@@ -18,7 +18,7 @@ Expect `product-settlement/v1 tested (checks passed)`. Compare the generated `ar
 
 For an open investigation, the practical handoff gives independent starting points for two-sided guards, optional property updates, and importing a balance-history loop. Pick the brief that fits the task. Each has a parent version and a case that can defeat its prediction. External contributions add experiments through pull requests. Preserve earlier work and offer improvements as new comparisons. [Lab briefs](docs/PRACTICAL-LAB-HANDOFF.md#independent-v2-handoff) · [Contribution workflow](CONTRIBUTING.md)
 
-For the next arithmetic investigation, start with [0017 Arithmetic Sequencing](docs/ARITHMETIC-SEQUENCING-HANDOFF.md). Test how much order the decoder must recover when addition and multiplication share an accumulator.
+For arithmetic sequencing, see the [0017 results and replay](experiments/0017-ArithmeticSequencing/README.md) and [original predictions](docs/ARITHMETIC-SEQUENCING-HANDOFF.md). Preserve the four inputs that distinguish fault operations even when the return-or-exception contract holds.
 
 ## Post-tabulate experiment results
 

@@ -1,23 +1,23 @@
 # Verification of the 0001–0017 edition
 
-The [offline collection](all-experiments.html) is the source for the GitHub Pages `index.html`. Its [Arithmetic Sequencing chapter](all-experiments.html#experiment-0017) includes four retained versions, with side-by-side C# and decoded outcomes, fault and guard observations, and complete image and decoder costs. The [first-five edition](../evidence-v2/initial-experiments.html) retains its own deployment path and [digest](../evidence-v2/report.md).
+The [offline collection](all-experiments.html) is the source for the GitHub Pages `index.html`. Its [Arithmetic Sequencing chapter](all-experiments.html#experiment-0017) includes five retained versions, with side-by-side C# and decoded outcomes, fault and guard observations, and complete image and decoder costs. The [first-five edition](../evidence-v2/initial-experiments.html) retains its own deployment path and [digest](../evidence-v2/report.md).
 
 | Identity | Value |
 | --- | --- |
-| HTML bytes | 4,999,559 |
-| HTML SHA-256 | `93D674BB0E9205C0755DAEFEFE73B04250880CF0F8F4BBF2EC2D5F95F762E1EF` |
-| Embedded ZIP bytes | 3,227,133 |
-| Embedded ZIP SHA-256 | `64CD49F302168E895AFFDE520343EB7189E312D6C7E782060ED425BF46DAA28E` |
-| Snapshot ID | `5697828ECF9F1C5B1F6999978FBD0816BCA893936426F89B92431485461B96DB` |
-| Reading plan SHA-256 | `17243FF5A040D029BA1F94CACAE915D735F2CC4FAC70D523F1D7D29C5642B3AB` |
+| HTML bytes | 5,353,268 |
+| HTML SHA-256 | `B2BCB1EC526B91E5FF209D045DE4AC5653A21E4509DE81ADFF0B2435F3B24124` |
+| Embedded ZIP bytes | 3,470,412 |
+| Embedded ZIP SHA-256 | `63A953146DE6E676AD30F8CE2EAFABE6F69D636B0AD7CB2AB09475EB8C67B613` |
+| Snapshot ID | `D6EC2D6838BA93B073825A67C37D33635ABA2FD60D96151EAA8B6D3DA07271E1` |
+| Reading plan SHA-256 | `C980F091C340388EEAEC18BA6B7B935F9473CE81985B2A9CA4DBE7F340C8DE58` |
 
-The [reviewed scope](../v3/all.scope.json) takes 254 Git blobs from the pinned 0001–0016 revision and adds 139 explicitly selected files from 0017, including lab source, the handoff and the retained outputs. It links to the previous collection by its ZIP digest. The publication contains 393 original files and resolves all declared evidence relationships. [Lab contracts and replay commands](../../0017-ArithmeticSequencing/README.md)
+The [reviewed scope](../v3/all.scope.json) takes 254 Git blobs from the pinned 0001–0016 revision and adds 147 explicitly selected files from 0017, including lab source, the handoff and the retained outputs. It links to the previous collection by its ZIP digest. The publication contains 401 original files and resolves all declared evidence relationships. [Lab contracts and replay commands](../../0017-ArithmeticSequencing/README.md)
 
 ## Local verification
 
-On 2026-12-16, .NET SDK 10.0.401 on Windows rebuilt the collection byte for byte. The [portable verification script](../../../.github/verify.ps1) passed all 20 lab routes, the milestone cases and the 304 publisher checks. The solution build used one MSBuild node in the local environment.
+On 2026-12-17, .NET SDK 10.0.401 on Windows rebuilt the collection byte for byte. The [portable verification script](../../../.github/verify.ps1) passed all 21 lab routes, the 14 milestone cases and the 304 publisher checks. All five arithmetic routes ran again from the unpacked source and reproduced all 127 retained evidence files byte for byte.
 
-The unpacked archive recovered all 121 retained 0017 replay files byte for byte. All four routes replayed from the recovered source and reproduced those files. A static HTML check confirmed the 17 chapters and the decisive arithmetic readouts and evidence references. The existing Windows WebView2 viewer binary passed its two-edition isolation probe with the first-five edition and the new collection. Local dependency downloads and the offline browser preview were unavailable. The Chromium and Firefox interaction checks are part of the [Pages verification workflow](../../../.github/workflows/verify.yml).
+Chromium 153 and Firefox 155 passed the [browser checks](../v2/browser-check.cjs) offline and over loopback. They verified the downloads, the 17 chapters, the inventory collision, the ordered and grouped controls, the four changed fault operations and the 23-byte selection. The Windows pilot and the WebView2 isolation probe passed with the retained editions. The [Pages verification workflow](../../../.github/workflows/verify.yml) runs these checks before deployment.
 
 ## Rebuild and recover
 

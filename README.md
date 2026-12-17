@@ -20,11 +20,14 @@ New to the repository? Replay the inventory experiment from the [agent quickstar
 | 2 repeated checked Adds | Packed v1 → run encoding | 22 → 18 bytes | **18.2%** |
 | Guarded arithmetic selector | Baseline → packed selector | 74 → 70 bytes | **5.4%** |
 | Array store and load (either tested order) | Baseline → packed v1 | 46 → 45 bytes | **2.2%** |
+| Four Add/Multiply repeats, wrapping and checked pair | Two repeat images → direct wrapping expression and checked repeat | 24 → 23 bytes | **4.17%** |
 | Fixed-buffer branch and helper call | Baseline → packed v1 | 62 → 61 bytes | **1.6%** |
 | Ordered Add preconditions | Input guards v1 → zlib | 39 → 40 bytes | **−2.6%** (grew) |
 | Running balances from array to list | Balance history v1 → zlib | 31 → 35 bytes | **−12.9%** (grew) |
 
 The largest reductions came from runs of repeated operations. The run encoding expands those Adds again for execution. Applying it to the 61-byte buffer graph saved **zero further bytes** because the graph contains only one Add. The table measures complete program files, including their framing. [Core measurements](experiments/0004-TypedContext/evidence-v1/report.md) · [Run encoding](experiments/0007-Capacity/README.md#v3-experiment) · [Selector measurements](experiments/0008-Transfer/README.md#v3-experiment) · [Array schedule images](experiments/0009-EffectOrder/evidence-v3/)
+
+**When does order matter?** Starting at 5, four rounds of adding 3 and doubling return **170**. Moving all four additions to the front gives **272**. The [arithmetic experiment](experiments/0017-ArithmeticSequencing/README.md) found a three-step expression that preserves every checked return or exception type. Four inputs still reveal a different faulting operation. Keeping the checked repeat preserves that distinction at the same size. The one byte saved comes from the wrapping program on a host that already reads both formats.
 
 ## Explore the experiments with HTML Anything
 

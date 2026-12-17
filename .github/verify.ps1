@@ -27,7 +27,8 @@ try {
         dotnet run -c Release --project $route.FullName -- "$relative/labs"
     }
     $arithmetic = 'experiments/0017-ArithmeticSequencing'
-    foreach ($version in 1..4) {
+    $arithmeticVersions = 1..5
+    foreach ($version in $arithmeticVersions) {
         dotnet run -c Release --project "$arithmetic/v$version" -- "$relative/labs"
         $fresh = "$relative/labs/0006-v1/arithmetic-sequencing/v$version"
         $retained = @(Get-ChildItem -LiteralPath "$arithmetic/evidence-v$version" -File)
@@ -57,6 +58,6 @@ try {
         throw 'The rebuilt Pages collection differs from the retained HTML.'
     }
     dotnet run -c Release --no-build --project src/Weightless.Publish -- verify $retainedPages --json
-    Write-Host "Verified $($routes.Count + 4) routes and the retained editions. Replay outputs are in $relative."
+    Write-Host "Verified $($routes.Count + $arithmeticVersions.Count) routes and the retained editions. Replay outputs are in $relative."
 }
 finally { Pop-Location }
