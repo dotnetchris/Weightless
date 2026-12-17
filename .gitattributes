@@ -2,6 +2,15 @@
 experiments/*/evidence-v*/result.json text eol=lf
 *.wlb binary
 *.wlp binary
+*.was binary
+*.war binary
+*.waf binary
 *.zlib binary
+experiments/0017-ArithmeticSequencing/**/*.cs text eol=lf
+experiments/0017-ArithmeticSequencing/**/*.csproj text eol=lf
+experiments/0017-ArithmeticSequencing/**/*.props text eol=lf
+experiments/0017-ArithmeticSequencing/README.md text eol=lf
+docs/ARITHMETIC-SEQUENCING-HANDOFF.md text eol=lf
 experiments/0016-PortableArtifacts/evidence-v1/initial.html -text -diff
 experiments/0016-PortableArtifacts/evidence-v2/*.html -text -diff
+experiments/0016-PortableArtifacts/evidence-v3/*.html -text -diff

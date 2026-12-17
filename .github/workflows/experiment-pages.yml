@@ -40,10 +40,10 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          edition=experiments/0016-PortableArtifacts/evidence-v2
+          lab=experiments/0016-PortableArtifacts
           mkdir site
-          cp "$edition/all-experiments.html" site/index.html
-          cp "$edition/initial-experiments.html" site/initial-experiments.html
+          cp "$lab/evidence-v3/all-experiments.html" site/index.html
+          cp "$lab/evidence-v2/initial-experiments.html" site/initial-experiments.html
           sha256sum site/*.html
       - uses: actions/attest@v4
         with:

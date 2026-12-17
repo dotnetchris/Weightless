@@ -2,11 +2,11 @@
 
 Weightless is a .NET research prototype for expressing a program's intent as a typed graph and testing which details of its implementation can change. A candidate can use fewer bytes, choose a different arithmetic expression, or reorder operations. Its contract determines what it must preserve for the caller, including the return value, exception details, object identity and writes that happened before a failure.
 
+[Explore the experiments on the Weightless site](https://dotnetchris.github.io/Weightless/).
+
 The long-term aim is to let a person specify behavior while leaving more implementation and execution choices to the system. Today Roslyn binds selected C# forms, Weightless stores and executes versioned programs, and independent C# references check their observations. The experiments also retain inputs that defeat a proposed equivalence. [Research goals and the tenfold compaction milestone](GOALS.md) · [Product review and evidence by experiment](docs/PRODUCT-SETTLEMENT-2026-11-24.md)
 
 New to the repository? Replay the inventory experiment from the [agent quickstart](AGENTS.md). External contributors can propose improvements as new experiments through the [pull-request workflow](CONTRIBUTING.md).
-
-Explore [all 16 experiments](experiments/0016-PortableArtifacts/evidence-v2/all-experiments.html) or [the first five with their original benchmark source](experiments/0016-PortableArtifacts/evidence-v2/initial-experiments.html). On GitHub, choose **Download raw file** and open the HTML in a browser. Compare counterexamples, caller-visible writes and encoded sizes, then inspect or recover the evidence. [Browser hosting and publication workflow](docs/EXPERIMENT-PUBLICATION.md#read-in-a-browser)
 
 ## Measured changes in encoded size
 
@@ -20,11 +20,22 @@ Explore [all 16 experiments](experiments/0016-PortableArtifacts/evidence-v2/all-
 | 2 repeated checked Adds | Packed v1 → run encoding | 22 → 18 bytes | **18.2%** |
 | Guarded arithmetic selector | Baseline → packed selector | 74 → 70 bytes | **5.4%** |
 | Array store and load (either tested order) | Baseline → packed v1 | 46 → 45 bytes | **2.2%** |
+| Four Add/Multiply repeats, wrapping and checked pair | Two repeat images → direct wrapping expression and checked repeat | 24 → 23 bytes | **4.17%** |
 | Fixed-buffer branch and helper call | Baseline → packed v1 | 62 → 61 bytes | **1.6%** |
 | Ordered Add preconditions | Input guards v1 → zlib | 39 → 40 bytes | **−2.6%** (grew) |
 | Running balances from array to list | Balance history v1 → zlib | 31 → 35 bytes | **−12.9%** (grew) |
 
 The largest reductions came from runs of repeated operations. The run encoding expands those Adds again for execution. Applying it to the 61-byte buffer graph saved **zero further bytes** because the graph contains only one Add. The table measures complete program files, including their framing. [Core measurements](experiments/0004-TypedContext/evidence-v1/report.md) · [Run encoding](experiments/0007-Capacity/README.md#v3-experiment) · [Selector measurements](experiments/0008-Transfer/README.md#v3-experiment) · [Array schedule images](experiments/0009-EffectOrder/evidence-v3/)
+
+**When does order matter?** Starting at 5, four rounds of adding 3 and doubling return **170**. Moving all four additions to the front gives **272**. The [arithmetic experiment](experiments/0017-ArithmeticSequencing/README.md) found a three-step expression that preserves every checked return or exception type. Four inputs still reveal a different faulting operation. Keeping the checked repeat preserves that distinction at the same size. The one byte saved comes from the wrapping program on a host that already reads both formats.
+
+## Explore the experiments with HTML Anything
+
+Each HTML Anything edition brings the comparisons and their supporting evidence together in one offline file. In the [inventory experiment](https://dotnetchris.github.io/Weightless/#experiment-0013), two programs both return `11`. Compare the lists they leave behind to see why only one keeps the caller's contract.
+
+Choose **Download HTML** to keep a local copy. You can inspect the original inputs and results in the browser or [verify the file and recover its evidence archive](docs/EXPERIMENT-PUBLICATION.md#after-each-run). The [retained collection](experiments/0016-PortableArtifacts/evidence-v3/all-experiments.html) includes [Arithmetic Sequencing](experiments/0017-ArithmeticSequencing/README.md), where regrouping Add and Multiply changes the return at `x = 5` from 13 to 16.
+
+On the Weightless site, [explore the full collection](https://dotnetchris.github.io/Weightless/) or [start with the first five and their original benchmark source](https://dotnetchris.github.io/Weightless/initial-experiments.html).
 
 ## Property mapping and array-to-list traversal
 
