@@ -1,0 +1,7 @@
+<Project>
+  <Import Project="../../0006-Settlement/support-v1/LabRoute.props" />
+  <ItemGroup>
+    <Compile Include="$(MSBuildThisFileDirectory)*.cs" LinkBase="Arithmetic" />
+    <Compile Include="$(MSBuildThisFileDirectory)../../0007-Capacity/v3/RunPackedCodec.cs" Link="RunPackedCodec.cs" />
+  </ItemGroup>
+</Project>

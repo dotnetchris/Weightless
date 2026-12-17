@@ -26,6 +26,21 @@ try {
     foreach ($route in $routes) {
         dotnet run -c Release --project $route.FullName -- "$relative/labs"
     }
+    $arithmetic = 'experiments/0017-ArithmeticSequencing'
+    foreach ($version in 1..4) {
+        dotnet run -c Release --project "$arithmetic/v$version" -- "$relative/labs"
+        $fresh = "$relative/labs/0006-v1/arithmetic-sequencing/v$version"
+        $retained = @(Get-ChildItem -LiteralPath "$arithmetic/evidence-v$version" -File)
+        $freshNames = @(Get-ChildItem -LiteralPath $fresh -File -Name)
+        if (Compare-Object -ReferenceObject $retained.Name -DifferenceObject $freshNames -CaseSensitive) {
+            throw "Arithmetic Sequencing v$version produced a different evidence inventory."
+        }
+        foreach ($file in $retained) {
+            if ((Get-FileHash -LiteralPath $file.FullName).Hash -ne (Get-FileHash -LiteralPath "$fresh/$($file.Name)").Hash) {
+                throw "Arithmetic Sequencing v$version differs from the retained file $($file.Name)."
+            }
+        }
+    }
     $result = "$relative/labs/0006-v1/product-settlement/v1/result.json"
     if ((Get-FileHash $result).Hash -ne (Get-FileHash experiments/0013-ProductSettlement/evidence-v1/result.json).Hash) {
         throw 'Product settlement differs from the retained evidence.'
@@ -35,6 +50,13 @@ try {
     foreach ($edition in 'all-experiments','initial-experiments') {
         dotnet run -c Release --no-build --project src/Weightless.Publish -- verify "$lab/evidence-v2/$edition.html" --json
     }
-    Write-Host "Verified $($routes.Count) routes and both editions. Replay outputs are in $relative."
+    $rebuiltPages = "$relative/publications/pages-index.html"
+    & "$lab/v3/publish.ps1" -Output $rebuiltPages
+    $retainedPages = "$lab/evidence-v3/all-experiments.html"
+    if ((Get-FileHash -LiteralPath $rebuiltPages).Hash -ne (Get-FileHash -LiteralPath $retainedPages).Hash) {
+        throw 'The rebuilt Pages collection differs from the retained HTML.'
+    }
+    dotnet run -c Release --no-build --project src/Weightless.Publish -- verify $retainedPages --json
+    Write-Host "Verified $($routes.Count + 4) routes and the retained editions. Replay outputs are in $relative."
 }
 finally { Pop-Location }

@@ -30,9 +30,9 @@ The largest reductions came from runs of repeated operations. The run encoding e
 
 Each HTML Anything edition brings the comparisons and their supporting evidence together in one offline file. In the [inventory experiment](https://dotnetchris.github.io/Weightless/#experiment-0013), two programs both return `11`. Compare the lists they leave behind to see why only one keeps the caller's contract.
 
-Choose **Download HTML** to keep a local copy. You can inspect the original inputs and results in the browser or [verify the file and recover its evidence archive](docs/EXPERIMENT-PUBLICATION.md#after-each-run). A clone includes [both offline editions](experiments/0016-PortableArtifacts/evidence-v2/).
+Choose **Download HTML** to keep a local copy. You can inspect the original inputs and results in the browser or [verify the file and recover its evidence archive](docs/EXPERIMENT-PUBLICATION.md#after-each-run). The [retained collection](experiments/0016-PortableArtifacts/evidence-v3/all-experiments.html) includes [Arithmetic Sequencing](experiments/0017-ArithmeticSequencing/README.md), where regrouping Add and Multiply changes the return at `x = 5` from 13 to 16.
 
-On the Weightless site, [explore all 16 experiments](https://dotnetchris.github.io/Weightless/) or [start with the first five and their original benchmark source](https://dotnetchris.github.io/Weightless/initial-experiments.html).
+On the Weightless site, [explore the full collection](https://dotnetchris.github.io/Weightless/) or [start with the first five and their original benchmark source](https://dotnetchris.github.io/Weightless/initial-experiments.html).
 
 ## Property mapping and array-to-list traversal
 

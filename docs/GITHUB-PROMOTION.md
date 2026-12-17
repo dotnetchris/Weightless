@@ -11,9 +11,9 @@ Use PowerShell 7.4 or later from the repository root. The example targets `dotne
 | Manual run of the Pages workflow on upstream `main` | Same checks and release path | Redeploy |
 | Monday 05:23 UTC or manual CodeQL run | Analyze C#, JavaScript/TypeScript and GitHub Actions | None |
 
-Verification runs the Release build, core suite and 12 wire comparisons, lab routes 0006–0014, exact Product Settlement comparison, milestone accounting, v2 recovery checks and both CLI verifications. Browser tests cover Chromium and Firefox offline and over loopback. Windows checks the original pilot and loads both editions in WebView2. A refuted hypothesis passes when its counterexample is reproduced. The CodeQL gate requires successful analyses. Review alerts separately. A successful analysis does not mean zero findings.
+Verification runs the Release build, core suite and 12 wire comparisons, lab routes 0006–0014 and 0017, exact Product Settlement and arithmetic evidence comparisons, milestone accounting, and the recovery and publication checks. Browser tests cover Chromium and Firefox offline and over loopback. Windows checks the original pilot and loads both editions in WebView2. A refuted hypothesis passes when its counterexample is reproduced. The CodeQL gate requires successful analyses. Review alerts separately. A successful analysis does not mean zero findings.
 
-The release uses the retained files at the triggering commit. The v2 checks rebuild both from their pinned inputs and compare HTML hashes. A new experiment only appears online after its edition has been intentionally updated and reviewed. No model runs in CI. The [publication guide](EXPERIMENT-PUBLICATION.md) explains how to prepare new evidence. Keep old controls, update the two staging paths and matching tests when promoting a new edition, and check all embedded files for redistribution rights and secrets.
+The release uses the retained files at the triggering commit. The checks rebuild and compare both the historical editions and the current 0001–0017 collection. A new experiment appears online once its edition has been updated, reviewed and deployed. The build uses the retained plans. Keep earlier editions as controls, update the corresponding staging and verification paths, and review embedded files for redistribution rights and secrets. [Publication guide](EXPERIMENT-PUBLICATION.md) · [Collection verification](../experiments/0016-PortableArtifacts/evidence-v3/report.md)
 
 ## 1. Local checks and read-only audit
 
@@ -89,7 +89,7 @@ If a job fails, inspect `gh run view $run --repo $repo --log-failed`. Resolve se
 
 ## 5. Verify what readers receive
 
-Open the reported URL, its `#experiment-0013` fragment, and `initial-experiments.html`. Check the history difference in the append-delta control. Save both hosted files to a new directory and verify the actual served bytes against the merge and signing workflow. Use the commit from the deployed run if a newer merge has since deployed.
+Open the reported URL, its `#experiment-0013` and `#experiment-0017` fragments, and `initial-experiments.html`. Check the history difference in the append-delta control and the ordered versus regrouped returns at 5. Save both hosted files to a new directory and verify the actual served bytes against the merge and signing workflow. Use the commit from the deployed run if a newer merge has since deployed.
 
 ```powershell
 $download = New-Item -ItemType Directory -Path "artifacts/site-$merge"

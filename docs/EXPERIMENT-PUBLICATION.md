@@ -2,7 +2,7 @@
 
 Post-tabulate every Weightless experiment after its replay and evidence retention step. Give readers an offline HTML file they can compare and inspect directly. Lead with the question, comparator, deciding observations and verdict. Put competing outcomes in the same table when that helps a reader infer what changed. Include negative controls, counterexamples, caller-visible state, proof assumptions, unresolved questions and comparable byte accounting. Cite the original file or JSON Pointer behind each readout. The saved experiment remains the authority.
 
-[All retained experiments](../experiments/0016-PortableArtifacts/evidence-v2/all-experiments.html) · [The fixed-provenance first five](../experiments/0016-PortableArtifacts/evidence-v2/initial-experiments.html) · [Example plans](../experiments/0016-PortableArtifacts/v2)
+[All retained experiments](../experiments/0016-PortableArtifacts/evidence-v3/all-experiments.html) · [The fixed-provenance first five](../experiments/0016-PortableArtifacts/evidence-v2/initial-experiments.html) · [Current edition and verification](../experiments/0016-PortableArtifacts/evidence-v3/report.md)
 
 ## Read in a browser
 
@@ -12,9 +12,9 @@ The [Pages workflow](../.github/workflows/experiment-pages.yml) runs after a pus
 
 1. Follow the [first promotion and verification guide](GITHUB-PROMOTION.md) to audit settings, run the first PR checks and enable Pages and branch protection before merging.
 2. Each subsequent merge reruns verification and CodeQL on the new commit. Both must succeed before the workflow attests and deploys the two HTML files. A pull request alone never publishes.
-3. Share the deployment URL for the full collection. Append `#experiment-0013` for Product Settlement or `initial-experiments.html` for the historical edition. The default project URL is `https://dotnetchris.github.io/Weightless/`. Check the deployment result before advertising it.
+3. Share the deployment URL for the full collection. Append `#experiment-0013` for Product Settlement, `#experiment-0017` for Arithmetic Sequencing, or `initial-experiments.html` for the historical edition. The default project URL is `https://dotnetchris.github.io/Weightless/`. Check the deployment result before advertising it.
 
-The site serves the same bytes as the offline editions. **Download HTML** in the evidence explorer saves a local copy. The original [verification record](../experiments/0016-PortableArtifacts/evidence-v2/report.md) lists the expected hashes.
+Pages takes `index.html` from the verified [0001–0017 collection](../experiments/0016-PortableArtifacts/evidence-v3/all-experiments.html) and serves the first-five edition at `initial-experiments.html`. **Download HTML** in the evidence explorer saves a byte-identical copy. Compare with the [collection digest](../experiments/0016-PortableArtifacts/evidence-v3/report.md) and the [first-five digest](../experiments/0016-PortableArtifacts/evidence-v2/report.md).
 
 ## After each run
 

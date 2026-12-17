@@ -8,7 +8,10 @@ const { pathToFileURL } = require("node:url");
 const { performance } = require("node:perf_hooks");
 const { chromium, firefox } = require(process.env.WEIGHTLESS_PLAYWRIGHT || "playwright");
 
-const [collection, initial, screenshot, large] = process.argv.slice(2);
+const inputs = process.argv.slice(2);
+const hasArithmetic = inputs[0] === "--arithmetic";
+const chapterCount = hasArithmetic ? 17 : 16;
+const [collection, initial, screenshot, large] = hasArithmetic ? inputs.slice(1) : inputs;
 assert(collection && initial, "Pass the collection and first-five HTML paths.");
 const hosted = new Map([
     ["/Weightless/", readFileSync(collection)],
@@ -41,9 +44,10 @@ async function main() {
             await page.goto(pathToFileURL(resolve(collection)).href);
             await page.locator("#controls").waitFor();
             const startup = Math.round(performance.now() - start);
-            assert.equal(await page.locator(".chapter").count(), 16);
-            assert(await page.locator(".chapter-index a").evaluateAll(links =>
-                links.length === 16 && links.every(link => document.getElementById(link.hash.slice(1))?.classList.contains("chapter"))));
+            assert.equal(await page.locator(".chapter").count(), chapterCount);
+            assert(await page.locator(".chapter-index a").evaluateAll((links, count) =>
+                links.length === count && links.every(link => document.getElementById(link.hash.slice(1))?.classList.contains("chapter")),
+                chapterCount));
             const expected = readFileSync(collection);
             await exactDownload(page, "#save-html", expected);
             await exactDownload(page, "#zip", embeddedZip(expected));
@@ -51,6 +55,17 @@ async function main() {
             assert.match(await page.locator("#source").innerText(), /"change": "append-delta"/);
             assert.match(await page.locator("#source").innerText(), /"value": 11/);
             assert.match(await page.locator("#source").innerText(), /"history": \[/);
+            if (hasArithmetic) {
+                const chapter = page.locator("#experiment-0017");
+                const collision = chapter.getByRole("table", { name: "Inventory collision", exact: true });
+                assert.deepEqual(await collision.locator("tbody tr").first().locator("td").allTextContents(),
+                    ["Wrapping", "5", "13", "13", "16", "true"]);
+                const repeated = chapter.getByRole("table", { name: "Ordered body and grouped control", exact: true });
+                assert.deepEqual(await repeated.locator("tbody tr").first().locator("td").allTextContents(),
+                    ["Wrapping", "5", "170", "272", "272"]);
+                await chapter.locator("a[data-pointer='/finding/evidence/inventoryControls']").click();
+                assert.match(await page.locator("#source").innerText(), /"callerEqual": false/);
+            }
             const searchStart = performance.now();
             await page.locator("#filter").fill("baseline-v1/add-checked.wlb");
             assert.equal(await page.locator("#inventory li:visible").count(), 1);
@@ -103,10 +118,15 @@ async function main() {
             await online.route("**/*", route => route.request().url().startsWith(loopback + "/")
                 ? route.continue() : route.abort());
             await online.goto(loopback + "/Weightless/#experiment-0013");
-            assert.equal(await online.locator(".chapter").count(), 16);
+            assert.equal(await online.locator(".chapter").count(), chapterCount);
             assert.equal(await online.locator(":target").getAttribute("id"), "experiment-0013");
             await exactDownload(online, "#save-html", expected);
             await exactDownload(online, "#zip", embeddedZip(expected));
+            if (hasArithmetic) {
+                await online.goto(loopback + "/Weightless/#experiment-0017");
+                assert.equal(await online.locator(":target").getAttribute("id"), "experiment-0017");
+                assert.match(await online.locator(":target").innerText(), /-2147483574/);
+            }
             await online.goto(loopback + "/Weightless/initial-experiments.html");
             assert.equal(await online.locator(".chapter").count(), 5);
             await exactDownload(online, "#save-html", readFileSync(initial));

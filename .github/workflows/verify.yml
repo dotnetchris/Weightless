@@ -51,7 +51,7 @@ jobs:
           export WEIGHTLESS_PLAYWRIGHT="$RUNNER_TEMP/browser/node_modules/playwright"
           node "$WEIGHTLESS_PLAYWRIGHT/cli.js" install --with-deps chromium firefox
           lab=experiments/0016-PortableArtifacts
-          node "$lab/v2/browser-check.cjs" "$lab/evidence-v2/all-experiments.html" "$lab/evidence-v2/initial-experiments.html"
+          node "$lab/v2/browser-check.cjs" --arithmetic "$lab/evidence-v3/all-experiments.html" "$lab/evidence-v2/initial-experiments.html"
 
   windows:
     name: Windows pilot and WebView2
@@ -73,7 +73,7 @@ jobs:
           $PSNativeCommandUseErrorActionPreference = $true
           $lab = 'experiments/0016-PortableArtifacts'
           dotnet run -c Release --project "$lab/v1" -- check "$lab/evidence-v1/initial.html"
-          dotnet run -c Release --project src/Weightless.Viewer -- --probe "$lab/evidence-v2/initial-experiments.html" "$lab/evidence-v2/all-experiments.html"
+          dotnet run -c Release --project src/Weightless.Viewer -- --probe "$lab/evidence-v2/initial-experiments.html" "$lab/evidence-v3/all-experiments.html"
 
   gate:
     name: Weightless verification

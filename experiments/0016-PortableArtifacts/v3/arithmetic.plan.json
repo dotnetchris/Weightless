@@ -1,0 +1,573 @@
+{
+  "version": 1,
+  "title": "Arithmetic sequencing",
+  "sections": [
+    {
+      "chapter": "0017",
+      "title": "Arithmetic sequencing",
+      "interpretation": "At x = 5, A returns 16 and B returns 13 with either overflow policy. The Add-first inventory image produced the same bytes for both and returned 16 for regrouped B. All three ordered codecs reproduced their own C# references in a fresh process. The Add-only control returned 14 in both orders at 5. The contract includes the returned Int32 or exception type. There are no caller-owned writes. WAS shrank all six images. The collection grew when the added source was charged. Two complete graph formats tied at 27 bytes per program. WAS uses 10 bytes. The six-image collection shrank from 162 to 60 bytes and grew to 5,233 after charging source.",
+      "evidence": [
+        {
+          "path": "experiments/0017-ArithmeticSequencing/evidence-v1/result.json"
+        },
+        {
+          "path": "experiments/0017-ArithmeticSequencing/README.md"
+        },
+        {
+          "path": "experiments/0007-Capacity/evidence-v3/result.json"
+        }
+      ],
+      "readouts": [
+        {
+          "title": "Inventory collision",
+          "evidence": {
+            "path": "experiments/0017-ArithmeticSequencing/evidence-v1/result.json",
+            "pointer": "/finding/evidence/inventoryControls"
+          },
+          "columns": [
+            {
+              "label": "Policy",
+              "pointer": "/policy"
+            },
+            {
+              "label": "Input",
+              "pointer": "/input"
+            },
+            {
+              "label": "Expected B",
+              "pointer": "/expectedB/display"
+            },
+            {
+              "label": "Decoded B",
+              "pointer": "/actualB/outcome/display"
+            },
+            {
+              "label": "Regrouped B",
+              "pointer": "/regroupedB/outcome/display"
+            },
+            {
+              "label": "Exact same inventory bytes",
+              "pointer": "/collision"
+            }
+          ]
+        },
+        {
+          "title": "C# and decoded outcomes",
+          "evidence": {
+            "path": "experiments/0017-ArithmeticSequencing/evidence-v1/result.json",
+            "pointer": "/finding/evidence/replayRows"
+          },
+          "columns": [
+            {
+              "label": "Program",
+              "pointer": "/program"
+            },
+            {
+              "label": "Policy",
+              "pointer": "/policy"
+            },
+            {
+              "label": "Input",
+              "pointer": "/input"
+            },
+            {
+              "label": "C# reference",
+              "pointer": "/expected/display"
+            },
+            {
+              "label": "WAS replay",
+              "pointer": "/actual/outcome/display"
+            },
+            {
+              "label": "Packed graph",
+              "pointer": "/packed/display"
+            },
+            {
+              "label": "Run graph",
+              "pointer": "/run/display"
+            },
+            {
+              "label": "First intermediate",
+              "pointer": "/actual/trace/0/result/display"
+            }
+          ]
+        },
+        {
+          "title": "Caller observation and first different step",
+          "evidence": {
+            "path": "experiments/0017-ArithmeticSequencing/evidence-v1/result.json",
+            "pointer": "/finding/evidence/decisionRows"
+          },
+          "columns": [
+            {
+              "label": "Policy",
+              "pointer": "/policy"
+            },
+            {
+              "label": "Input",
+              "pointer": "/input"
+            },
+            {
+              "label": "Left",
+              "pointer": "/left"
+            },
+            {
+              "label": "Left result or exception",
+              "pointer": "/leftOutcome/display"
+            },
+            {
+              "label": "Left fault",
+              "pointer": "/leftFault"
+            },
+            {
+              "label": "Right",
+              "pointer": "/right"
+            },
+            {
+              "label": "Right result or exception",
+              "pointer": "/rightOutcome/display"
+            },
+            {
+              "label": "Right fault",
+              "pointer": "/rightFault"
+            },
+            {
+              "label": "First different step",
+              "pointer": "/firstTraceDifference"
+            },
+            {
+              "label": "Caller agreement",
+              "pointer": "/callerEqual"
+            }
+          ]
+        },
+        {
+          "title": "Complete equivalent image sizes",
+          "evidence": {
+            "path": "experiments/0017-ArithmeticSequencing/evidence-v1/result.json",
+            "pointer": "/finding/evidence/images"
+          },
+          "columns": [
+            {
+              "label": "Program",
+              "pointer": "/program"
+            },
+            {
+              "label": "Policy",
+              "pointer": "/policy"
+            },
+            {
+              "label": "Packed bytes",
+              "pointer": "/packedBytes"
+            },
+            {
+              "label": "Run bytes",
+              "pointer": "/runBytes"
+            },
+            {
+              "label": "WAS bytes",
+              "pointer": "/candidate/bytes"
+            },
+            {
+              "label": "Bytes saved",
+              "pointer": "/comparison/bytesSaved"
+            },
+            {
+              "label": "Percent saved",
+              "pointer": "/comparison/percentSaved"
+            },
+            {
+              "label": "Result",
+              "pointer": "/comparison/change"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "chapter": "0017",
+      "title": "V2 · Checked rewrite admissions",
+      "interpretation": "A and C both compute 2x + 6 modulo 2³². Checked A succeeds from −1,073,741,827 through 1,073,741,820. Checked C succeeds from −1,073,741,824 through the same upper bound. Their caller outcomes disagree on three inputs. Observing the operation name distinguishes six more inputs where both throw. The guard falls back to A on each refusal. The interval partition accounts for all Int32 inputs. Independent C# probes exercise the endpoints and their neighbors. The checked guard needs both 10-byte images and 1,873 bytes of shared source, giving 1,893 bytes versus 10.",
+      "evidence": [
+        {
+          "path": "experiments/0017-ArithmeticSequencing/evidence-v2/result.json",
+          "pointer": "/finding/evidence/proof"
+        },
+        {
+          "path": "experiments/0017-ArithmeticSequencing/evidence-v2/result.json",
+          "pointer": "/finding/evidence/sizeAccounting"
+        },
+        {
+          "path": "experiments/0017-ArithmeticSequencing/v2/Guard.cs"
+        }
+      ],
+      "readouts": [
+        {
+          "title": "Checked boundary witnesses",
+          "evidence": {
+            "path": "experiments/0017-ArithmeticSequencing/evidence-v2/result.json",
+            "pointer": "/finding/evidence/decisionRows"
+          },
+          "columns": [
+            {
+              "label": "Input",
+              "pointer": "/input"
+            },
+            {
+              "label": "A C#",
+              "pointer": "/expectedA/display"
+            },
+            {
+              "label": "A decoded",
+              "pointer": "/a/outcome/display"
+            },
+            {
+              "label": "C C#",
+              "pointer": "/expectedC/display"
+            },
+            {
+              "label": "C decoded",
+              "pointer": "/c/outcome/display"
+            },
+            {
+              "label": "Outcome admits C",
+              "pointer": "/weakAdmits"
+            },
+            {
+              "label": "Operation admits C",
+              "pointer": "/strongAdmits"
+            }
+          ]
+        },
+        {
+          "title": "Checked domain by first fault",
+          "evidence": {
+            "path": "experiments/0017-ArithmeticSequencing/evidence-v2/result.json",
+            "pointer": "/finding/evidence/checkedBands"
+          },
+          "columns": [
+            {
+              "label": "Lower x",
+              "pointer": "/interval/minimum"
+            },
+            {
+              "label": "Upper x",
+              "pointer": "/interval/maximum"
+            },
+            {
+              "label": "Inputs",
+              "pointer": "/interval/count"
+            },
+            {
+              "label": "A first fault",
+              "pointer": "/aFault"
+            },
+            {
+              "label": "C first fault",
+              "pointer": "/cFault"
+            },
+            {
+              "label": "Outcome admits C",
+              "pointer": "/weakAdmits"
+            },
+            {
+              "label": "Operation admits C",
+              "pointer": "/strongAdmits"
+            }
+          ]
+        },
+        {
+          "title": "All Int32 admissions",
+          "evidence": {
+            "path": "experiments/0017-ArithmeticSequencing/evidence-v2/result.json",
+            "pointer": "/finding/evidence/admissions"
+          },
+          "columns": [
+            {
+              "label": "Policy",
+              "pointer": "/policy"
+            },
+            {
+              "label": "Contract",
+              "pointer": "/contract"
+            },
+            {
+              "label": "Admitted",
+              "pointer": "/admitted"
+            },
+            {
+              "label": "Refused",
+              "pointer": "/refused"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "chapter": "0017",
+      "title": "V3 · Recovering an ordered repeat",
+      "interpretation": "At x = 5, four copies return 16, 38, 82 and 170 in order. Grouping the four Adds before the four multiplies returns 272. At x = 134,217,723, checked repetition first faults at Multiply in step 8. Two copies are the first saving against explicit WAS. Zero, one and the interrupted fixture grow under the WAR literal fallback. The reported collection includes the shared decoder cost. Adding 3,199 shared source bytes to the 206-byte WAR collection produces 3,405 bytes versus 2,746 for explicit WAS.",
+      "evidence": [
+        {
+          "path": "experiments/0017-ArithmeticSequencing/evidence-v3/result.json",
+          "pointer": "/finding/evidence/sizeAccounting"
+        },
+        {
+          "path": "experiments/0017-ArithmeticSequencing/evidence-v3/result.json",
+          "pointer": "/finding/evidence/rejections"
+        },
+        {
+          "path": "experiments/0017-ArithmeticSequencing/v3/RepeatCodec.cs"
+        }
+      ],
+      "readouts": [
+        {
+          "title": "Ordered body and grouped control",
+          "evidence": {
+            "path": "experiments/0017-ArithmeticSequencing/evidence-v3/result.json",
+            "pointer": "/finding/evidence/controls"
+          },
+          "columns": [
+            {
+              "label": "Policy",
+              "pointer": "/policy"
+            },
+            {
+              "label": "Input",
+              "pointer": "/input"
+            },
+            {
+              "label": "Ordered return",
+              "pointer": "/ordered/outcome/display"
+            },
+            {
+              "label": "Grouped C# reference",
+              "pointer": "/groupedExpected/display"
+            },
+            {
+              "label": "Grouped replay",
+              "pointer": "/grouped/outcome/display"
+            }
+          ]
+        },
+        {
+          "title": "Trace of four repetitions",
+          "evidence": {
+            "path": "experiments/0017-ArithmeticSequencing/evidence-v3/result.json",
+            "pointer": "/finding/evidence/steps"
+          },
+          "columns": [
+            {
+              "label": "Policy",
+              "pointer": "/policy"
+            },
+            {
+              "label": "Input",
+              "pointer": "/input"
+            },
+            {
+              "label": "Step",
+              "pointer": "/number"
+            },
+            {
+              "label": "Operation",
+              "pointer": "/operation"
+            },
+            {
+              "label": "Accumulator before",
+              "pointer": "/before"
+            },
+            {
+              "label": "Operand",
+              "pointer": "/operand"
+            },
+            {
+              "label": "After or fault",
+              "pointer": "/result/display"
+            }
+          ]
+        },
+        {
+          "title": "Repetition, literal fallback and graph sizes",
+          "evidence": {
+            "path": "experiments/0017-ArithmeticSequencing/evidence-v3/result.json",
+            "pointer": "/finding/evidence/sizes"
+          },
+          "columns": [
+            {
+              "label": "Program",
+              "pointer": "/fixture"
+            },
+            {
+              "label": "Policy",
+              "pointer": "/policy"
+            },
+            {
+              "label": "Operations",
+              "pointer": "/operations"
+            },
+            {
+              "label": "Explicit WAS",
+              "pointer": "/explicit/bytes"
+            },
+            {
+              "label": "Packed graph",
+              "pointer": "/packed/bytes"
+            },
+            {
+              "label": "Run graph",
+              "pointer": "/run/bytes"
+            },
+            {
+              "label": "WAR literal",
+              "pointer": "/literal/bytes"
+            },
+            {
+              "label": "Selected WAR",
+              "pointer": "/selected/bytes"
+            },
+            {
+              "label": "WAR frame",
+              "pointer": "/framingBytes"
+            },
+            {
+              "label": "WAR counts",
+              "pointer": "/countBytes"
+            },
+            {
+              "label": "WAR body",
+              "pointer": "/bodyBytes"
+            },
+            {
+              "label": "Saved vs WAS",
+              "pointer": "/versusExplicit/bytesSaved"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "chapter": "0017",
+      "title": "V4 · Collapsing four repeats to an affine function",
+      "interpretation": "At −134,217,729, the checked ordered program returns −2,147,483,574 and direct multiplication by 16 throws. Widening 16x + 90 in Int64 preserves the outcome because all eight prefix intervals intersect in the range of the final Multiply. Narrowing changes the named fault on an overflow. A guard widens on the success interval and runs the original repeat image elsewhere, preserving the stepwise faults. On the WAR host, the two images for the outcome contract shrink from 24 to 22 bytes. The two images for the fault contract grow to 43 bytes. The affine decoder and evaluator add 5,064 source bytes to either collection.",
+      "evidence": [
+        {
+          "path": "experiments/0017-ArithmeticSequencing/evidence-v4/result.json",
+          "pointer": "/finding/evidence/proof"
+        },
+        {
+          "path": "experiments/0017-ArithmeticSequencing/evidence-v4/result.json",
+          "pointer": "/finding/evidence/sizeAccounting"
+        },
+        {
+          "path": "experiments/0017-ArithmeticSequencing/v4/DerivedCodec.cs"
+        }
+      ],
+      "readouts": [
+        {
+          "title": "Direct, widened and guarded outcomes",
+          "evidence": {
+            "path": "experiments/0017-ArithmeticSequencing/evidence-v4/result.json",
+            "pointer": "/finding/evidence/decisionRows"
+          },
+          "columns": [
+            {
+              "label": "Policy",
+              "pointer": "/policy"
+            },
+            {
+              "label": "Mode",
+              "pointer": "/mode"
+            },
+            {
+              "label": "Input",
+              "pointer": "/input"
+            },
+            {
+              "label": "Stepwise C#",
+              "pointer": "/originalExpected/display"
+            },
+            {
+              "label": "Stepwise replay",
+              "pointer": "/original/display"
+            },
+            {
+              "label": "Replacement C#",
+              "pointer": "/expected/display"
+            },
+            {
+              "label": "Replacement replay",
+              "pointer": "/actual/outcome/display"
+            },
+            {
+              "label": "Stepwise fault",
+              "pointer": "/originalFaultOperation"
+            },
+            {
+              "label": "Replacement fault",
+              "pointer": "/actual/faultOperation"
+            },
+            {
+              "label": "Execution path",
+              "pointer": "/actual/path"
+            }
+          ]
+        },
+        {
+          "title": "Checked ranges of each original step",
+          "evidence": {
+            "path": "experiments/0017-ArithmeticSequencing/evidence-v4/result.json",
+            "pointer": "/finding/evidence/prefixes"
+          },
+          "columns": [
+            {
+              "label": "Step",
+              "pointer": "/step"
+            },
+            {
+              "label": "Operation",
+              "pointer": "/operation"
+            },
+            {
+              "label": "Factor",
+              "pointer": "/factor"
+            },
+            {
+              "label": "Offset",
+              "pointer": "/offset"
+            },
+            {
+              "label": "First valid x",
+              "pointer": "/minimum"
+            },
+            {
+              "label": "Last valid x",
+              "pointer": "/maximum"
+            }
+          ]
+        },
+        {
+          "title": "Checked success intervals",
+          "evidence": {
+            "path": "experiments/0017-ArithmeticSequencing/evidence-v4/result.json",
+            "pointer": "/finding/evidence/successIntervals"
+          },
+          "columns": [
+            {
+              "label": "Method",
+              "pointer": "/method"
+            },
+            {
+              "label": "First valid x",
+              "pointer": "/minimum"
+            },
+            {
+              "label": "Last valid x",
+              "pointer": "/maximum"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

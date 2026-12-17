@@ -1,0 +1,6 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <Import Project="../support/ArithmeticRoute.props" />
+  <ItemGroup>
+    <Compile Include="../v3/RepeatCodec.cs" Link="RepeatCodec.cs" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,72 @@
+{
+  "version": 1,
+  "id": "weightless-0001-0017",
+  "revision": "621914a2b0f8060546b2f2ca3e133debf56214a4",
+  "roots": [
+    "LICENSE",
+    "GOALS.md",
+    "Weightless.slnx",
+    "src/Weightless",
+    "experiments",
+    "docs/GRAPH-FORMAT-V1.md",
+    "docs/THANKSGIVING-AGENT-HANDOFF.md",
+    "docs/LAB-HANDOFF.md",
+    "docs/PRACTICAL-LAB-HANDOFF.md",
+    "docs/PRODUCT-SETTLEMENT-2026-11-24.md",
+    "docs/PRACTICAL-SIZE-HANDOFF.md",
+    "docs/SETTLEMENT-2026-11-23.md",
+    "docs/EXPERIMENT-ARTIFACT-HANDOFF.md"
+  ],
+  "published": [
+    "docs/ARITHMETIC-SEQUENCING-HANDOFF.md",
+    "experiments/0017-ArithmeticSequencing/README.md",
+    "experiments/0017-ArithmeticSequencing/support/ArithmeticRoute.props",
+    "experiments/0017-ArithmeticSequencing/support/Fixtures.cs",
+    "experiments/0017-ArithmeticSequencing/support/GraphComparator.cs",
+    "experiments/0017-ArithmeticSequencing/support/Replay.cs",
+    "experiments/0017-ArithmeticSequencing/support/SequenceCodec.cs",
+    "experiments/0017-ArithmeticSequencing/v1/Program.cs",
+    "experiments/0017-ArithmeticSequencing/v1/ArithmeticSequencing.csproj",
+    "experiments/0017-ArithmeticSequencing/v2/ArithmeticGuards.csproj",
+    "experiments/0017-ArithmeticSequencing/v2/Guard.cs",
+    "experiments/0017-ArithmeticSequencing/v2/Program.cs",
+    "experiments/0017-ArithmeticSequencing/v3/ArithmeticRepetition.csproj",
+    "experiments/0017-ArithmeticSequencing/v3/Program.cs",
+    "experiments/0017-ArithmeticSequencing/v3/RepeatCodec.cs",
+    "experiments/0017-ArithmeticSequencing/v4/DerivedArithmetic.csproj",
+    "experiments/0017-ArithmeticSequencing/v4/DerivedCodec.cs",
+    "experiments/0017-ArithmeticSequencing/v4/Program.cs",
+    "experiments/0017-ArithmeticSequencing/evidence-v1",
+    "experiments/0017-ArithmeticSequencing/evidence-v2",
+    "experiments/0017-ArithmeticSequencing/evidence-v3",
+    "experiments/0017-ArithmeticSequencing/evidence-v4"
+  ],
+  "dependencies": [
+    {
+      "name": ".NET SDK",
+      "version": "10.0.401",
+      "sha256": null,
+      "retrieval": "https://dotnet.microsoft.com/download/dotnet/10.0",
+      "effect": "Replay the core suite and labs."
+    },
+    {
+      "name": "Lean",
+      "version": "4.8.0",
+      "sha256": null,
+      "retrieval": "https://releases.lean-lang.org/",
+      "effect": "Recheck the archived model theorem."
+    }
+  ],
+  "reproduction": [
+    "dotnet run -c Release --project src/Weightless -- suite artifacts/replay",
+    "dotnet run -c Release --project experiments/0013-ProductSettlement/v1 -- artifacts/labs",
+    "dotnet run -c Release --project experiments/0014-PracticalImageSize/v2 -- artifacts/labs",
+    "dotnet run -c Release --project experiments/0015-MilestoneAccounting/regression-v1",
+    "dotnet run -c Release --project experiments/0007-Capacity/v3 -- artifacts/labs",
+    "dotnet run -c Release --project experiments/0017-ArithmeticSequencing/v1 -- artifacts/labs",
+    "dotnet run -c Release --project experiments/0017-ArithmeticSequencing/v2 -- artifacts/labs",
+    "dotnet run -c Release --project experiments/0017-ArithmeticSequencing/v3 -- artifacts/labs",
+    "dotnet run -c Release --project experiments/0017-ArithmeticSequencing/v4 -- artifacts/labs"
+  ],
+  "previousPayloadSha256": "4735238792822DC691AA27B482FE999A586FB149835251E1C1E8A3CCF5903B81"
+}

@@ -6,6 +6,7 @@
 
 ## Publications
 
+- [All experiments 0001–0017](evidence-v3/all-experiments.html) adds the four Arithmetic Sequencing versions to the pinned corpus and is the source for the GitHub Pages index. [Rebuild and verification](evidence-v3/report.md)
 - [All experiments 0001–0016](evidence-v2/all-experiments.html) covers the retained corpus at `621914a`, including the fixed pilot in chapter 0016. Each chapter links to retained versions, comparisons and evidence.
 - [Experiments 0001–0005](evidence-v2/initial-experiments.html) carries the exact 50 Git blobs recovered from the fixed pilot. Use this edition to replay the original benchmark source. The all-experiments collection includes the later host.
 - [Verification record](evidence-v2/report.md) · [Publisher and recovery commands](../../docs/EXPERIMENT-PUBLICATION.md) · [Format and implementation decisions](../../docs/EXPERIMENT-ARTIFACT-FORMAT.md)

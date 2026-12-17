@@ -1,0 +1,6101 @@
+{
+  "pipeline": "0006-v1",
+  "route": "arithmetic-sequencing/v3",
+  "parent": {
+    "id": "add.checked.plain",
+    "path": "experiments/0001-Addition/baseline-v1/add-checked.wlb",
+    "sha256": "F29EB79B426681794A0A7BDC22C47CF38B9792C93ADF96326CD3964563877B34"
+  },
+  "finding": {
+    "claim": "Storing one ordered body recovers repetition. Regrouping the same operations changes the result.",
+    "verdict": "tested",
+    "checksPassed": true,
+    "evidence": {
+      "parentRoute": "arithmetic-sequencing/v2",
+      "freshProcess": true,
+      "observation": "Returned Int32 or exception type. No stdout, effects or caller-owned writes.",
+      "firstSavings": [
+        {
+          "policy": "Wrapping",
+          "repetitions": 2
+        },
+        {
+          "policy": "Checked",
+          "repetitions": 2
+        }
+      ],
+      "sizes": [
+        {
+          "fixture": "alternating-0",
+          "policy": "Wrapping",
+          "repetitions": 0,
+          "operations": 0,
+          "explicit": {
+            "name": "alternating-0-wrapping.was",
+            "bytes": 6,
+            "sha256": "2E62ADE9AC40602371DFC133F1EDF58296A31DB95FD0461634D23BA1CD21D882"
+          },
+          "literal": {
+            "name": "alternating-0-wrapping.literal.war",
+            "bytes": 7,
+            "sha256": "8D887C8C718CCC99FFCD3807369082D6122E8D305EC268628C616E2968CB63FD"
+          },
+          "repeated": {
+            "name": "alternating-0-wrapping.repeat.war",
+            "bytes": 12,
+            "sha256": "B00288E47A1856E29AEC521E4E8F2E851EFD45684C48ED80E06E5BE2F38A962C"
+          },
+          "selected": {
+            "name": "alternating-0-wrapping.literal.war",
+            "bytes": 7,
+            "sha256": "8D887C8C718CCC99FFCD3807369082D6122E8D305EC268628C616E2968CB63FD"
+          },
+          "packed": {
+            "name": "alternating-0-wrapping.packed.wlp",
+            "bytes": 13,
+            "sha256": "D362A2AE3B2D537B877DCFF86A7D3E83833DB1937AF65C2213D9BF51CC23ED44"
+          },
+          "run": {
+            "name": "alternating-0-wrapping.run.wlp",
+            "bytes": 13,
+            "sha256": "27AD0A9A7B2FE8934B84904939FA7078FF99529B996BFFB1AEEE5A0293418918"
+          },
+          "graph": {
+            "name": "alternating-0-wrapping.packed.wlp",
+            "bytes": 13,
+            "sha256": "D362A2AE3B2D537B877DCFF86A7D3E83833DB1937AF65C2213D9BF51CC23ED44"
+          },
+          "framingBytes": 6,
+          "countBytes": 1,
+          "bodyBytes": 0,
+          "versusExplicit": {
+            "baselineBytes": 6,
+            "candidateBytes": 7,
+            "bytesSaved": -1,
+            "percentSaved": -16.67,
+            "change": "growth"
+          },
+          "versusGraph": {
+            "baselineBytes": 13,
+            "candidateBytes": 7,
+            "bytesSaved": 6,
+            "percentSaved": 46.15,
+            "change": "shrink"
+          }
+        },
+        {
+          "fixture": "alternating-1",
+          "policy": "Wrapping",
+          "repetitions": 1,
+          "operations": 2,
+          "explicit": {
+            "name": "alternating-1-wrapping.was",
+            "bytes": 10,
+            "sha256": "5CE44C0215661AE5995AA39DF98D467487D25EF6538FA9F1487D53773BBE92C8"
+          },
+          "literal": {
+            "name": "alternating-1-wrapping.literal.war",
+            "bytes": 11,
+            "sha256": "38D7F723677ED02EAD101447F19046DD059B05CBF266B039FDF1DA600ABBFEC9"
+          },
+          "repeated": {
+            "name": "alternating-1-wrapping.repeat.war",
+            "bytes": 12,
+            "sha256": "6E61148BDC46E85BE1167DEA49DA96308197E4129B9D55B5BDE78DB6184FD1D1"
+          },
+          "selected": {
+            "name": "alternating-1-wrapping.literal.war",
+            "bytes": 11,
+            "sha256": "38D7F723677ED02EAD101447F19046DD059B05CBF266B039FDF1DA600ABBFEC9"
+          },
+          "packed": {
+            "name": "alternating-1-wrapping.packed.wlp",
+            "bytes": 27,
+            "sha256": "A3A66E26580754ABFD230FECC5DCDAE58E345EA3AD82828067A5517A973EC141"
+          },
+          "run": {
+            "name": "alternating-1-wrapping.run.wlp",
+            "bytes": 27,
+            "sha256": "996752061A4F3906CAF90762DF965DDC649A0E05DE38B50D077A580680CCA667"
+          },
+          "graph": {
+            "name": "alternating-1-wrapping.packed.wlp",
+            "bytes": 27,
+            "sha256": "A3A66E26580754ABFD230FECC5DCDAE58E345EA3AD82828067A5517A973EC141"
+          },
+          "framingBytes": 6,
+          "countBytes": 1,
+          "bodyBytes": 4,
+          "versusExplicit": {
+            "baselineBytes": 10,
+            "candidateBytes": 11,
+            "bytesSaved": -1,
+            "percentSaved": -10,
+            "change": "growth"
+          },
+          "versusGraph": {
+            "baselineBytes": 27,
+            "candidateBytes": 11,
+            "bytesSaved": 16,
+            "percentSaved": 59.26,
+            "change": "shrink"
+          }
+        },
+        {
+          "fixture": "alternating-2",
+          "policy": "Wrapping",
+          "repetitions": 2,
+          "operations": 4,
+          "explicit": {
+            "name": "alternating-2-wrapping.was",
+            "bytes": 14,
+            "sha256": "CABA5E801FABD41BB6D46DB006AF4A348D8AA3093CA8DA4F5430760D7CF85696"
+          },
+          "literal": {
+            "name": "alternating-2-wrapping.literal.war",
+            "bytes": 15,
+            "sha256": "53ACD2BB36CA579E48BD5A2F622F45903008D0D6E4B79B12C3097EFF0CBF4EC6"
+          },
+          "repeated": {
+            "name": "alternating-2-wrapping.repeat.war",
+            "bytes": 12,
+            "sha256": "F06CC7A1AF3D9B30078EE451F7614895D2D7C4B085F23C7B77BC5C0950663393"
+          },
+          "selected": {
+            "name": "alternating-2-wrapping.repeat.war",
+            "bytes": 12,
+            "sha256": "F06CC7A1AF3D9B30078EE451F7614895D2D7C4B085F23C7B77BC5C0950663393"
+          },
+          "packed": {
+            "name": "alternating-2-wrapping.packed.wlp",
+            "bytes": 35,
+            "sha256": "6F5137EC4E9D2A909372E51D90EC36F9FDD0BAB1EEA80238A7E4085100223A02"
+          },
+          "run": {
+            "name": "alternating-2-wrapping.run.wlp",
+            "bytes": 35,
+            "sha256": "E17325E6D22AA5C1D965EFEE4B92E2FB19E3A047119641C821CE6D4C62D32B80"
+          },
+          "graph": {
+            "name": "alternating-2-wrapping.packed.wlp",
+            "bytes": 35,
+            "sha256": "6F5137EC4E9D2A909372E51D90EC36F9FDD0BAB1EEA80238A7E4085100223A02"
+          },
+          "framingBytes": 6,
+          "countBytes": 2,
+          "bodyBytes": 4,
+          "versusExplicit": {
+            "baselineBytes": 14,
+            "candidateBytes": 12,
+            "bytesSaved": 2,
+            "percentSaved": 14.29,
+            "change": "shrink"
+          },
+          "versusGraph": {
+            "baselineBytes": 35,
+            "candidateBytes": 12,
+            "bytesSaved": 23,
+            "percentSaved": 65.71,
+            "change": "shrink"
+          }
+        },
+        {
+          "fixture": "alternating-4",
+          "policy": "Wrapping",
+          "repetitions": 4,
+          "operations": 8,
+          "explicit": {
+            "name": "alternating-4-wrapping.was",
+            "bytes": 22,
+            "sha256": "B4AF472711EAA4D8076CA08037655B6AE9A51C528DA43317452BDD956FEDB4AF"
+          },
+          "literal": {
+            "name": "alternating-4-wrapping.literal.war",
+            "bytes": 23,
+            "sha256": "93284DCF9327D589176E5DB37F29245094F98AE88A6760ADFED84F1B4A8A30C7"
+          },
+          "repeated": {
+            "name": "alternating-4-wrapping.repeat.war",
+            "bytes": 12,
+            "sha256": "43969481FFC7ED2E33E49714C0D40F10BA526A839CCF80AAF326797C1BD01E71"
+          },
+          "selected": {
+            "name": "alternating-4-wrapping.repeat.war",
+            "bytes": 12,
+            "sha256": "43969481FFC7ED2E33E49714C0D40F10BA526A839CCF80AAF326797C1BD01E71"
+          },
+          "packed": {
+            "name": "alternating-4-wrapping.packed.wlp",
+            "bytes": 51,
+            "sha256": "7C5DE81E841AA43C6D3EF24AB5CF301EAE6E1A675C61366772F0DDB83FB1303F"
+          },
+          "run": {
+            "name": "alternating-4-wrapping.run.wlp",
+            "bytes": 51,
+            "sha256": "9EB63689DE341A58511B0439BEFFE740C174AA10C131ED8BDBBF218275CFE172"
+          },
+          "graph": {
+            "name": "alternating-4-wrapping.packed.wlp",
+            "bytes": 51,
+            "sha256": "7C5DE81E841AA43C6D3EF24AB5CF301EAE6E1A675C61366772F0DDB83FB1303F"
+          },
+          "framingBytes": 6,
+          "countBytes": 2,
+          "bodyBytes": 4,
+          "versusExplicit": {
+            "baselineBytes": 22,
+            "candidateBytes": 12,
+            "bytesSaved": 10,
+            "percentSaved": 45.45,
+            "change": "shrink"
+          },
+          "versusGraph": {
+            "baselineBytes": 51,
+            "candidateBytes": 12,
+            "bytesSaved": 39,
+            "percentSaved": 76.47,
+            "change": "shrink"
+          }
+        },
+        {
+          "fixture": "alternating-127",
+          "policy": "Wrapping",
+          "repetitions": 127,
+          "operations": 254,
+          "explicit": {
+            "name": "alternating-127-wrapping.was",
+            "bytes": 515,
+            "sha256": "09DFEC0182D2830F027A7C6A250AD9772380AAC38FC06FC680B3D68DDD29C989"
+          },
+          "literal": {
+            "name": "alternating-127-wrapping.literal.war",
+            "bytes": 516,
+            "sha256": "10F7F0E85F79BB71898DA9B054FAB361A6B953EE42AA93CE15635188E62CC7EE"
+          },
+          "repeated": {
+            "name": "alternating-127-wrapping.repeat.war",
+            "bytes": 12,
+            "sha256": "BF2D5E691EB2828D3F8BFAA8B8E57DF6E50FF32EDE101979094772D985304592"
+          },
+          "selected": {
+            "name": "alternating-127-wrapping.repeat.war",
+            "bytes": 12,
+            "sha256": "BF2D5E691EB2828D3F8BFAA8B8E57DF6E50FF32EDE101979094772D985304592"
+          },
+          "packed": {
+            "name": "alternating-127-wrapping.packed.wlp",
+            "bytes": 1228,
+            "sha256": "95F05D5CCEC766C08D6EE03F96DDBE6607960939ABAEE26D14B0D6F4DD8A3CBC"
+          },
+          "run": {
+            "name": "alternating-127-wrapping.run.wlp",
+            "bytes": 1228,
+            "sha256": "F6CEDF2F4F7391031450DE4ABC60DEAA01B19F565DC1E226E342C5E16DC269B2"
+          },
+          "graph": {
+            "name": "alternating-127-wrapping.packed.wlp",
+            "bytes": 1228,
+            "sha256": "95F05D5CCEC766C08D6EE03F96DDBE6607960939ABAEE26D14B0D6F4DD8A3CBC"
+          },
+          "framingBytes": 6,
+          "countBytes": 2,
+          "bodyBytes": 4,
+          "versusExplicit": {
+            "baselineBytes": 515,
+            "candidateBytes": 12,
+            "bytesSaved": 503,
+            "percentSaved": 97.67,
+            "change": "shrink"
+          },
+          "versusGraph": {
+            "baselineBytes": 1228,
+            "candidateBytes": 12,
+            "bytesSaved": 1216,
+            "percentSaved": 99.02,
+            "change": "shrink"
+          }
+        },
+        {
+          "fixture": "alternating-128",
+          "policy": "Wrapping",
+          "repetitions": 128,
+          "operations": 256,
+          "explicit": {
+            "name": "alternating-128-wrapping.was",
+            "bytes": 519,
+            "sha256": "CA7FF9FC2BFC9E01FD83A1F5430554C2A4EBBBF63CA97D7740505820A88D0FAD"
+          },
+          "literal": {
+            "name": "alternating-128-wrapping.literal.war",
+            "bytes": 520,
+            "sha256": "B899E219CC11CDDCD1D4B019B825147D785B719DF81988F8917AC04F58D1EC0B"
+          },
+          "repeated": {
+            "name": "alternating-128-wrapping.repeat.war",
+            "bytes": 13,
+            "sha256": "C990C16C2211328E6372A725A7CD3DB69F2774C0E3C13B9D66BFDC8FC299E50A"
+          },
+          "selected": {
+            "name": "alternating-128-wrapping.repeat.war",
+            "bytes": 13,
+            "sha256": "C990C16C2211328E6372A725A7CD3DB69F2774C0E3C13B9D66BFDC8FC299E50A"
+          },
+          "packed": {
+            "name": "alternating-128-wrapping.packed.wlp",
+            "bytes": 1239,
+            "sha256": "AD49F1CE3F0FB20D945433BAB2A93E15B43EDA0C35A2CA3016C7B21E536632CF"
+          },
+          "run": {
+            "name": "alternating-128-wrapping.run.wlp",
+            "bytes": 1239,
+            "sha256": "072B07E510A5C41F00A9BBBDF219D6F0206A65FBC3527E4E61C890120968F19C"
+          },
+          "graph": {
+            "name": "alternating-128-wrapping.packed.wlp",
+            "bytes": 1239,
+            "sha256": "AD49F1CE3F0FB20D945433BAB2A93E15B43EDA0C35A2CA3016C7B21E536632CF"
+          },
+          "framingBytes": 6,
+          "countBytes": 3,
+          "bodyBytes": 4,
+          "versusExplicit": {
+            "baselineBytes": 519,
+            "candidateBytes": 13,
+            "bytesSaved": 506,
+            "percentSaved": 97.5,
+            "change": "shrink"
+          },
+          "versusGraph": {
+            "baselineBytes": 1239,
+            "candidateBytes": 13,
+            "bytesSaved": 1226,
+            "percentSaved": 98.95,
+            "change": "shrink"
+          }
+        },
+        {
+          "fixture": "interrupted",
+          "policy": "Wrapping",
+          "repetitions": null,
+          "operations": 9,
+          "explicit": {
+            "name": "interrupted-wrapping.was",
+            "bytes": 24,
+            "sha256": "B34F4ADB542C7D8ED4AC48D9FFDE71E0D3DBA44E840C81CD9B84FAF20913A873"
+          },
+          "literal": {
+            "name": "interrupted-wrapping.literal.war",
+            "bytes": 25,
+            "sha256": "AA297285E339917F88662E7C40A4D5D302FDCB0E9DD0512C73813B2D10AEEDD3"
+          },
+          "repeated": null,
+          "selected": {
+            "name": "interrupted-wrapping.literal.war",
+            "bytes": 25,
+            "sha256": "AA297285E339917F88662E7C40A4D5D302FDCB0E9DD0512C73813B2D10AEEDD3"
+          },
+          "packed": {
+            "name": "interrupted-wrapping.packed.wlp",
+            "bytes": 61,
+            "sha256": "969C6F248A022D3B21745B21C7140250B2AA9A7EBCFD96DD6A9F175A35C214A6"
+          },
+          "run": {
+            "name": "interrupted-wrapping.run.wlp",
+            "bytes": 61,
+            "sha256": "DFD6EB58275F2DC79C2832C45A6727E46FC2B3B012DE9D10CA41BF0221F80EC7"
+          },
+          "graph": {
+            "name": "interrupted-wrapping.packed.wlp",
+            "bytes": 61,
+            "sha256": "969C6F248A022D3B21745B21C7140250B2AA9A7EBCFD96DD6A9F175A35C214A6"
+          },
+          "framingBytes": 6,
+          "countBytes": 1,
+          "bodyBytes": 18,
+          "versusExplicit": {
+            "baselineBytes": 24,
+            "candidateBytes": 25,
+            "bytesSaved": -1,
+            "percentSaved": -4.17,
+            "change": "growth"
+          },
+          "versusGraph": {
+            "baselineBytes": 61,
+            "candidateBytes": 25,
+            "bytesSaved": 36,
+            "percentSaved": 59.02,
+            "change": "shrink"
+          }
+        },
+        {
+          "fixture": "homogeneous-128",
+          "policy": "Wrapping",
+          "repetitions": 128,
+          "operations": 128,
+          "explicit": {
+            "name": "homogeneous-128-wrapping.was",
+            "bytes": 263,
+            "sha256": "3B13D39F45AC5FBD5260B66D1129FC0CEDA1D0A8E8EA72225319623BF72C2CAF"
+          },
+          "literal": {
+            "name": "homogeneous-128-wrapping.literal.war",
+            "bytes": 264,
+            "sha256": "4998AF98D041FF635C7224CF52D81D23E74DC7F340372B40563A38D6BB45F924"
+          },
+          "repeated": {
+            "name": "homogeneous-128-wrapping.repeat.war",
+            "bytes": 11,
+            "sha256": "3F8280A8E248B53741107723A0EBFF40453020C0313AF638F0615157DA1F8388"
+          },
+          "selected": {
+            "name": "homogeneous-128-wrapping.repeat.war",
+            "bytes": 11,
+            "sha256": "3F8280A8E248B53741107723A0EBFF40453020C0313AF638F0615157DA1F8388"
+          },
+          "packed": {
+            "name": "homogeneous-128-wrapping.packed.wlp",
+            "bytes": 534,
+            "sha256": "B48786F847FB0C5D9447183AE32F5A889E097F48D03BEB0C3DB547F6650D1C87"
+          },
+          "run": {
+            "name": "homogeneous-128-wrapping.run.wlp",
+            "bytes": 534,
+            "sha256": "D5AD0C9EAC1AFFA64D001013E173AA43C8111556D7E225406765443A0FEF4BC7"
+          },
+          "graph": {
+            "name": "homogeneous-128-wrapping.packed.wlp",
+            "bytes": 534,
+            "sha256": "B48786F847FB0C5D9447183AE32F5A889E097F48D03BEB0C3DB547F6650D1C87"
+          },
+          "framingBytes": 6,
+          "countBytes": 3,
+          "bodyBytes": 2,
+          "versusExplicit": {
+            "baselineBytes": 263,
+            "candidateBytes": 11,
+            "bytesSaved": 252,
+            "percentSaved": 95.82,
+            "change": "shrink"
+          },
+          "versusGraph": {
+            "baselineBytes": 534,
+            "candidateBytes": 11,
+            "bytesSaved": 523,
+            "percentSaved": 97.94,
+            "change": "shrink"
+          }
+        },
+        {
+          "fixture": "alternating-0",
+          "policy": "Checked",
+          "repetitions": 0,
+          "operations": 0,
+          "explicit": {
+            "name": "alternating-0-checked.was",
+            "bytes": 6,
+            "sha256": "869BB3D25851A95BC1D9F76B50DBED37E580A182466DA2C738BF4FE9E2872B3B"
+          },
+          "literal": {
+            "name": "alternating-0-checked.literal.war",
+            "bytes": 7,
+            "sha256": "321B6A41D9687FA041275172CA9AAB70FCF7C2E6E03EBED65EE875A2D0426766"
+          },
+          "repeated": {
+            "name": "alternating-0-checked.repeat.war",
+            "bytes": 12,
+            "sha256": "41AE29E591025B90215F403D9C37C3E824B499132713FDC8DFE6308F5944DD25"
+          },
+          "selected": {
+            "name": "alternating-0-checked.literal.war",
+            "bytes": 7,
+            "sha256": "321B6A41D9687FA041275172CA9AAB70FCF7C2E6E03EBED65EE875A2D0426766"
+          },
+          "packed": {
+            "name": "alternating-0-checked.packed.wlp",
+            "bytes": 13,
+            "sha256": "D362A2AE3B2D537B877DCFF86A7D3E83833DB1937AF65C2213D9BF51CC23ED44"
+          },
+          "run": {
+            "name": "alternating-0-checked.run.wlp",
+            "bytes": 13,
+            "sha256": "27AD0A9A7B2FE8934B84904939FA7078FF99529B996BFFB1AEEE5A0293418918"
+          },
+          "graph": {
+            "name": "alternating-0-checked.packed.wlp",
+            "bytes": 13,
+            "sha256": "D362A2AE3B2D537B877DCFF86A7D3E83833DB1937AF65C2213D9BF51CC23ED44"
+          },
+          "framingBytes": 6,
+          "countBytes": 1,
+          "bodyBytes": 0,
+          "versusExplicit": {
+            "baselineBytes": 6,
+            "candidateBytes": 7,
+            "bytesSaved": -1,
+            "percentSaved": -16.67,
+            "change": "growth"
+          },
+          "versusGraph": {
+            "baselineBytes": 13,
+            "candidateBytes": 7,
+            "bytesSaved": 6,
+            "percentSaved": 46.15,
+            "change": "shrink"
+          }
+        },
+        {
+          "fixture": "alternating-1",
+          "policy": "Checked",
+          "repetitions": 1,
+          "operations": 2,
+          "explicit": {
+            "name": "alternating-1-checked.was",
+            "bytes": 10,
+            "sha256": "7A910EED1C24A4B76D2B9DC271ABCA290834E00337EC152F7C81012E18ABEBAA"
+          },
+          "literal": {
+            "name": "alternating-1-checked.literal.war",
+            "bytes": 11,
+            "sha256": "B0F1C170BDEA3BF6E54DD67B59D3840C75EB2C10D9E053B522BAD33942AA903C"
+          },
+          "repeated": {
+            "name": "alternating-1-checked.repeat.war",
+            "bytes": 12,
+            "sha256": "D65976E0E319772050AC4AE21931C35604860C71EFA210DA55F9AA5FA34F1927"
+          },
+          "selected": {
+            "name": "alternating-1-checked.literal.war",
+            "bytes": 11,
+            "sha256": "B0F1C170BDEA3BF6E54DD67B59D3840C75EB2C10D9E053B522BAD33942AA903C"
+          },
+          "packed": {
+            "name": "alternating-1-checked.packed.wlp",
+            "bytes": 27,
+            "sha256": "2D7A625E2B02216CC8BD05E5483B886C34022885187DE3C9BF21500EB2C2CC50"
+          },
+          "run": {
+            "name": "alternating-1-checked.run.wlp",
+            "bytes": 27,
+            "sha256": "7F80AFE5F37B85893F75F0807FDD8AB27DF1C0EB76D90FD0B77FD53AAAE282B0"
+          },
+          "graph": {
+            "name": "alternating-1-checked.packed.wlp",
+            "bytes": 27,
+            "sha256": "2D7A625E2B02216CC8BD05E5483B886C34022885187DE3C9BF21500EB2C2CC50"
+          },
+          "framingBytes": 6,
+          "countBytes": 1,
+          "bodyBytes": 4,
+          "versusExplicit": {
+            "baselineBytes": 10,
+            "candidateBytes": 11,
+            "bytesSaved": -1,
+            "percentSaved": -10,
+            "change": "growth"
+          },
+          "versusGraph": {
+            "baselineBytes": 27,
+            "candidateBytes": 11,
+            "bytesSaved": 16,
+            "percentSaved": 59.26,
+            "change": "shrink"
+          }
+        },
+        {
+          "fixture": "alternating-2",
+          "policy": "Checked",
+          "repetitions": 2,
+          "operations": 4,
+          "explicit": {
+            "name": "alternating-2-checked.was",
+            "bytes": 14,
+            "sha256": "48E47E8B4F22FF9AED603E9E1E49AB95BB9DB8E6399DD959C053BAC30FE41429"
+          },
+          "literal": {
+            "name": "alternating-2-checked.literal.war",
+            "bytes": 15,
+            "sha256": "E591FFFF5D0A90205CF3EFCCE890195C572B0ABD91FCC675F5EDAC5D764CC03C"
+          },
+          "repeated": {
+            "name": "alternating-2-checked.repeat.war",
+            "bytes": 12,
+            "sha256": "FF38DF9F21F3A6A33DB96F5CAB67398ACED77A748E47D4271121AAF10DB0EC33"
+          },
+          "selected": {
+            "name": "alternating-2-checked.repeat.war",
+            "bytes": 12,
+            "sha256": "FF38DF9F21F3A6A33DB96F5CAB67398ACED77A748E47D4271121AAF10DB0EC33"
+          },
+          "packed": {
+            "name": "alternating-2-checked.packed.wlp",
+            "bytes": 35,
+            "sha256": "0D4D19600B88143AF30A647F28B2B2DA9EA74B5FE8A57491F7022196B394218F"
+          },
+          "run": {
+            "name": "alternating-2-checked.run.wlp",
+            "bytes": 35,
+            "sha256": "C19606B882110E7AE5B382178D4041F003F4607824C4DB96131798D613C5FC87"
+          },
+          "graph": {
+            "name": "alternating-2-checked.packed.wlp",
+            "bytes": 35,
+            "sha256": "0D4D19600B88143AF30A647F28B2B2DA9EA74B5FE8A57491F7022196B394218F"
+          },
+          "framingBytes": 6,
+          "countBytes": 2,
+          "bodyBytes": 4,
+          "versusExplicit": {
+            "baselineBytes": 14,
+            "candidateBytes": 12,
+            "bytesSaved": 2,
+            "percentSaved": 14.29,
+            "change": "shrink"
+          },
+          "versusGraph": {
+            "baselineBytes": 35,
+            "candidateBytes": 12,
+            "bytesSaved": 23,
+            "percentSaved": 65.71,
+            "change": "shrink"
+          }
+        },
+        {
+          "fixture": "alternating-4",
+          "policy": "Checked",
+          "repetitions": 4,
+          "operations": 8,
+          "explicit": {
+            "name": "alternating-4-checked.was",
+            "bytes": 22,
+            "sha256": "6B636D9ECEAE5D6377B74D4ADD3CF86E9851AB3A33E15A5CDC208205017DE35C"
+          },
+          "literal": {
+            "name": "alternating-4-checked.literal.war",
+            "bytes": 23,
+            "sha256": "FDCC11BBF4843593CEFEDC63083B42F46827191D16CD87A6C39C53AA819FD29B"
+          },
+          "repeated": {
+            "name": "alternating-4-checked.repeat.war",
+            "bytes": 12,
+            "sha256": "FC049A69CE8F4E95F408EFFBB33AA66E43DDEFE13849D522C5AFA1871DD9A02E"
+          },
+          "selected": {
+            "name": "alternating-4-checked.repeat.war",
+            "bytes": 12,
+            "sha256": "FC049A69CE8F4E95F408EFFBB33AA66E43DDEFE13849D522C5AFA1871DD9A02E"
+          },
+          "packed": {
+            "name": "alternating-4-checked.packed.wlp",
+            "bytes": 51,
+            "sha256": "B9DAFC85DBD9644DA01271616B09F643E96A4A6AC53C26A846B0E1E2ED40E06F"
+          },
+          "run": {
+            "name": "alternating-4-checked.run.wlp",
+            "bytes": 51,
+            "sha256": "CA69ADA0ACDFAB31E3AFABF2E662D17404C00CF9073C70A2047DDC153B2437EA"
+          },
+          "graph": {
+            "name": "alternating-4-checked.packed.wlp",
+            "bytes": 51,
+            "sha256": "B9DAFC85DBD9644DA01271616B09F643E96A4A6AC53C26A846B0E1E2ED40E06F"
+          },
+          "framingBytes": 6,
+          "countBytes": 2,
+          "bodyBytes": 4,
+          "versusExplicit": {
+            "baselineBytes": 22,
+            "candidateBytes": 12,
+            "bytesSaved": 10,
+            "percentSaved": 45.45,
+            "change": "shrink"
+          },
+          "versusGraph": {
+            "baselineBytes": 51,
+            "candidateBytes": 12,
+            "bytesSaved": 39,
+            "percentSaved": 76.47,
+            "change": "shrink"
+          }
+        },
+        {
+          "fixture": "alternating-127",
+          "policy": "Checked",
+          "repetitions": 127,
+          "operations": 254,
+          "explicit": {
+            "name": "alternating-127-checked.was",
+            "bytes": 515,
+            "sha256": "61C09E7323DD61A3206EBCD1521B0EAB4E826015B8D6EBD2E9D78EBF67B340B2"
+          },
+          "literal": {
+            "name": "alternating-127-checked.literal.war",
+            "bytes": 516,
+            "sha256": "81E5B77B7221A3D55B597F02606EEE7957EC87F8029DFE6EEB0965085A3EE4A7"
+          },
+          "repeated": {
+            "name": "alternating-127-checked.repeat.war",
+            "bytes": 12,
+            "sha256": "F8AA3BD6F168339A2CF1736972FFCDFCEAC3D117F10EA7390DC6ECAFF0DA8BC4"
+          },
+          "selected": {
+            "name": "alternating-127-checked.repeat.war",
+            "bytes": 12,
+            "sha256": "F8AA3BD6F168339A2CF1736972FFCDFCEAC3D117F10EA7390DC6ECAFF0DA8BC4"
+          },
+          "packed": {
+            "name": "alternating-127-checked.packed.wlp",
+            "bytes": 1228,
+            "sha256": "BC628587AC3DCE9E4E25755013DA9B9A8D48F4F8C317B9DC1E2E80F64E810B06"
+          },
+          "run": {
+            "name": "alternating-127-checked.run.wlp",
+            "bytes": 1228,
+            "sha256": "B47BB1B202A248AD35EBFBA87E9C84E12006CEBDF2EDD9766F4946A3B5DC4606"
+          },
+          "graph": {
+            "name": "alternating-127-checked.packed.wlp",
+            "bytes": 1228,
+            "sha256": "BC628587AC3DCE9E4E25755013DA9B9A8D48F4F8C317B9DC1E2E80F64E810B06"
+          },
+          "framingBytes": 6,
+          "countBytes": 2,
+          "bodyBytes": 4,
+          "versusExplicit": {
+            "baselineBytes": 515,
+            "candidateBytes": 12,
+            "bytesSaved": 503,
+            "percentSaved": 97.67,
+            "change": "shrink"
+          },
+          "versusGraph": {
+            "baselineBytes": 1228,
+            "candidateBytes": 12,
+            "bytesSaved": 1216,
+            "percentSaved": 99.02,
+            "change": "shrink"
+          }
+        },
+        {
+          "fixture": "alternating-128",
+          "policy": "Checked",
+          "repetitions": 128,
+          "operations": 256,
+          "explicit": {
+            "name": "alternating-128-checked.was",
+            "bytes": 519,
+            "sha256": "D338FF5E26AB38AB6C9A72173412D91510B0BA24573DF36449D872F6371FFFE4"
+          },
+          "literal": {
+            "name": "alternating-128-checked.literal.war",
+            "bytes": 520,
+            "sha256": "F546E86492AB25605D55DDFDE5E06872A3B23150AF4F30599942A15457E68350"
+          },
+          "repeated": {
+            "name": "alternating-128-checked.repeat.war",
+            "bytes": 13,
+            "sha256": "59402B3B223C7DD5D28D267DD424214C86C77922BDEB25024C86834C0B0767A2"
+          },
+          "selected": {
+            "name": "alternating-128-checked.repeat.war",
+            "bytes": 13,
+            "sha256": "59402B3B223C7DD5D28D267DD424214C86C77922BDEB25024C86834C0B0767A2"
+          },
+          "packed": {
+            "name": "alternating-128-checked.packed.wlp",
+            "bytes": 1239,
+            "sha256": "9FDF98C338EB0699382D0BB6854D520EADAEAD823FF2ADD0E592D47147C8217A"
+          },
+          "run": {
+            "name": "alternating-128-checked.run.wlp",
+            "bytes": 1239,
+            "sha256": "8D682929CCB848C58508C28EA86E2EB4096734A0EBB6EBFACEDFF966715A6E1B"
+          },
+          "graph": {
+            "name": "alternating-128-checked.packed.wlp",
+            "bytes": 1239,
+            "sha256": "9FDF98C338EB0699382D0BB6854D520EADAEAD823FF2ADD0E592D47147C8217A"
+          },
+          "framingBytes": 6,
+          "countBytes": 3,
+          "bodyBytes": 4,
+          "versusExplicit": {
+            "baselineBytes": 519,
+            "candidateBytes": 13,
+            "bytesSaved": 506,
+            "percentSaved": 97.5,
+            "change": "shrink"
+          },
+          "versusGraph": {
+            "baselineBytes": 1239,
+            "candidateBytes": 13,
+            "bytesSaved": 1226,
+            "percentSaved": 98.95,
+            "change": "shrink"
+          }
+        },
+        {
+          "fixture": "interrupted",
+          "policy": "Checked",
+          "repetitions": null,
+          "operations": 9,
+          "explicit": {
+            "name": "interrupted-checked.was",
+            "bytes": 24,
+            "sha256": "6DA6C65DD937994C6F33F653785CEFDAF1E3C4D5A275F7707616CD9B86E29EFC"
+          },
+          "literal": {
+            "name": "interrupted-checked.literal.war",
+            "bytes": 25,
+            "sha256": "A22B3D9492899953006DAC996D519F208B77E131A432438A707BF9BA072810C1"
+          },
+          "repeated": null,
+          "selected": {
+            "name": "interrupted-checked.literal.war",
+            "bytes": 25,
+            "sha256": "A22B3D9492899953006DAC996D519F208B77E131A432438A707BF9BA072810C1"
+          },
+          "packed": {
+            "name": "interrupted-checked.packed.wlp",
+            "bytes": 61,
+            "sha256": "C11590A233E827F128D5D4D02DD5A3836AAB42BDE0355E629CF88C860092E1D2"
+          },
+          "run": {
+            "name": "interrupted-checked.run.wlp",
+            "bytes": 61,
+            "sha256": "B20EAC0002BB613CF85F235D24DA7ABBABE64E1E274A83A5C796387639D53447"
+          },
+          "graph": {
+            "name": "interrupted-checked.packed.wlp",
+            "bytes": 61,
+            "sha256": "C11590A233E827F128D5D4D02DD5A3836AAB42BDE0355E629CF88C860092E1D2"
+          },
+          "framingBytes": 6,
+          "countBytes": 1,
+          "bodyBytes": 18,
+          "versusExplicit": {
+            "baselineBytes": 24,
+            "candidateBytes": 25,
+            "bytesSaved": -1,
+            "percentSaved": -4.17,
+            "change": "growth"
+          },
+          "versusGraph": {
+            "baselineBytes": 61,
+            "candidateBytes": 25,
+            "bytesSaved": 36,
+            "percentSaved": 59.02,
+            "change": "shrink"
+          }
+        },
+        {
+          "fixture": "homogeneous-128",
+          "policy": "Checked",
+          "repetitions": 128,
+          "operations": 128,
+          "explicit": {
+            "name": "homogeneous-128-checked.was",
+            "bytes": 263,
+            "sha256": "D235EA69CDAF3C485A474B98EB46C72E78C5BE80CB4962133712E33A70211D1A"
+          },
+          "literal": {
+            "name": "homogeneous-128-checked.literal.war",
+            "bytes": 264,
+            "sha256": "97D512C2C8816D3032A83D77F8735865309FC680EF3A3418B34EC8DA041DF7A2"
+          },
+          "repeated": {
+            "name": "homogeneous-128-checked.repeat.war",
+            "bytes": 11,
+            "sha256": "1DC45A176043DACE34DAC896B3D7DB3B2FD5C84E17BD9422F9D87DBF13C9ED66"
+          },
+          "selected": {
+            "name": "homogeneous-128-checked.repeat.war",
+            "bytes": 11,
+            "sha256": "1DC45A176043DACE34DAC896B3D7DB3B2FD5C84E17BD9422F9D87DBF13C9ED66"
+          },
+          "packed": {
+            "name": "homogeneous-128-checked.packed.wlp",
+            "bytes": 534,
+            "sha256": "9CDA65D15E98CB6666FD8D969DF83A667AD5F3FDA852B58BA6480A1B7C7D3AD8"
+          },
+          "run": {
+            "name": "homogeneous-128-checked.run.wlp",
+            "bytes": 26,
+            "sha256": "6B8997C2D026D2ED935756E2651370431B17E24F72B4C7F420EFA8FA0DC98AAC"
+          },
+          "graph": {
+            "name": "homogeneous-128-checked.run.wlp",
+            "bytes": 26,
+            "sha256": "6B8997C2D026D2ED935756E2651370431B17E24F72B4C7F420EFA8FA0DC98AAC"
+          },
+          "framingBytes": 6,
+          "countBytes": 3,
+          "bodyBytes": 2,
+          "versusExplicit": {
+            "baselineBytes": 263,
+            "candidateBytes": 11,
+            "bytesSaved": 252,
+            "percentSaved": 95.82,
+            "change": "shrink"
+          },
+          "versusGraph": {
+            "baselineBytes": 26,
+            "candidateBytes": 11,
+            "bytesSaved": 15,
+            "percentSaved": 57.69,
+            "change": "shrink"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "policy": "Wrapping",
+          "input": 5,
+          "number": 1,
+          "operation": "Add",
+          "before": 5,
+          "operand": 3,
+          "result": {
+            "value": 8,
+            "exceptionType": null,
+            "display": "8"
+          }
+        },
+        {
+          "policy": "Wrapping",
+          "input": 5,
+          "number": 2,
+          "operation": "Multiply",
+          "before": 8,
+          "operand": 2,
+          "result": {
+            "value": 16,
+            "exceptionType": null,
+            "display": "16"
+          }
+        },
+        {
+          "policy": "Wrapping",
+          "input": 5,
+          "number": 3,
+          "operation": "Add",
+          "before": 16,
+          "operand": 3,
+          "result": {
+            "value": 19,
+            "exceptionType": null,
+            "display": "19"
+          }
+        },
+        {
+          "policy": "Wrapping",
+          "input": 5,
+          "number": 4,
+          "operation": "Multiply",
+          "before": 19,
+          "operand": 2,
+          "result": {
+            "value": 38,
+            "exceptionType": null,
+            "display": "38"
+          }
+        },
+        {
+          "policy": "Wrapping",
+          "input": 5,
+          "number": 5,
+          "operation": "Add",
+          "before": 38,
+          "operand": 3,
+          "result": {
+            "value": 41,
+            "exceptionType": null,
+            "display": "41"
+          }
+        },
+        {
+          "policy": "Wrapping",
+          "input": 5,
+          "number": 6,
+          "operation": "Multiply",
+          "before": 41,
+          "operand": 2,
+          "result": {
+            "value": 82,
+            "exceptionType": null,
+            "display": "82"
+          }
+        },
+        {
+          "policy": "Wrapping",
+          "input": 5,
+          "number": 7,
+          "operation": "Add",
+          "before": 82,
+          "operand": 3,
+          "result": {
+            "value": 85,
+            "exceptionType": null,
+            "display": "85"
+          }
+        },
+        {
+          "policy": "Wrapping",
+          "input": 5,
+          "number": 8,
+          "operation": "Multiply",
+          "before": 85,
+          "operand": 2,
+          "result": {
+            "value": 170,
+            "exceptionType": null,
+            "display": "170"
+          }
+        },
+        {
+          "policy": "Wrapping",
+          "input": 134217723,
+          "number": 1,
+          "operation": "Add",
+          "before": 134217723,
+          "operand": 3,
+          "result": {
+            "value": 134217726,
+            "exceptionType": null,
+            "display": "134217726"
+          }
+        },
+        {
+          "policy": "Wrapping",
+          "input": 134217723,
+          "number": 2,
+          "operation": "Multiply",
+          "before": 134217726,
+          "operand": 2,
+          "result": {
+            "value": 268435452,
+            "exceptionType": null,
+            "display": "268435452"
+          }
+        },
+        {
+          "policy": "Wrapping",
+          "input": 134217723,
+          "number": 3,
+          "operation": "Add",
+          "before": 268435452,
+          "operand": 3,
+          "result": {
+            "value": 268435455,
+            "exceptionType": null,
+            "display": "268435455"
+          }
+        },
+        {
+          "policy": "Wrapping",
+          "input": 134217723,
+          "number": 4,
+          "operation": "Multiply",
+          "before": 268435455,
+          "operand": 2,
+          "result": {
+            "value": 536870910,
+            "exceptionType": null,
+            "display": "536870910"
+          }
+        },
+        {
+          "policy": "Wrapping",
+          "input": 134217723,
+          "number": 5,
+          "operation": "Add",
+          "before": 536870910,
+          "operand": 3,
+          "result": {
+            "value": 536870913,
+            "exceptionType": null,
+            "display": "536870913"
+          }
+        },
+        {
+          "policy": "Wrapping",
+          "input": 134217723,
+          "number": 6,
+          "operation": "Multiply",
+          "before": 536870913,
+          "operand": 2,
+          "result": {
+            "value": 1073741826,
+            "exceptionType": null,
+            "display": "1073741826"
+          }
+        },
+        {
+          "policy": "Wrapping",
+          "input": 134217723,
+          "number": 7,
+          "operation": "Add",
+          "before": 1073741826,
+          "operand": 3,
+          "result": {
+            "value": 1073741829,
+            "exceptionType": null,
+            "display": "1073741829"
+          }
+        },
+        {
+          "policy": "Wrapping",
+          "input": 134217723,
+          "number": 8,
+          "operation": "Multiply",
+          "before": 1073741829,
+          "operand": 2,
+          "result": {
+            "value": -2147483638,
+            "exceptionType": null,
+            "display": "-2147483638"
+          }
+        },
+        {
+          "policy": "Checked",
+          "input": 5,
+          "number": 1,
+          "operation": "Add",
+          "before": 5,
+          "operand": 3,
+          "result": {
+            "value": 8,
+            "exceptionType": null,
+            "display": "8"
+          }
+        },
+        {
+          "policy": "Checked",
+          "input": 5,
+          "number": 2,
+          "operation": "Multiply",
+          "before": 8,
+          "operand": 2,
+          "result": {
+            "value": 16,
+            "exceptionType": null,
+            "display": "16"
+          }
+        },
+        {
+          "policy": "Checked",
+          "input": 5,
+          "number": 3,
+          "operation": "Add",
+          "before": 16,
+          "operand": 3,
+          "result": {
+            "value": 19,
+            "exceptionType": null,
+            "display": "19"
+          }
+        },
+        {
+          "policy": "Checked",
+          "input": 5,
+          "number": 4,
+          "operation": "Multiply",
+          "before": 19,
+          "operand": 2,
+          "result": {
+            "value": 38,
+            "exceptionType": null,
+            "display": "38"
+          }
+        },
+        {
+          "policy": "Checked",
+          "input": 5,
+          "number": 5,
+          "operation": "Add",
+          "before": 38,
+          "operand": 3,
+          "result": {
+            "value": 41,
+            "exceptionType": null,
+            "display": "41"
+          }
+        },
+        {
+          "policy": "Checked",
+          "input": 5,
+          "number": 6,
+          "operation": "Multiply",
+          "before": 41,
+          "operand": 2,
+          "result": {
+            "value": 82,
+            "exceptionType": null,
+            "display": "82"
+          }
+        },
+        {
+          "policy": "Checked",
+          "input": 5,
+          "number": 7,
+          "operation": "Add",
+          "before": 82,
+          "operand": 3,
+          "result": {
+            "value": 85,
+            "exceptionType": null,
+            "display": "85"
+          }
+        },
+        {
+          "policy": "Checked",
+          "input": 5,
+          "number": 8,
+          "operation": "Multiply",
+          "before": 85,
+          "operand": 2,
+          "result": {
+            "value": 170,
+            "exceptionType": null,
+            "display": "170"
+          }
+        },
+        {
+          "policy": "Checked",
+          "input": 134217723,
+          "number": 1,
+          "operation": "Add",
+          "before": 134217723,
+          "operand": 3,
+          "result": {
+            "value": 134217726,
+            "exceptionType": null,
+            "display": "134217726"
+          }
+        },
+        {
+          "policy": "Checked",
+          "input": 134217723,
+          "number": 2,
+          "operation": "Multiply",
+          "before": 134217726,
+          "operand": 2,
+          "result": {
+            "value": 268435452,
+            "exceptionType": null,
+            "display": "268435452"
+          }
+        },
+        {
+          "policy": "Checked",
+          "input": 134217723,
+          "number": 3,
+          "operation": "Add",
+          "before": 268435452,
+          "operand": 3,
+          "result": {
+            "value": 268435455,
+            "exceptionType": null,
+            "display": "268435455"
+          }
+        },
+        {
+          "policy": "Checked",
+          "input": 134217723,
+          "number": 4,
+          "operation": "Multiply",
+          "before": 268435455,
+          "operand": 2,
+          "result": {
+            "value": 536870910,
+            "exceptionType": null,
+            "display": "536870910"
+          }
+        },
+        {
+          "policy": "Checked",
+          "input": 134217723,
+          "number": 5,
+          "operation": "Add",
+          "before": 536870910,
+          "operand": 3,
+          "result": {
+            "value": 536870913,
+            "exceptionType": null,
+            "display": "536870913"
+          }
+        },
+        {
+          "policy": "Checked",
+          "input": 134217723,
+          "number": 6,
+          "operation": "Multiply",
+          "before": 536870913,
+          "operand": 2,
+          "result": {
+            "value": 1073741826,
+            "exceptionType": null,
+            "display": "1073741826"
+          }
+        },
+        {
+          "policy": "Checked",
+          "input": 134217723,
+          "number": 7,
+          "operation": "Add",
+          "before": 1073741826,
+          "operand": 3,
+          "result": {
+            "value": 1073741829,
+            "exceptionType": null,
+            "display": "1073741829"
+          }
+        },
+        {
+          "policy": "Checked",
+          "input": 134217723,
+          "number": 8,
+          "operation": "Multiply",
+          "before": 1073741829,
+          "operand": 2,
+          "result": {
+            "value": null,
+            "exceptionType": "OverflowException",
+            "display": "OverflowException"
+          }
+        }
+      ],
+      "decisive": [
+        {
+          "policy": "Wrapping",
+          "input": 5,
+          "expected": {
+            "value": 170,
+            "exceptionType": null,
+            "display": "170"
+          },
+          "actual": {
+            "outcome": {
+              "value": 170,
+              "exceptionType": null,
+              "display": "170"
+            },
+            "trace": [
+              {
+                "number": 1,
+                "operation": "Add",
+                "operand": 3,
+                "before": 5,
+                "result": {
+                  "value": 8,
+                  "exceptionType": null,
+                  "display": "8"
+                }
+              },
+              {
+                "number": 2,
+                "operation": "Multiply",
+                "operand": 2,
+                "before": 8,
+                "result": {
+                  "value": 16,
+                  "exceptionType": null,
+                  "display": "16"
+                }
+              },
+              {
+                "number": 3,
+                "operation": "Add",
+                "operand": 3,
+                "before": 16,
+                "result": {
+                  "value": 19,
+                  "exceptionType": null,
+                  "display": "19"
+                }
+              },
+              {
+                "number": 4,
+                "operation": "Multiply",
+                "operand": 2,
+                "before": 19,
+                "result": {
+                  "value": 38,
+                  "exceptionType": null,
+                  "display": "38"
+                }
+              },
+              {
+                "number": 5,
+                "operation": "Add",
+                "operand": 3,
+                "before": 38,
+                "result": {
+                  "value": 41,
+                  "exceptionType": null,
+                  "display": "41"
+                }
+              },
+              {
+                "number": 6,
+                "operation": "Multiply",
+                "operand": 2,
+                "before": 41,
+                "result": {
+                  "value": 82,
+                  "exceptionType": null,
+                  "display": "82"
+                }
+              },
+              {
+                "number": 7,
+                "operation": "Add",
+                "operand": 3,
+                "before": 82,
+                "result": {
+                  "value": 85,
+                  "exceptionType": null,
+                  "display": "85"
+                }
+              },
+              {
+                "number": 8,
+                "operation": "Multiply",
+                "operand": 2,
+                "before": 85,
+                "result": {
+                  "value": 170,
+                  "exceptionType": null,
+                  "display": "170"
+                }
+              }
+            ],
+            "fault": null
+          },
+          "image": "alternating-4-wrapping.repeat.war"
+        },
+        {
+          "policy": "Wrapping",
+          "input": 134217723,
+          "expected": {
+            "value": -2147483638,
+            "exceptionType": null,
+            "display": "-2147483638"
+          },
+          "actual": {
+            "outcome": {
+              "value": -2147483638,
+              "exceptionType": null,
+              "display": "-2147483638"
+            },
+            "trace": [
+              {
+                "number": 1,
+                "operation": "Add",
+                "operand": 3,
+                "before": 134217723,
+                "result": {
+                  "value": 134217726,
+                  "exceptionType": null,
+                  "display": "134217726"
+                }
+              },
+              {
+                "number": 2,
+                "operation": "Multiply",
+                "operand": 2,
+                "before": 134217726,
+                "result": {
+                  "value": 268435452,
+                  "exceptionType": null,
+                  "display": "268435452"
+                }
+              },
+              {
+                "number": 3,
+                "operation": "Add",
+                "operand": 3,
+                "before": 268435452,
+                "result": {
+                  "value": 268435455,
+                  "exceptionType": null,
+                  "display": "268435455"
+                }
+              },
+              {
+                "number": 4,
+                "operation": "Multiply",
+                "operand": 2,
+                "before": 268435455,
+                "result": {
+                  "value": 536870910,
+                  "exceptionType": null,
+                  "display": "536870910"
+                }
+              },
+              {
+                "number": 5,
+                "operation": "Add",
+                "operand": 3,
+                "before": 536870910,
+                "result": {
+                  "value": 536870913,
+                  "exceptionType": null,
+                  "display": "536870913"
+                }
+              },
+              {
+                "number": 6,
+                "operation": "Multiply",
+                "operand": 2,
+                "before": 536870913,
+                "result": {
+                  "value": 1073741826,
+                  "exceptionType": null,
+                  "display": "1073741826"
+                }
+              },
+              {
+                "number": 7,
+                "operation": "Add",
+                "operand": 3,
+                "before": 1073741826,
+                "result": {
+                  "value": 1073741829,
+                  "exceptionType": null,
+                  "display": "1073741829"
+                }
+              },
+              {
+                "number": 8,
+                "operation": "Multiply",
+                "operand": 2,
+                "before": 1073741829,
+                "result": {
+                  "value": -2147483638,
+                  "exceptionType": null,
+                  "display": "-2147483638"
+                }
+              }
+            ],
+            "fault": null
+          },
+          "image": "alternating-4-wrapping.repeat.war"
+        },
+        {
+          "policy": "Checked",
+          "input": 5,
+          "expected": {
+            "value": 170,
+            "exceptionType": null,
+            "display": "170"
+          },
+          "actual": {
+            "outcome": {
+              "value": 170,
+              "exceptionType": null,
+              "display": "170"
+            },
+            "trace": [
+              {
+                "number": 1,
+                "operation": "Add",
+                "operand": 3,
+                "before": 5,
+                "result": {
+                  "value": 8,
+                  "exceptionType": null,
+                  "display": "8"
+                }
+              },
+              {
+                "number": 2,
+                "operation": "Multiply",
+                "operand": 2,
+                "before": 8,
+                "result": {
+                  "value": 16,
+                  "exceptionType": null,
+                  "display": "16"
+                }
+              },
+              {
+                "number": 3,
+                "operation": "Add",
+                "operand": 3,
+                "before": 16,
+                "result": {
+                  "value": 19,
+                  "exceptionType": null,
+                  "display": "19"
+                }
+              },
+              {
+                "number": 4,
+                "operation": "Multiply",
+                "operand": 2,
+                "before": 19,
+                "result": {
+                  "value": 38,
+                  "exceptionType": null,
+                  "display": "38"
+                }
+              },
+              {
+                "number": 5,
+                "operation": "Add",
+                "operand": 3,
+                "before": 38,
+                "result": {
+                  "value": 41,
+                  "exceptionType": null,
+                  "display": "41"
+                }
+              },
+              {
+                "number": 6,
+                "operation": "Multiply",
+                "operand": 2,
+                "before": 41,
+                "result": {
+                  "value": 82,
+                  "exceptionType": null,
+                  "display": "82"
+                }
+              },
+              {
+                "number": 7,
+                "operation": "Add",
+                "operand": 3,
+                "before": 82,
+                "result": {
+                  "value": 85,
+                  "exceptionType": null,
+                  "display": "85"
+                }
+              },
+              {
+                "number": 8,
+                "operation": "Multiply",
+                "operand": 2,
+                "before": 85,
+                "result": {
+                  "value": 170,
+                  "exceptionType": null,
+                  "display": "170"
+                }
+              }
+            ],
+            "fault": null
+          },
+          "image": "alternating-4-checked.repeat.war"
+        },
+        {
+          "policy": "Checked",
+          "input": 134217723,
+          "expected": {
+            "value": null,
+            "exceptionType": "OverflowException",
+            "display": "OverflowException"
+          },
+          "actual": {
+            "outcome": {
+              "value": null,
+              "exceptionType": "OverflowException",
+              "display": "OverflowException"
+            },
+            "trace": [
+              {
+                "number": 1,
+                "operation": "Add",
+                "operand": 3,
+                "before": 134217723,
+                "result": {
+                  "value": 134217726,
+                  "exceptionType": null,
+                  "display": "134217726"
+                }
+              },
+              {
+                "number": 2,
+                "operation": "Multiply",
+                "operand": 2,
+                "before": 134217726,
+                "result": {
+                  "value": 268435452,
+                  "exceptionType": null,
+                  "display": "268435452"
+                }
+              },
+              {
+                "number": 3,
+                "operation": "Add",
+                "operand": 3,
+                "before": 268435452,
+                "result": {
+                  "value": 268435455,
+                  "exceptionType": null,
+                  "display": "268435455"
+                }
+              },
+              {
+                "number": 4,
+                "operation": "Multiply",
+                "operand": 2,
+                "before": 268435455,
+                "result": {
+                  "value": 536870910,
+                  "exceptionType": null,
+                  "display": "536870910"
+                }
+              },
+              {
+                "number": 5,
+                "operation": "Add",
+                "operand": 3,
+                "before": 536870910,
+                "result": {
+                  "value": 536870913,
+                  "exceptionType": null,
+                  "display": "536870913"
+                }
+              },
+              {
+                "number": 6,
+                "operation": "Multiply",
+                "operand": 2,
+                "before": 536870913,
+                "result": {
+                  "value": 1073741826,
+                  "exceptionType": null,
+                  "display": "1073741826"
+                }
+              },
+              {
+                "number": 7,
+                "operation": "Add",
+                "operand": 3,
+                "before": 1073741826,
+                "result": {
+                  "value": 1073741829,
+                  "exceptionType": null,
+                  "display": "1073741829"
+                }
+              },
+              {
+                "number": 8,
+                "operation": "Multiply",
+                "operand": 2,
+                "before": 1073741829,
+                "result": {
+                  "value": null,
+                  "exceptionType": "OverflowException",
+                  "display": "OverflowException"
+                }
+              }
+            ],
+            "fault": {
+              "number": 8,
+              "operation": "Multiply",
+              "operand": 2,
+              "before": 1073741829,
+              "result": {
+                "value": null,
+                "exceptionType": "OverflowException",
+                "display": "OverflowException"
+              }
+            }
+          },
+          "image": "alternating-4-checked.repeat.war"
+        }
+      ],
+      "controls": [
+        {
+          "policy": "Wrapping",
+          "input": 5,
+          "ordered": {
+            "outcome": {
+              "value": 170,
+              "exceptionType": null,
+              "display": "170"
+            },
+            "trace": [
+              {
+                "number": 1,
+                "operation": "Add",
+                "operand": 3,
+                "before": 5,
+                "result": {
+                  "value": 8,
+                  "exceptionType": null,
+                  "display": "8"
+                }
+              },
+              {
+                "number": 2,
+                "operation": "Multiply",
+                "operand": 2,
+                "before": 8,
+                "result": {
+                  "value": 16,
+                  "exceptionType": null,
+                  "display": "16"
+                }
+              },
+              {
+                "number": 3,
+                "operation": "Add",
+                "operand": 3,
+                "before": 16,
+                "result": {
+                  "value": 19,
+                  "exceptionType": null,
+                  "display": "19"
+                }
+              },
+              {
+                "number": 4,
+                "operation": "Multiply",
+                "operand": 2,
+                "before": 19,
+                "result": {
+                  "value": 38,
+                  "exceptionType": null,
+                  "display": "38"
+                }
+              },
+              {
+                "number": 5,
+                "operation": "Add",
+                "operand": 3,
+                "before": 38,
+                "result": {
+                  "value": 41,
+                  "exceptionType": null,
+                  "display": "41"
+                }
+              },
+              {
+                "number": 6,
+                "operation": "Multiply",
+                "operand": 2,
+                "before": 41,
+                "result": {
+                  "value": 82,
+                  "exceptionType": null,
+                  "display": "82"
+                }
+              },
+              {
+                "number": 7,
+                "operation": "Add",
+                "operand": 3,
+                "before": 82,
+                "result": {
+                  "value": 85,
+                  "exceptionType": null,
+                  "display": "85"
+                }
+              },
+              {
+                "number": 8,
+                "operation": "Multiply",
+                "operand": 2,
+                "before": 85,
+                "result": {
+                  "value": 170,
+                  "exceptionType": null,
+                  "display": "170"
+                }
+              }
+            ],
+            "fault": null
+          },
+          "grouped": {
+            "outcome": {
+              "value": 272,
+              "exceptionType": null,
+              "display": "272"
+            },
+            "trace": [
+              {
+                "number": 1,
+                "operation": "Add",
+                "operand": 3,
+                "before": 5,
+                "result": {
+                  "value": 8,
+                  "exceptionType": null,
+                  "display": "8"
+                }
+              },
+              {
+                "number": 2,
+                "operation": "Add",
+                "operand": 3,
+                "before": 8,
+                "result": {
+                  "value": 11,
+                  "exceptionType": null,
+                  "display": "11"
+                }
+              },
+              {
+                "number": 3,
+                "operation": "Add",
+                "operand": 3,
+                "before": 11,
+                "result": {
+                  "value": 14,
+                  "exceptionType": null,
+                  "display": "14"
+                }
+              },
+              {
+                "number": 4,
+                "operation": "Add",
+                "operand": 3,
+                "before": 14,
+                "result": {
+                  "value": 17,
+                  "exceptionType": null,
+                  "display": "17"
+                }
+              },
+              {
+                "number": 5,
+                "operation": "Multiply",
+                "operand": 2,
+                "before": 17,
+                "result": {
+                  "value": 34,
+                  "exceptionType": null,
+                  "display": "34"
+                }
+              },
+              {
+                "number": 6,
+                "operation": "Multiply",
+                "operand": 2,
+                "before": 34,
+                "result": {
+                  "value": 68,
+                  "exceptionType": null,
+                  "display": "68"
+                }
+              },
+              {
+                "number": 7,
+                "operation": "Multiply",
+                "operand": 2,
+                "before": 68,
+                "result": {
+                  "value": 136,
+                  "exceptionType": null,
+                  "display": "136"
+                }
+              },
+              {
+                "number": 8,
+                "operation": "Multiply",
+                "operand": 2,
+                "before": 136,
+                "result": {
+                  "value": 272,
+                  "exceptionType": null,
+                  "display": "272"
+                }
+              }
+            ],
+            "fault": null
+          },
+          "groupedExpected": {
+            "value": 272,
+            "exceptionType": null,
+            "display": "272"
+          },
+          "image": {
+            "name": "grouped-four-wrapping.was",
+            "bytes": 22,
+            "sha256": "9496E7578593DAE48FBB7C111448172682819469F6051DDC327E22478682B59E"
+          },
+          "verdict": "refuted"
+        },
+        {
+          "policy": "Checked",
+          "input": 5,
+          "ordered": {
+            "outcome": {
+              "value": 170,
+              "exceptionType": null,
+              "display": "170"
+            },
+            "trace": [
+              {
+                "number": 1,
+                "operation": "Add",
+                "operand": 3,
+                "before": 5,
+                "result": {
+                  "value": 8,
+                  "exceptionType": null,
+                  "display": "8"
+                }
+              },
+              {
+                "number": 2,
+                "operation": "Multiply",
+                "operand": 2,
+                "before": 8,
+                "result": {
+                  "value": 16,
+                  "exceptionType": null,
+                  "display": "16"
+                }
+              },
+              {
+                "number": 3,
+                "operation": "Add",
+                "operand": 3,
+                "before": 16,
+                "result": {
+                  "value": 19,
+                  "exceptionType": null,
+                  "display": "19"
+                }
+              },
+              {
+                "number": 4,
+                "operation": "Multiply",
+                "operand": 2,
+                "before": 19,
+                "result": {
+                  "value": 38,
+                  "exceptionType": null,
+                  "display": "38"
+                }
+              },
+              {
+                "number": 5,
+                "operation": "Add",
+                "operand": 3,
+                "before": 38,
+                "result": {
+                  "value": 41,
+                  "exceptionType": null,
+                  "display": "41"
+                }
+              },
+              {
+                "number": 6,
+                "operation": "Multiply",
+                "operand": 2,
+                "before": 41,
+                "result": {
+                  "value": 82,
+                  "exceptionType": null,
+                  "display": "82"
+                }
+              },
+              {
+                "number": 7,
+                "operation": "Add",
+                "operand": 3,
+                "before": 82,
+                "result": {
+                  "value": 85,
+                  "exceptionType": null,
+                  "display": "85"
+                }
+              },
+              {
+                "number": 8,
+                "operation": "Multiply",
+                "operand": 2,
+                "before": 85,
+                "result": {
+                  "value": 170,
+                  "exceptionType": null,
+                  "display": "170"
+                }
+              }
+            ],
+            "fault": null
+          },
+          "grouped": {
+            "outcome": {
+              "value": 272,
+              "exceptionType": null,
+              "display": "272"
+            },
+            "trace": [
+              {
+                "number": 1,
+                "operation": "Add",
+                "operand": 3,
+                "before": 5,
+                "result": {
+                  "value": 8,
+                  "exceptionType": null,
+                  "display": "8"
+                }
+              },
+              {
+                "number": 2,
+                "operation": "Add",
+                "operand": 3,
+                "before": 8,
+                "result": {
+                  "value": 11,
+                  "exceptionType": null,
+                  "display": "11"
+                }
+              },
+              {
+                "number": 3,
+                "operation": "Add",
+                "operand": 3,
+                "before": 11,
+                "result": {
+                  "value": 14,
+                  "exceptionType": null,
+                  "display": "14"
+                }
+              },
+              {
+                "number": 4,
+                "operation": "Add",
+                "operand": 3,
+                "before": 14,
+                "result": {
+                  "value": 17,
+                  "exceptionType": null,
+                  "display": "17"
+                }
+              },
+              {
+                "number": 5,
+                "operation": "Multiply",
+                "operand": 2,
+                "before": 17,
+                "result": {
+                  "value": 34,
+                  "exceptionType": null,
+                  "display": "34"
+                }
+              },
+              {
+                "number": 6,
+                "operation": "Multiply",
+                "operand": 2,
+                "before": 34,
+                "result": {
+                  "value": 68,
+                  "exceptionType": null,
+                  "display": "68"
+                }
+              },
+              {
+                "number": 7,
+                "operation": "Multiply",
+                "operand": 2,
+                "before": 68,
+                "result": {
+                  "value": 136,
+                  "exceptionType": null,
+                  "display": "136"
+                }
+              },
+              {
+                "number": 8,
+                "operation": "Multiply",
+                "operand": 2,
+                "before": 136,
+                "result": {
+                  "value": 272,
+                  "exceptionType": null,
+                  "display": "272"
+                }
+              }
+            ],
+            "fault": null
+          },
+          "groupedExpected": {
+            "value": 272,
+            "exceptionType": null,
+            "display": "272"
+          },
+          "image": {
+            "name": "grouped-four-checked.was",
+            "bytes": 22,
+            "sha256": "84B108D94529EF323C3E04DB7F888CF199D8E4571BC599188A855CC7B8B619CF"
+          },
+          "verdict": "refuted"
+        }
+      ],
+      "observations": [
+        {
+          "fixture": "alternating-0",
+          "policy": "Wrapping",
+          "input": 5,
+          "expected": {
+            "value": 5,
+            "exceptionType": null,
+            "display": "5"
+          },
+          "actual": {
+            "value": 5,
+            "exceptionType": null,
+            "display": "5"
+          },
+          "fault": null,
+          "image": "alternating-0-wrapping.literal.war",
+          "packed": {
+            "value": 5,
+            "exceptionType": null,
+            "display": "5"
+          },
+          "run": {
+            "value": 5,
+            "exceptionType": null,
+            "display": "5"
+          }
+        },
+        {
+          "fixture": "alternating-0",
+          "policy": "Wrapping",
+          "input": 0,
+          "expected": {
+            "value": 0,
+            "exceptionType": null,
+            "display": "0"
+          },
+          "actual": {
+            "value": 0,
+            "exceptionType": null,
+            "display": "0"
+          },
+          "fault": null,
+          "image": "alternating-0-wrapping.literal.war",
+          "packed": {
+            "value": 0,
+            "exceptionType": null,
+            "display": "0"
+          },
+          "run": {
+            "value": 0,
+            "exceptionType": null,
+            "display": "0"
+          }
+        },
+        {
+          "fixture": "alternating-0",
+          "policy": "Wrapping",
+          "input": -1,
+          "expected": {
+            "value": -1,
+            "exceptionType": null,
+            "display": "-1"
+          },
+          "actual": {
+            "value": -1,
+            "exceptionType": null,
+            "display": "-1"
+          },
+          "fault": null,
+          "image": "alternating-0-wrapping.literal.war",
+          "packed": {
+            "value": -1,
+            "exceptionType": null,
+            "display": "-1"
+          },
+          "run": {
+            "value": -1,
+            "exceptionType": null,
+            "display": "-1"
+          }
+        },
+        {
+          "fixture": "alternating-0",
+          "policy": "Wrapping",
+          "input": -2147483648,
+          "expected": {
+            "value": -2147483648,
+            "exceptionType": null,
+            "display": "-2147483648"
+          },
+          "actual": {
+            "value": -2147483648,
+            "exceptionType": null,
+            "display": "-2147483648"
+          },
+          "fault": null,
+          "image": "alternating-0-wrapping.literal.war",
+          "packed": {
+            "value": -2147483648,
+            "exceptionType": null,
+            "display": "-2147483648"
+          },
+          "run": {
+            "value": -2147483648,
+            "exceptionType": null,
+            "display": "-2147483648"
+          }
+        },
+        {
+          "fixture": "alternating-0",
+          "policy": "Wrapping",
+          "input": 2147483647,
+          "expected": {
+            "value": 2147483647,
+            "exceptionType": null,
+            "display": "2147483647"
+          },
+          "actual": {
+            "value": 2147483647,
+            "exceptionType": null,
+            "display": "2147483647"
+          },
+          "fault": null,
+          "image": "alternating-0-wrapping.literal.war",
+          "packed": {
+            "value": 2147483647,
+            "exceptionType": null,
+            "display": "2147483647"
+          },
+          "run": {
+            "value": 2147483647,
+            "exceptionType": null,
+            "display": "2147483647"
+          }
+        },
+        {
+          "fixture": "alternating-0",
+          "policy": "Wrapping",
+          "input": -134217729,
+          "expected": {
+            "value": -134217729,
+            "exceptionType": null,
+            "display": "-134217729"
+          },
+          "actual": {
+            "value": -134217729,
+            "exceptionType": null,
+            "display": "-134217729"
+          },
+          "fault": null,
+          "image": "alternating-0-wrapping.literal.war",
+          "packed": {
+            "value": -134217729,
+            "exceptionType": null,
+            "display": "-134217729"
+          },
+          "run": {
+            "value": -134217729,
+            "exceptionType": null,
+            "display": "-134217729"
+          }
+        },
+        {
+          "fixture": "alternating-0",
+          "policy": "Wrapping",
+          "input": 134217722,
+          "expected": {
+            "value": 134217722,
+            "exceptionType": null,
+            "display": "134217722"
+          },
+          "actual": {
+            "value": 134217722,
+            "exceptionType": null,
+            "display": "134217722"
+          },
+          "fault": null,
+          "image": "alternating-0-wrapping.literal.war",
+          "packed": {
+            "value": 134217722,
+            "exceptionType": null,
+            "display": "134217722"
+          },
+          "run": {
+            "value": 134217722,
+            "exceptionType": null,
+            "display": "134217722"
+          }
+        },
+        {
+          "fixture": "alternating-0",
+          "policy": "Wrapping",
+          "input": 134217723,
+          "expected": {
+            "value": 134217723,
+            "exceptionType": null,
+            "display": "134217723"
+          },
+          "actual": {
+            "value": 134217723,
+            "exceptionType": null,
+            "display": "134217723"
+          },
+          "fault": null,
+          "image": "alternating-0-wrapping.literal.war",
+          "packed": {
+            "value": 134217723,
+            "exceptionType": null,
+            "display": "134217723"
+          },
+          "run": {
+            "value": 134217723,
+            "exceptionType": null,
+            "display": "134217723"
+          }
+        },
+        {
+          "fixture": "alternating-1",
+          "policy": "Wrapping",
+          "input": 5,
+          "expected": {
+            "value": 16,
+            "exceptionType": null,
+            "display": "16"
+          },
+          "actual": {
+            "value": 16,
+            "exceptionType": null,
+            "display": "16"
+          },
+          "fault": null,
+          "image": "alternating-1-wrapping.literal.war",
+          "packed": {
+            "value": 16,
+            "exceptionType": null,
+            "display": "16"
+          },
+          "run": {
+            "value": 16,
+            "exceptionType": null,
+            "display": "16"
+          }
+        },
+        {
+          "fixture": "alternating-1",
+          "policy": "Wrapping",
+          "input": 0,
+          "expected": {
+            "value": 6,
+            "exceptionType": null,
+            "display": "6"
+          },
+          "actual": {
+            "value": 6,
+            "exceptionType": null,
+            "display": "6"
+          },
+          "fault": null,
+          "image": "alternating-1-wrapping.literal.war",
+          "packed": {
+            "value": 6,
+            "exceptionType": null,
+            "display": "6"
+          },
+          "run": {
+            "value": 6,
+            "exceptionType": null,
+            "display": "6"
+          }
+        },
+        {
+          "fixture": "alternating-1",
+          "policy": "Wrapping",
+          "input": -1,
+          "expected": {
+            "value": 4,
+            "exceptionType": null,
+            "display": "4"
+          },
+          "actual": {
+            "value": 4,
+            "exceptionType": null,
+            "display": "4"
+          },
+          "fault": null,
+          "image": "alternating-1-wrapping.literal.war",
+          "packed": {
+            "value": 4,
+            "exceptionType": null,
+            "display": "4"
+          },
+          "run": {
+            "value": 4,
+            "exceptionType": null,
+            "display": "4"
+          }
+        },
+        {
+          "fixture": "alternating-1",
+          "policy": "Wrapping",
+          "input": -2147483648,
+          "expected": {
+            "value": 6,
+            "exceptionType": null,
+            "display": "6"
+          },
+          "actual": {
+            "value": 6,
+            "exceptionType": null,
+            "display": "6"
+          },
+          "fault": null,
+          "image": "alternating-1-wrapping.literal.war",
+          "packed": {
+            "value": 6,
+            "exceptionType": null,
+            "display": "6"
+          },
+          "run": {
+            "value": 6,
+            "exceptionType": null,
+            "display": "6"
+          }
+        },
+        {
+          "fixture": "alternating-1",
+          "policy": "Wrapping",
+          "input": 2147483647,
+          "expected": {
+            "value": 4,
+            "exceptionType": null,
+            "display": "4"
+          },
+          "actual": {
+            "value": 4,
+            "exceptionType": null,
+            "display": "4"
+          },
+          "fault": null,
+          "image": "alternating-1-wrapping.literal.war",
+          "packed": {
+            "value": 4,
+            "exceptionType": null,
+            "display": "4"
+          },
+          "run": {
+            "value": 4,
+            "exceptionType": null,
+            "display": "4"
+          }
+        },
+        {
+          "fixture": "alternating-1",
+          "policy": "Wrapping",
+          "input": -134217729,
+          "expected": {
+            "value": -268435452,
+            "exceptionType": null,
+            "display": "-268435452"
+          },
+          "actual": {
+            "value": -268435452,
+            "exceptionType": null,
+            "display": "-268435452"
+          },
+          "fault": null,
+          "image": "alternating-1-wrapping.literal.war",
+          "packed": {
+            "value": -268435452,
+            "exceptionType": null,
+            "display": "-268435452"
+          },
+          "run": {
+            "value": -268435452,
+            "exceptionType": null,
+            "display": "-268435452"
+          }
+        },
+        {
+          "fixture": "alternating-1",
+          "policy": "Wrapping",
+          "input": 134217722,
+          "expected": {
+            "value": 268435450,
+            "exceptionType": null,
+            "display": "268435450"
+          },
+          "actual": {
+            "value": 268435450,
+            "exceptionType": null,
+            "display": "268435450"
+          },
+          "fault": null,
+          "image": "alternating-1-wrapping.literal.war",
+          "packed": {
+            "value": 268435450,
+            "exceptionType": null,
+            "display": "268435450"
+          },
+          "run": {
+            "value": 268435450,
+            "exceptionType": null,
+            "display": "268435450"
+          }
+        },
+        {
+          "fixture": "alternating-1",
+          "policy": "Wrapping",
+          "input": 134217723,
+          "expected": {
+            "value": 268435452,
+            "exceptionType": null,
+            "display": "268435452"
+          },
+          "actual": {
+            "value": 268435452,
+            "exceptionType": null,
+            "display": "268435452"
+          },
+          "fault": null,
+          "image": "alternating-1-wrapping.literal.war",
+          "packed": {
+            "value": 268435452,
+            "exceptionType": null,
+            "display": "268435452"
+          },
+          "run": {
+            "value": 268435452,
+            "exceptionType": null,
+            "display": "268435452"
+          }
+        },
+        {
+          "fixture": "alternating-2",
+          "policy": "Wrapping",
+          "input": 5,
+          "expected": {
+            "value": 38,
+            "exceptionType": null,
+            "display": "38"
+          },
+          "actual": {
+            "value": 38,
+            "exceptionType": null,
+            "display": "38"
+          },
+          "fault": null,
+          "image": "alternating-2-wrapping.repeat.war",
+          "packed": {
+            "value": 38,
+            "exceptionType": null,
+            "display": "38"
+          },
+          "run": {
+            "value": 38,
+            "exceptionType": null,
+            "display": "38"
+          }
+        },
+        {
+          "fixture": "alternating-2",
+          "policy": "Wrapping",
+          "input": 0,
+          "expected": {
+            "value": 18,
+            "exceptionType": null,
+            "display": "18"
+          },
+          "actual": {
+            "value": 18,
+            "exceptionType": null,
+            "display": "18"
+          },
+          "fault": null,
+          "image": "alternating-2-wrapping.repeat.war",
+          "packed": {
+            "value": 18,
+            "exceptionType": null,
+            "display": "18"
+          },
+          "run": {
+            "value": 18,
+            "exceptionType": null,
+            "display": "18"
+          }
+        },
+        {
+          "fixture": "alternating-2",
+          "policy": "Wrapping",
+          "input": -1,
+          "expected": {
+            "value": 14,
+            "exceptionType": null,
+            "display": "14"
+          },
+          "actual": {
+            "value": 14,
+            "exceptionType": null,
+            "display": "14"
+          },
+          "fault": null,
+          "image": "alternating-2-wrapping.repeat.war",
+          "packed": {
+            "value": 14,
+            "exceptionType": null,
+            "display": "14"
+          },
+          "run": {
+            "value": 14,
+            "exceptionType": null,
+            "display": "14"
+          }
+        },
+        {
+          "fixture": "alternating-2",
+          "policy": "Wrapping",
+          "input": -2147483648,
+          "expected": {
+            "value": 18,
+            "exceptionType": null,
+            "display": "18"
+          },
+          "actual": {
+            "value": 18,
+            "exceptionType": null,
+            "display": "18"
+          },
+          "fault": null,
+          "image": "alternating-2-wrapping.repeat.war",
+          "packed": {
+            "value": 18,
+            "exceptionType": null,
+            "display": "18"
+          },
+          "run": {
+            "value": 18,
+            "exceptionType": null,
+            "display": "18"
+          }
+        },
+        {
+          "fixture": "alternating-2",
+          "policy": "Wrapping",
+          "input": 2147483647,
+          "expected": {
+            "value": 14,
+            "exceptionType": null,
+            "display": "14"
+          },
+          "actual": {
+            "value": 14,
+            "exceptionType": null,
+            "display": "14"
+          },
+          "fault": null,
+          "image": "alternating-2-wrapping.repeat.war",
+          "packed": {
+            "value": 14,
+            "exceptionType": null,
+            "display": "14"
+          },
+          "run": {
+            "value": 14,
+            "exceptionType": null,
+            "display": "14"
+          }
+        },
+        {
+          "fixture": "alternating-2",
+          "policy": "Wrapping",
+          "input": -134217729,
+          "expected": {
+            "value": -536870898,
+            "exceptionType": null,
+            "display": "-536870898"
+          },
+          "actual": {
+            "value": -536870898,
+            "exceptionType": null,
+            "display": "-536870898"
+          },
+          "fault": null,
+          "image": "alternating-2-wrapping.repeat.war",
+          "packed": {
+            "value": -536870898,
+            "exceptionType": null,
+            "display": "-536870898"
+          },
+          "run": {
+            "value": -536870898,
+            "exceptionType": null,
+            "display": "-536870898"
+          }
+        },
+        {
+          "fixture": "alternating-2",
+          "policy": "Wrapping",
+          "input": 134217722,
+          "expected": {
+            "value": 536870906,
+            "exceptionType": null,
+            "display": "536870906"
+          },
+          "actual": {
+            "value": 536870906,
+            "exceptionType": null,
+            "display": "536870906"
+          },
+          "fault": null,
+          "image": "alternating-2-wrapping.repeat.war",
+          "packed": {
+            "value": 536870906,
+            "exceptionType": null,
+            "display": "536870906"
+          },
+          "run": {
+            "value": 536870906,
+            "exceptionType": null,
+            "display": "536870906"
+          }
+        },
+        {
+          "fixture": "alternating-2",
+          "policy": "Wrapping",
+          "input": 134217723,
+          "expected": {
+            "value": 536870910,
+            "exceptionType": null,
+            "display": "536870910"
+          },
+          "actual": {
+            "value": 536870910,
+            "exceptionType": null,
+            "display": "536870910"
+          },
+          "fault": null,
+          "image": "alternating-2-wrapping.repeat.war",
+          "packed": {
+            "value": 536870910,
+            "exceptionType": null,
+            "display": "536870910"
+          },
+          "run": {
+            "value": 536870910,
+            "exceptionType": null,
+            "display": "536870910"
+          }
+        },
+        {
+          "fixture": "alternating-4",
+          "policy": "Wrapping",
+          "input": 5,
+          "expected": {
+            "value": 170,
+            "exceptionType": null,
+            "display": "170"
+          },
+          "actual": {
+            "value": 170,
+            "exceptionType": null,
+            "display": "170"
+          },
+          "fault": null,
+          "image": "alternating-4-wrapping.repeat.war",
+          "packed": {
+            "value": 170,
+            "exceptionType": null,
+            "display": "170"
+          },
+          "run": {
+            "value": 170,
+            "exceptionType": null,
+            "display": "170"
+          }
+        },
+        {
+          "fixture": "alternating-4",
+          "policy": "Wrapping",
+          "input": 0,
+          "expected": {
+            "value": 90,
+            "exceptionType": null,
+            "display": "90"
+          },
+          "actual": {
+            "value": 90,
+            "exceptionType": null,
+            "display": "90"
+          },
+          "fault": null,
+          "image": "alternating-4-wrapping.repeat.war",
+          "packed": {
+            "value": 90,
+            "exceptionType": null,
+            "display": "90"
+          },
+          "run": {
+            "value": 90,
+            "exceptionType": null,
+            "display": "90"
+          }
+        },
+        {
+          "fixture": "alternating-4",
+          "policy": "Wrapping",
+          "input": -1,
+          "expected": {
+            "value": 74,
+            "exceptionType": null,
+            "display": "74"
+          },
+          "actual": {
+            "value": 74,
+            "exceptionType": null,
+            "display": "74"
+          },
+          "fault": null,
+          "image": "alternating-4-wrapping.repeat.war",
+          "packed": {
+            "value": 74,
+            "exceptionType": null,
+            "display": "74"
+          },
+          "run": {
+            "value": 74,
+            "exceptionType": null,
+            "display": "74"
+          }
+        },
+        {
+          "fixture": "alternating-4",
+          "policy": "Wrapping",
+          "input": -2147483648,
+          "expected": {
+            "value": 90,
+            "exceptionType": null,
+            "display": "90"
+          },
+          "actual": {
+            "value": 90,
+            "exceptionType": null,
+            "display": "90"
+          },
+          "fault": null,
+          "image": "alternating-4-wrapping.repeat.war",
+          "packed": {
+            "value": 90,
+            "exceptionType": null,
+            "display": "90"
+          },
+          "run": {
+            "value": 90,
+            "exceptionType": null,
+            "display": "90"
+          }
+        },
+        {
+          "fixture": "alternating-4",
+          "policy": "Wrapping",
+          "input": 2147483647,
+          "expected": {
+            "value": 74,
+            "exceptionType": null,
+            "display": "74"
+          },
+          "actual": {
+            "value": 74,
+            "exceptionType": null,
+            "display": "74"
+          },
+          "fault": null,
+          "image": "alternating-4-wrapping.repeat.war",
+          "packed": {
+            "value": 74,
+            "exceptionType": null,
+            "display": "74"
+          },
+          "run": {
+            "value": 74,
+            "exceptionType": null,
+            "display": "74"
+          }
+        },
+        {
+          "fixture": "alternating-4",
+          "policy": "Wrapping",
+          "input": -134217729,
+          "expected": {
+            "value": -2147483574,
+            "exceptionType": null,
+            "display": "-2147483574"
+          },
+          "actual": {
+            "value": -2147483574,
+            "exceptionType": null,
+            "display": "-2147483574"
+          },
+          "fault": null,
+          "image": "alternating-4-wrapping.repeat.war",
+          "packed": {
+            "value": -2147483574,
+            "exceptionType": null,
+            "display": "-2147483574"
+          },
+          "run": {
+            "value": -2147483574,
+            "exceptionType": null,
+            "display": "-2147483574"
+          }
+        },
+        {
+          "fixture": "alternating-4",
+          "policy": "Wrapping",
+          "input": 134217722,
+          "expected": {
+            "value": 2147483642,
+            "exceptionType": null,
+            "display": "2147483642"
+          },
+          "actual": {
+            "value": 2147483642,
+            "exceptionType": null,
+            "display": "2147483642"
+          },
+          "fault": null,
+          "image": "alternating-4-wrapping.repeat.war",
+          "packed": {
+            "value": 2147483642,
+            "exceptionType": null,
+            "display": "2147483642"
+          },
+          "run": {
+            "value": 2147483642,
+            "exceptionType": null,
+            "display": "2147483642"
+          }
+        },
+        {
+          "fixture": "alternating-4",
+          "policy": "Wrapping",
+          "input": 134217723,
+          "expected": {
+            "value": -2147483638,
+            "exceptionType": null,
+            "display": "-2147483638"
+          },
+          "actual": {
+            "value": -2147483638,
+            "exceptionType": null,
+            "display": "-2147483638"
+          },
+          "fault": null,
+          "image": "alternating-4-wrapping.repeat.war",
+          "packed": {
+            "value": -2147483638,
+            "exceptionType": null,
+            "display": "-2147483638"
+          },
+          "run": {
+            "value": -2147483638,
+            "exceptionType": null,
+            "display": "-2147483638"
+          }
+        },
+        {
+          "fixture": "alternating-127",
+          "policy": "Wrapping",
+          "input": 5,
+          "expected": {
+            "value": -6,
+            "exceptionType": null,
+            "display": "-6"
+          },
+          "actual": {
+            "value": -6,
+            "exceptionType": null,
+            "display": "-6"
+          },
+          "fault": null,
+          "image": "alternating-127-wrapping.repeat.war",
+          "packed": {
+            "value": -6,
+            "exceptionType": null,
+            "display": "-6"
+          },
+          "run": {
+            "value": -6,
+            "exceptionType": null,
+            "display": "-6"
+          }
+        },
+        {
+          "fixture": "alternating-127",
+          "policy": "Wrapping",
+          "input": 0,
+          "expected": {
+            "value": -6,
+            "exceptionType": null,
+            "display": "-6"
+          },
+          "actual": {
+            "value": -6,
+            "exceptionType": null,
+            "display": "-6"
+          },
+          "fault": null,
+          "image": "alternating-127-wrapping.repeat.war",
+          "packed": {
+            "value": -6,
+            "exceptionType": null,
+            "display": "-6"
+          },
+          "run": {
+            "value": -6,
+            "exceptionType": null,
+            "display": "-6"
+          }
+        },
+        {
+          "fixture": "alternating-127",
+          "policy": "Wrapping",
+          "input": -1,
+          "expected": {
+            "value": -6,
+            "exceptionType": null,
+            "display": "-6"
+          },
+          "actual": {
+            "value": -6,
+            "exceptionType": null,
+            "display": "-6"
+          },
+          "fault": null,
+          "image": "alternating-127-wrapping.repeat.war",
+          "packed": {
+            "value": -6,
+            "exceptionType": null,
+            "display": "-6"
+          },
+          "run": {
+            "value": -6,
+            "exceptionType": null,
+            "display": "-6"
+          }
+        },
+        {
+          "fixture": "alternating-127",
+          "policy": "Wrapping",
+          "input": -2147483648,
+          "expected": {
+            "value": -6,
+            "exceptionType": null,
+            "display": "-6"
+          },
+          "actual": {
+            "value": -6,
+            "exceptionType": null,
+            "display": "-6"
+          },
+          "fault": null,
+          "image": "alternating-127-wrapping.repeat.war",
+          "packed": {
+            "value": -6,
+            "exceptionType": null,
+            "display": "-6"
+          },
+          "run": {
+            "value": -6,
+            "exceptionType": null,
+            "display": "-6"
+          }
+        },
+        {
+          "fixture": "alternating-127",
+          "policy": "Wrapping",
+          "input": 2147483647,
+          "expected": {
+            "value": -6,
+            "exceptionType": null,
+            "display": "-6"
+          },
+          "actual": {
+            "value": -6,
+            "exceptionType": null,
+            "display": "-6"
+          },
+          "fault": null,
+          "image": "alternating-127-wrapping.repeat.war",
+          "packed": {
+            "value": -6,
+            "exceptionType": null,
+            "display": "-6"
+          },
+          "run": {
+            "value": -6,
+            "exceptionType": null,
+            "display": "-6"
+          }
+        },
+        {
+          "fixture": "alternating-127",
+          "policy": "Wrapping",
+          "input": -134217729,
+          "expected": {
+            "value": -6,
+            "exceptionType": null,
+            "display": "-6"
+          },
+          "actual": {
+            "value": -6,
+            "exceptionType": null,
+            "display": "-6"
+          },
+          "fault": null,
+          "image": "alternating-127-wrapping.repeat.war",
+          "packed": {
+            "value": -6,
+            "exceptionType": null,
+            "display": "-6"
+          },
+          "run": {
+            "value": -6,
+            "exceptionType": null,
+            "display": "-6"
+          }
+        },
+        {
+          "fixture": "alternating-127",
+          "policy": "Wrapping",
+          "input": 134217722,
+          "expected": {
+            "value": -6,
+            "exceptionType": null,
+            "display": "-6"
+          },
+          "actual": {
+            "value": -6,
+            "exceptionType": null,
+            "display": "-6"
+          },
+          "fault": null,
+          "image": "alternating-127-wrapping.repeat.war",
+          "packed": {
+            "value": -6,
+            "exceptionType": null,
+            "display": "-6"
+          },
+          "run": {
+            "value": -6,
+            "exceptionType": null,
+            "display": "-6"
+          }
+        },
+        {
+          "fixture": "alternating-127",
+          "policy": "Wrapping",
+          "input": 134217723,
+          "expected": {
+            "value": -6,
+            "exceptionType": null,
+            "display": "-6"
+          },
+          "actual": {
+            "value": -6,
+            "exceptionType": null,
+            "display": "-6"
+          },
+          "fault": null,
+          "image": "alternating-127-wrapping.repeat.war",
+          "packed": {
+            "value": -6,
+            "exceptionType": null,
+            "display": "-6"
+          },
+          "run": {
+            "value": -6,
+            "exceptionType": null,
+            "display": "-6"
+          }
+        },
+        {
+          "fixture": "alternating-128",
+          "policy": "Wrapping",
+          "input": 5,
+          "expected": {
+            "value": -6,
+            "exceptionType": null,
+            "display": "-6"
+          },
+          "actual": {
+            "value": -6,
+            "exceptionType": null,
+            "display": "-6"
+          },
+          "fault": null,
+          "image": "alternating-128-wrapping.repeat.war",
+          "packed": {
+            "value": -6,
+            "exceptionType": null,
+            "display": "-6"
+          },
+          "run": {
+            "value": -6,
+            "exceptionType": null,
+            "display": "-6"
+          }
+        },
+        {
+          "fixture": "alternating-128",
+          "policy": "Wrapping",
+          "input": 0,
+          "expected": {
+            "value": -6,
+            "exceptionType": null,
+            "display": "-6"
+          },
+          "actual": {
+            "value": -6,
+            "exceptionType": null,
+            "display": "-6"
+          },
+          "fault": null,
+          "image": "alternating-128-wrapping.repeat.war",
+          "packed": {
+            "value": -6,
+            "exceptionType": null,
+            "display": "-6"
+          },
+          "run": {
+            "value": -6,
+            "exceptionType": null,
+            "display": "-6"
+          }
+        },
+        {
+          "fixture": "alternating-128",
+          "policy": "Wrapping",
+          "input": -1,
+          "expected": {
+            "value": -6,
+            "exceptionType": null,
+            "display": "-6"
+          },
+          "actual": {
+            "value": -6,
+            "exceptionType": null,
+            "display": "-6"
+          },
+          "fault": null,
+          "image": "alternating-128-wrapping.repeat.war",
+          "packed": {
+            "value": -6,
+            "exceptionType": null,
+            "display": "-6"
+          },
+          "run": {
+            "value": -6,
+            "exceptionType": null,
+            "display": "-6"
+          }
+        },
+        {
+          "fixture": "alternating-128",
+          "policy": "Wrapping",
+          "input": -2147483648,
+          "expected": {
+            "value": -6,
+            "exceptionType": null,
+            "display": "-6"
+          },
+          "actual": {
+            "value": -6,
+            "exceptionType": null,
+            "display": "-6"
+          },
+          "fault": null,
+          "image": "alternating-128-wrapping.repeat.war",
+          "packed": {
+            "value": -6,
+            "exceptionType": null,
+            "display": "-6"
+          },
+          "run": {
+            "value": -6,
+            "exceptionType": null,
+            "display": "-6"
+          }
+        },
+        {
+          "fixture": "alternating-128",
+          "policy": "Wrapping",
+          "input": 2147483647,
+          "expected": {
+            "value": -6,
+            "exceptionType": null,
+            "display": "-6"
+          },
+          "actual": {
+            "value": -6,
+            "exceptionType": null,
+            "display": "-6"
+          },
+          "fault": null,
+          "image": "alternating-128-wrapping.repeat.war",
+          "packed": {
+            "value": -6,
+            "exceptionType": null,
+            "display": "-6"
+          },
+          "run": {
+            "value": -6,
+            "exceptionType": null,
+            "display": "-6"
+          }
+        },
+        {
+          "fixture": "alternating-128",
+          "policy": "Wrapping",
+          "input": -134217729,
+          "expected": {
+            "value": -6,
+            "exceptionType": null,
+            "display": "-6"
+          },
+          "actual": {
+            "value": -6,
+            "exceptionType": null,
+            "display": "-6"
+          },
+          "fault": null,
+          "image": "alternating-128-wrapping.repeat.war",
+          "packed": {
+            "value": -6,
+            "exceptionType": null,
+            "display": "-6"
+          },
+          "run": {
+            "value": -6,
+            "exceptionType": null,
+            "display": "-6"
+          }
+        },
+        {
+          "fixture": "alternating-128",
+          "policy": "Wrapping",
+          "input": 134217722,
+          "expected": {
+            "value": -6,
+            "exceptionType": null,
+            "display": "-6"
+          },
+          "actual": {
+            "value": -6,
+            "exceptionType": null,
+            "display": "-6"
+          },
+          "fault": null,
+          "image": "alternating-128-wrapping.repeat.war",
+          "packed": {
+            "value": -6,
+            "exceptionType": null,
+            "display": "-6"
+          },
+          "run": {
+            "value": -6,
+            "exceptionType": null,
+            "display": "-6"
+          }
+        },
+        {
+          "fixture": "alternating-128",
+          "policy": "Wrapping",
+          "input": 134217723,
+          "expected": {
+            "value": -6,
+            "exceptionType": null,
+            "display": "-6"
+          },
+          "actual": {
+            "value": -6,
+            "exceptionType": null,
+            "display": "-6"
+          },
+          "fault": null,
+          "image": "alternating-128-wrapping.repeat.war",
+          "packed": {
+            "value": -6,
+            "exceptionType": null,
+            "display": "-6"
+          },
+          "run": {
+            "value": -6,
+            "exceptionType": null,
+            "display": "-6"
+          }
+        },
+        {
+          "fixture": "interrupted",
+          "policy": "Wrapping",
+          "input": 5,
+          "expected": {
+            "value": 174,
+            "exceptionType": null,
+            "display": "174"
+          },
+          "actual": {
+            "value": 174,
+            "exceptionType": null,
+            "display": "174"
+          },
+          "fault": null,
+          "image": "interrupted-wrapping.literal.war",
+          "packed": {
+            "value": 174,
+            "exceptionType": null,
+            "display": "174"
+          },
+          "run": {
+            "value": 174,
+            "exceptionType": null,
+            "display": "174"
+          }
+        },
+        {
+          "fixture": "interrupted",
+          "policy": "Wrapping",
+          "input": 0,
+          "expected": {
+            "value": 94,
+            "exceptionType": null,
+            "display": "94"
+          },
+          "actual": {
+            "value": 94,
+            "exceptionType": null,
+            "display": "94"
+          },
+          "fault": null,
+          "image": "interrupted-wrapping.literal.war",
+          "packed": {
+            "value": 94,
+            "exceptionType": null,
+            "display": "94"
+          },
+          "run": {
+            "value": 94,
+            "exceptionType": null,
+            "display": "94"
+          }
+        },
+        {
+          "fixture": "interrupted",
+          "policy": "Wrapping",
+          "input": -1,
+          "expected": {
+            "value": 78,
+            "exceptionType": null,
+            "display": "78"
+          },
+          "actual": {
+            "value": 78,
+            "exceptionType": null,
+            "display": "78"
+          },
+          "fault": null,
+          "image": "interrupted-wrapping.literal.war",
+          "packed": {
+            "value": 78,
+            "exceptionType": null,
+            "display": "78"
+          },
+          "run": {
+            "value": 78,
+            "exceptionType": null,
+            "display": "78"
+          }
+        },
+        {
+          "fixture": "interrupted",
+          "policy": "Wrapping",
+          "input": -2147483648,
+          "expected": {
+            "value": 94,
+            "exceptionType": null,
+            "display": "94"
+          },
+          "actual": {
+            "value": 94,
+            "exceptionType": null,
+            "display": "94"
+          },
+          "fault": null,
+          "image": "interrupted-wrapping.literal.war",
+          "packed": {
+            "value": 94,
+            "exceptionType": null,
+            "display": "94"
+          },
+          "run": {
+            "value": 94,
+            "exceptionType": null,
+            "display": "94"
+          }
+        },
+        {
+          "fixture": "interrupted",
+          "policy": "Wrapping",
+          "input": 2147483647,
+          "expected": {
+            "value": 78,
+            "exceptionType": null,
+            "display": "78"
+          },
+          "actual": {
+            "value": 78,
+            "exceptionType": null,
+            "display": "78"
+          },
+          "fault": null,
+          "image": "interrupted-wrapping.literal.war",
+          "packed": {
+            "value": 78,
+            "exceptionType": null,
+            "display": "78"
+          },
+          "run": {
+            "value": 78,
+            "exceptionType": null,
+            "display": "78"
+          }
+        },
+        {
+          "fixture": "interrupted",
+          "policy": "Wrapping",
+          "input": -134217729,
+          "expected": {
+            "value": -2147483570,
+            "exceptionType": null,
+            "display": "-2147483570"
+          },
+          "actual": {
+            "value": -2147483570,
+            "exceptionType": null,
+            "display": "-2147483570"
+          },
+          "fault": null,
+          "image": "interrupted-wrapping.literal.war",
+          "packed": {
+            "value": -2147483570,
+            "exceptionType": null,
+            "display": "-2147483570"
+          },
+          "run": {
+            "value": -2147483570,
+            "exceptionType": null,
+            "display": "-2147483570"
+          }
+        },
+        {
+          "fixture": "interrupted",
+          "policy": "Wrapping",
+          "input": 134217722,
+          "expected": {
+            "value": 2147483646,
+            "exceptionType": null,
+            "display": "2147483646"
+          },
+          "actual": {
+            "value": 2147483646,
+            "exceptionType": null,
+            "display": "2147483646"
+          },
+          "fault": null,
+          "image": "interrupted-wrapping.literal.war",
+          "packed": {
+            "value": 2147483646,
+            "exceptionType": null,
+            "display": "2147483646"
+          },
+          "run": {
+            "value": 2147483646,
+            "exceptionType": null,
+            "display": "2147483646"
+          }
+        },
+        {
+          "fixture": "interrupted",
+          "policy": "Wrapping",
+          "input": 134217723,
+          "expected": {
+            "value": -2147483634,
+            "exceptionType": null,
+            "display": "-2147483634"
+          },
+          "actual": {
+            "value": -2147483634,
+            "exceptionType": null,
+            "display": "-2147483634"
+          },
+          "fault": null,
+          "image": "interrupted-wrapping.literal.war",
+          "packed": {
+            "value": -2147483634,
+            "exceptionType": null,
+            "display": "-2147483634"
+          },
+          "run": {
+            "value": -2147483634,
+            "exceptionType": null,
+            "display": "-2147483634"
+          }
+        },
+        {
+          "fixture": "homogeneous-128",
+          "policy": "Wrapping",
+          "input": 5,
+          "expected": {
+            "value": 389,
+            "exceptionType": null,
+            "display": "389"
+          },
+          "actual": {
+            "value": 389,
+            "exceptionType": null,
+            "display": "389"
+          },
+          "fault": null,
+          "image": "homogeneous-128-wrapping.repeat.war",
+          "packed": {
+            "value": 389,
+            "exceptionType": null,
+            "display": "389"
+          },
+          "run": {
+            "value": 389,
+            "exceptionType": null,
+            "display": "389"
+          }
+        },
+        {
+          "fixture": "homogeneous-128",
+          "policy": "Wrapping",
+          "input": 0,
+          "expected": {
+            "value": 384,
+            "exceptionType": null,
+            "display": "384"
+          },
+          "actual": {
+            "value": 384,
+            "exceptionType": null,
+            "display": "384"
+          },
+          "fault": null,
+          "image": "homogeneous-128-wrapping.repeat.war",
+          "packed": {
+            "value": 384,
+            "exceptionType": null,
+            "display": "384"
+          },
+          "run": {
+            "value": 384,
+            "exceptionType": null,
+            "display": "384"
+          }
+        },
+        {
+          "fixture": "homogeneous-128",
+          "policy": "Wrapping",
+          "input": -1,
+          "expected": {
+            "value": 383,
+            "exceptionType": null,
+            "display": "383"
+          },
+          "actual": {
+            "value": 383,
+            "exceptionType": null,
+            "display": "383"
+          },
+          "fault": null,
+          "image": "homogeneous-128-wrapping.repeat.war",
+          "packed": {
+            "value": 383,
+            "exceptionType": null,
+            "display": "383"
+          },
+          "run": {
+            "value": 383,
+            "exceptionType": null,
+            "display": "383"
+          }
+        },
+        {
+          "fixture": "homogeneous-128",
+          "policy": "Wrapping",
+          "input": -2147483648,
+          "expected": {
+            "value": -2147483264,
+            "exceptionType": null,
+            "display": "-2147483264"
+          },
+          "actual": {
+            "value": -2147483264,
+            "exceptionType": null,
+            "display": "-2147483264"
+          },
+          "fault": null,
+          "image": "homogeneous-128-wrapping.repeat.war",
+          "packed": {
+            "value": -2147483264,
+            "exceptionType": null,
+            "display": "-2147483264"
+          },
+          "run": {
+            "value": -2147483264,
+            "exceptionType": null,
+            "display": "-2147483264"
+          }
+        },
+        {
+          "fixture": "homogeneous-128",
+          "policy": "Wrapping",
+          "input": 2147483647,
+          "expected": {
+            "value": -2147483265,
+            "exceptionType": null,
+            "display": "-2147483265"
+          },
+          "actual": {
+            "value": -2147483265,
+            "exceptionType": null,
+            "display": "-2147483265"
+          },
+          "fault": null,
+          "image": "homogeneous-128-wrapping.repeat.war",
+          "packed": {
+            "value": -2147483265,
+            "exceptionType": null,
+            "display": "-2147483265"
+          },
+          "run": {
+            "value": -2147483265,
+            "exceptionType": null,
+            "display": "-2147483265"
+          }
+        },
+        {
+          "fixture": "homogeneous-128",
+          "policy": "Wrapping",
+          "input": -134217729,
+          "expected": {
+            "value": -134217345,
+            "exceptionType": null,
+            "display": "-134217345"
+          },
+          "actual": {
+            "value": -134217345,
+            "exceptionType": null,
+            "display": "-134217345"
+          },
+          "fault": null,
+          "image": "homogeneous-128-wrapping.repeat.war",
+          "packed": {
+            "value": -134217345,
+            "exceptionType": null,
+            "display": "-134217345"
+          },
+          "run": {
+            "value": -134217345,
+            "exceptionType": null,
+            "display": "-134217345"
+          }
+        },
+        {
+          "fixture": "homogeneous-128",
+          "policy": "Wrapping",
+          "input": 134217722,
+          "expected": {
+            "value": 134218106,
+            "exceptionType": null,
+            "display": "134218106"
+          },
+          "actual": {
+            "value": 134218106,
+            "exceptionType": null,
+            "display": "134218106"
+          },
+          "fault": null,
+          "image": "homogeneous-128-wrapping.repeat.war",
+          "packed": {
+            "value": 134218106,
+            "exceptionType": null,
+            "display": "134218106"
+          },
+          "run": {
+            "value": 134218106,
+            "exceptionType": null,
+            "display": "134218106"
+          }
+        },
+        {
+          "fixture": "homogeneous-128",
+          "policy": "Wrapping",
+          "input": 134217723,
+          "expected": {
+            "value": 134218107,
+            "exceptionType": null,
+            "display": "134218107"
+          },
+          "actual": {
+            "value": 134218107,
+            "exceptionType": null,
+            "display": "134218107"
+          },
+          "fault": null,
+          "image": "homogeneous-128-wrapping.repeat.war",
+          "packed": {
+            "value": 134218107,
+            "exceptionType": null,
+            "display": "134218107"
+          },
+          "run": {
+            "value": 134218107,
+            "exceptionType": null,
+            "display": "134218107"
+          }
+        },
+        {
+          "fixture": "alternating-0",
+          "policy": "Checked",
+          "input": 5,
+          "expected": {
+            "value": 5,
+            "exceptionType": null,
+            "display": "5"
+          },
+          "actual": {
+            "value": 5,
+            "exceptionType": null,
+            "display": "5"
+          },
+          "fault": null,
+          "image": "alternating-0-checked.literal.war",
+          "packed": {
+            "value": 5,
+            "exceptionType": null,
+            "display": "5"
+          },
+          "run": {
+            "value": 5,
+            "exceptionType": null,
+            "display": "5"
+          }
+        },
+        {
+          "fixture": "alternating-0",
+          "policy": "Checked",
+          "input": 0,
+          "expected": {
+            "value": 0,
+            "exceptionType": null,
+            "display": "0"
+          },
+          "actual": {
+            "value": 0,
+            "exceptionType": null,
+            "display": "0"
+          },
+          "fault": null,
+          "image": "alternating-0-checked.literal.war",
+          "packed": {
+            "value": 0,
+            "exceptionType": null,
+            "display": "0"
+          },
+          "run": {
+            "value": 0,
+            "exceptionType": null,
+            "display": "0"
+          }
+        },
+        {
+          "fixture": "alternating-0",
+          "policy": "Checked",
+          "input": -1,
+          "expected": {
+            "value": -1,
+            "exceptionType": null,
+            "display": "-1"
+          },
+          "actual": {
+            "value": -1,
+            "exceptionType": null,
+            "display": "-1"
+          },
+          "fault": null,
+          "image": "alternating-0-checked.literal.war",
+          "packed": {
+            "value": -1,
+            "exceptionType": null,
+            "display": "-1"
+          },
+          "run": {
+            "value": -1,
+            "exceptionType": null,
+            "display": "-1"
+          }
+        },
+        {
+          "fixture": "alternating-0",
+          "policy": "Checked",
+          "input": -2147483648,
+          "expected": {
+            "value": -2147483648,
+            "exceptionType": null,
+            "display": "-2147483648"
+          },
+          "actual": {
+            "value": -2147483648,
+            "exceptionType": null,
+            "display": "-2147483648"
+          },
+          "fault": null,
+          "image": "alternating-0-checked.literal.war",
+          "packed": {
+            "value": -2147483648,
+            "exceptionType": null,
+            "display": "-2147483648"
+          },
+          "run": {
+            "value": -2147483648,
+            "exceptionType": null,
+            "display": "-2147483648"
+          }
+        },
+        {
+          "fixture": "alternating-0",
+          "policy": "Checked",
+          "input": 2147483647,
+          "expected": {
+            "value": 2147483647,
+            "exceptionType": null,
+            "display": "2147483647"
+          },
+          "actual": {
+            "value": 2147483647,
+            "exceptionType": null,
+            "display": "2147483647"
+          },
+          "fault": null,
+          "image": "alternating-0-checked.literal.war",
+          "packed": {
+            "value": 2147483647,
+            "exceptionType": null,
+            "display": "2147483647"
+          },
+          "run": {
+            "value": 2147483647,
+            "exceptionType": null,
+            "display": "2147483647"
+          }
+        },
+        {
+          "fixture": "alternating-0",
+          "policy": "Checked",
+          "input": -134217729,
+          "expected": {
+            "value": -134217729,
+            "exceptionType": null,
+            "display": "-134217729"
+          },
+          "actual": {
+            "value": -134217729,
+            "exceptionType": null,
+            "display": "-134217729"
+          },
+          "fault": null,
+          "image": "alternating-0-checked.literal.war",
+          "packed": {
+            "value": -134217729,
+            "exceptionType": null,
+            "display": "-134217729"
+          },
+          "run": {
+            "value": -134217729,
+            "exceptionType": null,
+            "display": "-134217729"
+          }
+        },
+        {
+          "fixture": "alternating-0",
+          "policy": "Checked",
+          "input": 134217722,
+          "expected": {
+            "value": 134217722,
+            "exceptionType": null,
+            "display": "134217722"
+          },
+          "actual": {
+            "value": 134217722,
+            "exceptionType": null,
+            "display": "134217722"
+          },
+          "fault": null,
+          "image": "alternating-0-checked.literal.war",
+          "packed": {
+            "value": 134217722,
+            "exceptionType": null,
+            "display": "134217722"
+          },
+          "run": {
+            "value": 134217722,
+            "exceptionType": null,
+            "display": "134217722"
+          }
+        },
+        {
+          "fixture": "alternating-0",
+          "policy": "Checked",
+          "input": 134217723,
+          "expected": {
+            "value": 134217723,
+            "exceptionType": null,
+            "display": "134217723"
+          },
+          "actual": {
+            "value": 134217723,
+            "exceptionType": null,
+            "display": "134217723"
+          },
+          "fault": null,
+          "image": "alternating-0-checked.literal.war",
+          "packed": {
+            "value": 134217723,
+            "exceptionType": null,
+            "display": "134217723"
+          },
+          "run": {
+            "value": 134217723,
+            "exceptionType": null,
+            "display": "134217723"
+          }
+        },
+        {
+          "fixture": "alternating-1",
+          "policy": "Checked",
+          "input": 5,
+          "expected": {
+            "value": 16,
+            "exceptionType": null,
+            "display": "16"
+          },
+          "actual": {
+            "value": 16,
+            "exceptionType": null,
+            "display": "16"
+          },
+          "fault": null,
+          "image": "alternating-1-checked.literal.war",
+          "packed": {
+            "value": 16,
+            "exceptionType": null,
+            "display": "16"
+          },
+          "run": {
+            "value": 16,
+            "exceptionType": null,
+            "display": "16"
+          }
+        },
+        {
+          "fixture": "alternating-1",
+          "policy": "Checked",
+          "input": 0,
+          "expected": {
+            "value": 6,
+            "exceptionType": null,
+            "display": "6"
+          },
+          "actual": {
+            "value": 6,
+            "exceptionType": null,
+            "display": "6"
+          },
+          "fault": null,
+          "image": "alternating-1-checked.literal.war",
+          "packed": {
+            "value": 6,
+            "exceptionType": null,
+            "display": "6"
+          },
+          "run": {
+            "value": 6,
+            "exceptionType": null,
+            "display": "6"
+          }
+        },
+        {
+          "fixture": "alternating-1",
+          "policy": "Checked",
+          "input": -1,
+          "expected": {
+            "value": 4,
+            "exceptionType": null,
+            "display": "4"
+          },
+          "actual": {
+            "value": 4,
+            "exceptionType": null,
+            "display": "4"
+          },
+          "fault": null,
+          "image": "alternating-1-checked.literal.war",
+          "packed": {
+            "value": 4,
+            "exceptionType": null,
+            "display": "4"
+          },
+          "run": {
+            "value": 4,
+            "exceptionType": null,
+            "display": "4"
+          }
+        },
+        {
+          "fixture": "alternating-1",
+          "policy": "Checked",
+          "input": -2147483648,
+          "expected": {
+            "value": null,
+            "exceptionType": "OverflowException",
+            "display": "OverflowException"
+          },
+          "actual": {
+            "value": null,
+            "exceptionType": "OverflowException",
+            "display": "OverflowException"
+          },
+          "fault": {
+            "number": 2,
+            "operation": "Multiply",
+            "operand": 2,
+            "before": -2147483645,
+            "result": {
+              "value": null,
+              "exceptionType": "OverflowException",
+              "display": "OverflowException"
+            }
+          },
+          "image": "alternating-1-checked.literal.war",
+          "packed": {
+            "value": null,
+            "exceptionType": "OverflowException",
+            "display": "OverflowException"
+          },
+          "run": {
+            "value": null,
+            "exceptionType": "OverflowException",
+            "display": "OverflowException"
+          }
+        },
+        {
+          "fixture": "alternating-1",
+          "policy": "Checked",
+          "input": 2147483647,
+          "expected": {
+            "value": null,
+            "exceptionType": "OverflowException",
+            "display": "OverflowException"
+          },
+          "actual": {
+            "value": null,
+            "exceptionType": "OverflowException",
+            "display": "OverflowException"
+          },
+          "fault": {
+            "number": 1,
+            "operation": "Add",
+            "operand": 3,
+            "before": 2147483647,
+            "result": {
+              "value": null,
+              "exceptionType": "OverflowException",
+              "display": "OverflowException"
+            }
+          },
+          "image": "alternating-1-checked.literal.war",
+          "packed": {
+            "value": null,
+            "exceptionType": "OverflowException",
+            "display": "OverflowException"
+          },
+          "run": {
+            "value": null,
+            "exceptionType": "OverflowException",
+            "display": "OverflowException"
+          }
+        },
+        {
+          "fixture": "alternating-1",
+          "policy": "Checked",
+          "input": -134217729,
+          "expected": {
+            "value": -268435452,
+            "exceptionType": null,
+            "display": "-268435452"
+          },
+          "actual": {
+            "value": -268435452,
+            "exceptionType": null,
+            "display": "-268435452"
+          },
+          "fault": null,
+          "image": "alternating-1-checked.literal.war",
+          "packed": {
+            "value": -268435452,
+            "exceptionType": null,
+            "display": "-268435452"
+          },
+          "run": {
+            "value": -268435452,
+            "exceptionType": null,
+            "display": "-268435452"
+          }
+        },
+        {
+          "fixture": "alternating-1",
+          "policy": "Checked",
+          "input": 134217722,
+          "expected": {
+            "value": 268435450,
+            "exceptionType": null,
+            "display": "268435450"
+          },
+          "actual": {
+            "value": 268435450,
+            "exceptionType": null,
+            "display": "268435450"
+          },
+          "fault": null,
+          "image": "alternating-1-checked.literal.war",
+          "packed": {
+            "value": 268435450,
+            "exceptionType": null,
+            "display": "268435450"
+          },
+          "run": {
+            "value": 268435450,
+            "exceptionType": null,
+            "display": "268435450"
+          }
+        },
+        {
+          "fixture": "alternating-1",
+          "policy": "Checked",
+          "input": 134217723,
+          "expected": {
+            "value": 268435452,
+            "exceptionType": null,
+            "display": "268435452"
+          },
+          "actual": {
+            "value": 268435452,
+            "exceptionType": null,
+            "display": "268435452"
+          },
+          "fault": null,
+          "image": "alternating-1-checked.literal.war",
+          "packed": {
+            "value": 268435452,
+            "exceptionType": null,
+            "display": "268435452"
+          },
+          "run": {
+            "value": 268435452,
+            "exceptionType": null,
+            "display": "268435452"
+          }
+        },
+        {
+          "fixture": "alternating-2",
+          "policy": "Checked",
+          "input": 5,
+          "expected": {
+            "value": 38,
+            "exceptionType": null,
+            "display": "38"
+          },
+          "actual": {
+            "value": 38,
+            "exceptionType": null,
+            "display": "38"
+          },
+          "fault": null,
+          "image": "alternating-2-checked.repeat.war",
+          "packed": {
+            "value": 38,
+            "exceptionType": null,
+            "display": "38"
+          },
+          "run": {
+            "value": 38,
+            "exceptionType": null,
+            "display": "38"
+          }
+        },
+        {
+          "fixture": "alternating-2",
+          "policy": "Checked",
+          "input": 0,
+          "expected": {
+            "value": 18,
+            "exceptionType": null,
+            "display": "18"
+          },
+          "actual": {
+            "value": 18,
+            "exceptionType": null,
+            "display": "18"
+          },
+          "fault": null,
+          "image": "alternating-2-checked.repeat.war",
+          "packed": {
+            "value": 18,
+            "exceptionType": null,
+            "display": "18"
+          },
+          "run": {
+            "value": 18,
+            "exceptionType": null,
+            "display": "18"
+          }
+        },
+        {
+          "fixture": "alternating-2",
+          "policy": "Checked",
+          "input": -1,
+          "expected": {
+            "value": 14,
+            "exceptionType": null,
+            "display": "14"
+          },
+          "actual": {
+            "value": 14,
+            "exceptionType": null,
+            "display": "14"
+          },
+          "fault": null,
+          "image": "alternating-2-checked.repeat.war",
+          "packed": {
+            "value": 14,
+            "exceptionType": null,
+            "display": "14"
+          },
+          "run": {
+            "value": 14,
+            "exceptionType": null,
+            "display": "14"
+          }
+        },
+        {
+          "fixture": "alternating-2",
+          "policy": "Checked",
+          "input": -2147483648,
+          "expected": {
+            "value": null,
+            "exceptionType": "OverflowException",
+            "display": "OverflowException"
+          },
+          "actual": {
+            "value": null,
+            "exceptionType": "OverflowException",
+            "display": "OverflowException"
+          },
+          "fault": {
+            "number": 2,
+            "operation": "Multiply",
+            "operand": 2,
+            "before": -2147483645,
+            "result": {
+              "value": null,
+              "exceptionType": "OverflowException",
+              "display": "OverflowException"
+            }
+          },
+          "image": "alternating-2-checked.repeat.war",
+          "packed": {
+            "value": null,
+            "exceptionType": "OverflowException",
+            "display": "OverflowException"
+          },
+          "run": {
+            "value": null,
+            "exceptionType": "OverflowException",
+            "display": "OverflowException"
+          }
+        },
+        {
+          "fixture": "alternating-2",
+          "policy": "Checked",
+          "input": 2147483647,
+          "expected": {
+            "value": null,
+            "exceptionType": "OverflowException",
+            "display": "OverflowException"
+          },
+          "actual": {
+            "value": null,
+            "exceptionType": "OverflowException",
+            "display": "OverflowException"
+          },
+          "fault": {
+            "number": 1,
+            "operation": "Add",
+            "operand": 3,
+            "before": 2147483647,
+            "result": {
+              "value": null,
+              "exceptionType": "OverflowException",
+              "display": "OverflowException"
+            }
+          },
+          "image": "alternating-2-checked.repeat.war",
+          "packed": {
+            "value": null,
+            "exceptionType": "OverflowException",
+            "display": "OverflowException"
+          },
+          "run": {
+            "value": null,
+            "exceptionType": "OverflowException",
+            "display": "OverflowException"
+          }
+        },
+        {
+          "fixture": "alternating-2",
+          "policy": "Checked",
+          "input": -134217729,
+          "expected": {
+            "value": -536870898,
+            "exceptionType": null,
+            "display": "-536870898"
+          },
+          "actual": {
+            "value": -536870898,
+            "exceptionType": null,
+            "display": "-536870898"
+          },
+          "fault": null,
+          "image": "alternating-2-checked.repeat.war",
+          "packed": {
+            "value": -536870898,
+            "exceptionType": null,
+            "display": "-536870898"
+          },
+          "run": {
+            "value": -536870898,
+            "exceptionType": null,
+            "display": "-536870898"
+          }
+        },
+        {
+          "fixture": "alternating-2",
+          "policy": "Checked",
+          "input": 134217722,
+          "expected": {
+            "value": 536870906,
+            "exceptionType": null,
+            "display": "536870906"
+          },
+          "actual": {
+            "value": 536870906,
+            "exceptionType": null,
+            "display": "536870906"
+          },
+          "fault": null,
+          "image": "alternating-2-checked.repeat.war",
+          "packed": {
+            "value": 536870906,
+            "exceptionType": null,
+            "display": "536870906"
+          },
+          "run": {
+            "value": 536870906,
+            "exceptionType": null,
+            "display": "536870906"
+          }
+        },
+        {
+          "fixture": "alternating-2",
+          "policy": "Checked",
+          "input": 134217723,
+          "expected": {
+            "value": 536870910,
+            "exceptionType": null,
+            "display": "536870910"
+          },
+          "actual": {
+            "value": 536870910,
+            "exceptionType": null,
+            "display": "536870910"
+          },
+          "fault": null,
+          "image": "alternating-2-checked.repeat.war",
+          "packed": {
+            "value": 536870910,
+            "exceptionType": null,
+            "display": "536870910"
+          },
+          "run": {
+            "value": 536870910,
+            "exceptionType": null,
+            "display": "536870910"
+          }
+        },
+        {
+          "fixture": "alternating-4",
+          "policy": "Checked",
+          "input": 5,
+          "expected": {
+            "value": 170,
+            "exceptionType": null,
+            "display": "170"
+          },
+          "actual": {
+            "value": 170,
+            "exceptionType": null,
+            "display": "170"
+          },
+          "fault": null,
+          "image": "alternating-4-checked.repeat.war",
+          "packed": {
+            "value": 170,
+            "exceptionType": null,
+            "display": "170"
+          },
+          "run": {
+            "value": 170,
+            "exceptionType": null,
+            "display": "170"
+          }
+        },
+        {
+          "fixture": "alternating-4",
+          "policy": "Checked",
+          "input": 0,
+          "expected": {
+            "value": 90,
+            "exceptionType": null,
+            "display": "90"
+          },
+          "actual": {
+            "value": 90,
+            "exceptionType": null,
+            "display": "90"
+          },
+          "fault": null,
+          "image": "alternating-4-checked.repeat.war",
+          "packed": {
+            "value": 90,
+            "exceptionType": null,
+            "display": "90"
+          },
+          "run": {
+            "value": 90,
+            "exceptionType": null,
+            "display": "90"
+          }
+        },
+        {
+          "fixture": "alternating-4",
+          "policy": "Checked",
+          "input": -1,
+          "expected": {
+            "value": 74,
+            "exceptionType": null,
+            "display": "74"
+          },
+          "actual": {
+            "value": 74,
+            "exceptionType": null,
+            "display": "74"
+          },
+          "fault": null,
+          "image": "alternating-4-checked.repeat.war",
+          "packed": {
+            "value": 74,
+            "exceptionType": null,
+            "display": "74"
+          },
+          "run": {
+            "value": 74,
+            "exceptionType": null,
+            "display": "74"
+          }
+        },
+        {
+          "fixture": "alternating-4",
+          "policy": "Checked",
+          "input": -2147483648,
+          "expected": {
+            "value": null,
+            "exceptionType": "OverflowException",
+            "display": "OverflowException"
+          },
+          "actual": {
+            "value": null,
+            "exceptionType": "OverflowException",
+            "display": "OverflowException"
+          },
+          "fault": {
+            "number": 2,
+            "operation": "Multiply",
+            "operand": 2,
+            "before": -2147483645,
+            "result": {
+              "value": null,
+              "exceptionType": "OverflowException",
+              "display": "OverflowException"
+            }
+          },
+          "image": "alternating-4-checked.repeat.war",
+          "packed": {
+            "value": null,
+            "exceptionType": "OverflowException",
+            "display": "OverflowException"
+          },
+          "run": {
+            "value": null,
+            "exceptionType": "OverflowException",
+            "display": "OverflowException"
+          }
+        },
+        {
+          "fixture": "alternating-4",
+          "policy": "Checked",
+          "input": 2147483647,
+          "expected": {
+            "value": null,
+            "exceptionType": "OverflowException",
+            "display": "OverflowException"
+          },
+          "actual": {
+            "value": null,
+            "exceptionType": "OverflowException",
+            "display": "OverflowException"
+          },
+          "fault": {
+            "number": 1,
+            "operation": "Add",
+            "operand": 3,
+            "before": 2147483647,
+            "result": {
+              "value": null,
+              "exceptionType": "OverflowException",
+              "display": "OverflowException"
+            }
+          },
+          "image": "alternating-4-checked.repeat.war",
+          "packed": {
+            "value": null,
+            "exceptionType": "OverflowException",
+            "display": "OverflowException"
+          },
+          "run": {
+            "value": null,
+            "exceptionType": "OverflowException",
+            "display": "OverflowException"
+          }
+        },
+        {
+          "fixture": "alternating-4",
+          "policy": "Checked",
+          "input": -134217729,
+          "expected": {
+            "value": -2147483574,
+            "exceptionType": null,
+            "display": "-2147483574"
+          },
+          "actual": {
+            "value": -2147483574,
+            "exceptionType": null,
+            "display": "-2147483574"
+          },
+          "fault": null,
+          "image": "alternating-4-checked.repeat.war",
+          "packed": {
+            "value": -2147483574,
+            "exceptionType": null,
+            "display": "-2147483574"
+          },
+          "run": {
+            "value": -2147483574,
+            "exceptionType": null,
+            "display": "-2147483574"
+          }
+        },
+        {
+          "fixture": "alternating-4",
+          "policy": "Checked",
+          "input": 134217722,
+          "expected": {
+            "value": 2147483642,
+            "exceptionType": null,
+            "display": "2147483642"
+          },
+          "actual": {
+            "value": 2147483642,
+            "exceptionType": null,
+            "display": "2147483642"
+          },
+          "fault": null,
+          "image": "alternating-4-checked.repeat.war",
+          "packed": {
+            "value": 2147483642,
+            "exceptionType": null,
+            "display": "2147483642"
+          },
+          "run": {
+            "value": 2147483642,
+            "exceptionType": null,
+            "display": "2147483642"
+          }
+        },
+        {
+          "fixture": "alternating-4",
+          "policy": "Checked",
+          "input": 134217723,
+          "expected": {
+            "value": null,
+            "exceptionType": "OverflowException",
+            "display": "OverflowException"
+          },
+          "actual": {
+            "value": null,
+            "exceptionType": "OverflowException",
+            "display": "OverflowException"
+          },
+          "fault": {
+            "number": 8,
+            "operation": "Multiply",
+            "operand": 2,
+            "before": 1073741829,
+            "result": {
+              "value": null,
+              "exceptionType": "OverflowException",
+              "display": "OverflowException"
+            }
+          },
+          "image": "alternating-4-checked.repeat.war",
+          "packed": {
+            "value": null,
+            "exceptionType": "OverflowException",
+            "display": "OverflowException"
+          },
+          "run": {
+            "value": null,
+            "exceptionType": "OverflowException",
+            "display": "OverflowException"
+          }
+        },
+        {
+          "fixture": "alternating-127",
+          "policy": "Checked",
+          "input": 5,
+          "expected": {
+            "value": null,
+            "exceptionType": "OverflowException",
+            "display": "OverflowException"
+          },
+          "actual": {
+            "value": null,
+            "exceptionType": "OverflowException",
+            "display": "OverflowException"
+          },
+          "fault": {
+            "number": 56,
+            "operation": "Multiply",
+            "operand": 2,
+            "before": 1476395005,
+            "result": {
+              "value": null,
+              "exceptionType": "OverflowException",
+              "display": "OverflowException"
+            }
+          },
+          "image": "alternating-127-checked.repeat.war",
+          "packed": {
+            "value": null,
+            "exceptionType": "OverflowException",
+            "display": "OverflowException"
+          },
+          "run": {
+            "value": null,
+            "exceptionType": "OverflowException",
+            "display": "OverflowException"
+          }
+        },
+        {
+          "fixture": "alternating-127",
+          "policy": "Checked",
+          "input": 0,
+          "expected": {
+            "value": null,
+            "exceptionType": "OverflowException",
+            "display": "OverflowException"
+          },
+          "actual": {
+            "value": null,
+            "exceptionType": "OverflowException",
+            "display": "OverflowException"
+          },
+          "fault": {
+            "number": 58,
+            "operation": "Multiply",
+            "operand": 2,
+            "before": 1610612733,
+            "result": {
+              "value": null,
+              "exceptionType": "OverflowException",
+              "display": "OverflowException"
+            }
+          },
+          "image": "alternating-127-checked.repeat.war",
+          "packed": {
+            "value": null,
+            "exceptionType": "OverflowException",
+            "display": "OverflowException"
+          },
+          "run": {
+            "value": null,
+            "exceptionType": "OverflowException",
+            "display": "OverflowException"
+          }
+        },
+        {
+          "fixture": "alternating-127",
+          "policy": "Checked",
+          "input": -1,
+          "expected": {
+            "value": null,
+            "exceptionType": "OverflowException",
+            "display": "OverflowException"
+          },
+          "actual": {
+            "value": null,
+            "exceptionType": "OverflowException",
+            "display": "OverflowException"
+          },
+          "fault": {
+            "number": 58,
+            "operation": "Multiply",
+            "operand": 2,
+            "before": 1342177277,
+            "result": {
+              "value": null,
+              "exceptionType": "OverflowException",
+              "display": "OverflowException"
+            }
+          },
+          "image": "alternating-127-checked.repeat.war",
+          "packed": {
+            "value": null,
+            "exceptionType": "OverflowException",
+            "display": "OverflowException"
+          },
+          "run": {
+            "value": null,
+            "exceptionType": "OverflowException",
+            "display": "OverflowException"
+          }
+        },
+        {
+          "fixture": "alternating-127",
+          "policy": "Checked",
+          "input": -2147483648,
+          "expected": {
+            "value": null,
+            "exceptionType": "OverflowException",
+            "display": "OverflowException"
+          },
+          "actual": {
+            "value": null,
+            "exceptionType": "OverflowException",
+            "display": "OverflowException"
+          },
+          "fault": {
+            "number": 2,
+            "operation": "Multiply",
+            "operand": 2,
+            "before": -2147483645,
+            "result": {
+              "value": null,
+              "exceptionType": "OverflowException",
+              "display": "OverflowException"
+            }
+          },
+          "image": "alternating-127-checked.repeat.war",
+          "packed": {
+            "value": null,
+            "exceptionType": "OverflowException",
+            "display": "OverflowException"
+          },
+          "run": {
+            "value": null,
+            "exceptionType": "OverflowException",
+            "display": "OverflowException"
+          }
+        },
+        {
+          "fixture": "alternating-127",
+          "policy": "Checked",
+          "input": 2147483647,
+          "expected": {
+            "value": null,
+            "exceptionType": "OverflowException",
+            "display": "OverflowException"
+          },
+          "actual": {
+            "value": null,
+            "exceptionType": "OverflowException",
+            "display": "OverflowException"
+          },
+          "fault": {
+            "number": 1,
+            "operation": "Add",
+            "operand": 3,
+            "before": 2147483647,
+            "result": {
+              "value": null,
+              "exceptionType": "OverflowException",
+              "display": "OverflowException"
+            }
+          },
+          "image": "alternating-127-checked.repeat.war",
+          "packed": {
+            "value": null,
+            "exceptionType": "OverflowException",
+            "display": "OverflowException"
+          },
+          "run": {
+            "value": null,
+            "exceptionType": "OverflowException",
+            "display": "OverflowException"
+          }
+        },
+        {
+          "fixture": "alternating-127",
+          "policy": "Checked",
+          "input": -134217729,
+          "expected": {
+            "value": null,
+            "exceptionType": "OverflowException",
+            "display": "OverflowException"
+          },
+          "actual": {
+            "value": null,
+            "exceptionType": "OverflowException",
+            "display": "OverflowException"
+          },
+          "fault": {
+            "number": 10,
+            "operation": "Multiply",
+            "operand": 2,
+            "before": -2147483571,
+            "result": {
+              "value": null,
+              "exceptionType": "OverflowException",
+              "display": "OverflowException"
+            }
+          },
+          "image": "alternating-127-checked.repeat.war",
+          "packed": {
+            "value": null,
+            "exceptionType": "OverflowException",
+            "display": "OverflowException"
+          },
+          "run": {
+            "value": null,
+            "exceptionType": "OverflowException",
+            "display": "OverflowException"
+          }
+        },
+        {
+          "fixture": "alternating-127",
+          "policy": "Checked",
+          "input": 134217722,
+          "expected": {
+            "value": null,
+            "exceptionType": "OverflowException",
+            "display": "OverflowException"
+          },
+          "actual": {
+            "value": null,
+            "exceptionType": "OverflowException",
+            "display": "OverflowException"
+          },
+          "fault": {
+            "number": 10,
+            "operation": "Multiply",
+            "operand": 2,
+            "before": 2147483645,
+            "result": {
+              "value": null,
+              "exceptionType": "OverflowException",
+              "display": "OverflowException"
+            }
+          },
+          "image": "alternating-127-checked.repeat.war",
+          "packed": {
+            "value": null,
+            "exceptionType": "OverflowException",
+            "display": "OverflowException"
+          },
+          "run": {
+            "value": null,
+            "exceptionType": "OverflowException",
+            "display": "OverflowException"
+          }
+        },
+        {
+          "fixture": "alternating-127",
+          "policy": "Checked",
+          "input": 134217723,
+          "expected": {
+            "value": null,
+            "exceptionType": "OverflowException",
+            "display": "OverflowException"
+          },
+          "actual": {
+            "value": null,
+            "exceptionType": "OverflowException",
+            "display": "OverflowException"
+          },
+          "fault": {
+            "number": 8,
+            "operation": "Multiply",
+            "operand": 2,
+            "before": 1073741829,
+            "result": {
+              "value": null,
+              "exceptionType": "OverflowException",
+              "display": "OverflowException"
+            }
+          },
+          "image": "alternating-127-checked.repeat.war",
+          "packed": {
+            "value": null,
+            "exceptionType": "OverflowException",
+            "display": "OverflowException"
+          },
+          "run": {
+            "value": null,
+            "exceptionType": "OverflowException",
+            "display": "OverflowException"
+          }
+        },
+        {
+          "fixture": "alternating-128",
+          "policy": "Checked",
+          "input": 5,
+          "expected": {
+            "value": null,
+            "exceptionType": "OverflowException",
+            "display": "OverflowException"
+          },
+          "actual": {
+            "value": null,
+            "exceptionType": "OverflowException",
+            "display": "OverflowException"
+          },
+          "fault": {
+            "number": 56,
+            "operation": "Multiply",
+            "operand": 2,
+            "before": 1476395005,
+            "result": {
+              "value": null,
+              "exceptionType": "OverflowException",
+              "display": "OverflowException"
+            }
+          },
+          "image": "alternating-128-checked.repeat.war",
+          "packed": {
+            "value": null,
+            "exceptionType": "OverflowException",
+            "display": "OverflowException"
+          },
+          "run": {
+            "value": null,
+            "exceptionType": "OverflowException",
+            "display": "OverflowException"
+          }
+        },
+        {
+          "fixture": "alternating-128",
+          "policy": "Checked",
+          "input": 0,
+          "expected": {
+            "value": null,
+            "exceptionType": "OverflowException",
+            "display": "OverflowException"
+          },
+          "actual": {
+            "value": null,
+            "exceptionType": "OverflowException",
+            "display": "OverflowException"
+          },
+          "fault": {
+            "number": 58,
+            "operation": "Multiply",
+            "operand": 2,
+            "before": 1610612733,
+            "result": {
+              "value": null,
+              "exceptionType": "OverflowException",
+              "display": "OverflowException"
+            }
+          },
+          "image": "alternating-128-checked.repeat.war",
+          "packed": {
+            "value": null,
+            "exceptionType": "OverflowException",
+            "display": "OverflowException"
+          },
+          "run": {
+            "value": null,
+            "exceptionType": "OverflowException",
+            "display": "OverflowException"
+          }
+        },
+        {
+          "fixture": "alternating-128",
+          "policy": "Checked",
+          "input": -1,
+          "expected": {
+            "value": null,
+            "exceptionType": "OverflowException",
+            "display": "OverflowException"
+          },
+          "actual": {
+            "value": null,
+            "exceptionType": "OverflowException",
+            "display": "OverflowException"
+          },
+          "fault": {
+            "number": 58,
+            "operation": "Multiply",
+            "operand": 2,
+            "before": 1342177277,
+            "result": {
+              "value": null,
+              "exceptionType": "OverflowException",
+              "display": "OverflowException"
+            }
+          },
+          "image": "alternating-128-checked.repeat.war",
+          "packed": {
+            "value": null,
+            "exceptionType": "OverflowException",
+            "display": "OverflowException"
+          },
+          "run": {
+            "value": null,
+            "exceptionType": "OverflowException",
+            "display": "OverflowException"
+          }
+        },
+        {
+          "fixture": "alternating-128",
+          "policy": "Checked",
+          "input": -2147483648,
+          "expected": {
+            "value": null,
+            "exceptionType": "OverflowException",
+            "display": "OverflowException"
+          },
+          "actual": {
+            "value": null,
+            "exceptionType": "OverflowException",
+            "display": "OverflowException"
+          },
+          "fault": {
+            "number": 2,
+            "operation": "Multiply",
+            "operand": 2,
+            "before": -2147483645,
+            "result": {
+              "value": null,
+              "exceptionType": "OverflowException",
+              "display": "OverflowException"
+            }
+          },
+          "image": "alternating-128-checked.repeat.war",
+          "packed": {
+            "value": null,
+            "exceptionType": "OverflowException",
+            "display": "OverflowException"
+          },
+          "run": {
+            "value": null,
+            "exceptionType": "OverflowException",
+            "display": "OverflowException"
+          }
+        },
+        {
+          "fixture": "alternating-128",
+          "policy": "Checked",
+          "input": 2147483647,
+          "expected": {
+            "value": null,
+            "exceptionType": "OverflowException",
+            "display": "OverflowException"
+          },
+          "actual": {
+            "value": null,
+            "exceptionType": "OverflowException",
+            "display": "OverflowException"
+          },
+          "fault": {
+            "number": 1,
+            "operation": "Add",
+            "operand": 3,
+            "before": 2147483647,
+            "result": {
+              "value": null,
+              "exceptionType": "OverflowException",
+              "display": "OverflowException"
+            }
+          },
+          "image": "alternating-128-checked.repeat.war",
+          "packed": {
+            "value": null,
+            "exceptionType": "OverflowException",
+            "display": "OverflowException"
+          },
+          "run": {
+            "value": null,
+            "exceptionType": "OverflowException",
+            "display": "OverflowException"
+          }
+        },
+        {
+          "fixture": "alternating-128",
+          "policy": "Checked",
+          "input": -134217729,
+          "expected": {
+            "value": null,
+            "exceptionType": "OverflowException",
+            "display": "OverflowException"
+          },
+          "actual": {
+            "value": null,
+            "exceptionType": "OverflowException",
+            "display": "OverflowException"
+          },
+          "fault": {
+            "number": 10,
+            "operation": "Multiply",
+            "operand": 2,
+            "before": -2147483571,
+            "result": {
+              "value": null,
+              "exceptionType": "OverflowException",
+              "display": "OverflowException"
+            }
+          },
+          "image": "alternating-128-checked.repeat.war",
+          "packed": {
+            "value": null,
+            "exceptionType": "OverflowException",
+            "display": "OverflowException"
+          },
+          "run": {
+            "value": null,
+            "exceptionType": "OverflowException",
+            "display": "OverflowException"
+          }
+        },
+        {
+          "fixture": "alternating-128",
+          "policy": "Checked",
+          "input": 134217722,
+          "expected": {
+            "value": null,
+            "exceptionType": "OverflowException",
+            "display": "OverflowException"
+          },
+          "actual": {
+            "value": null,
+            "exceptionType": "OverflowException",
+            "display": "OverflowException"
+          },
+          "fault": {
+            "number": 10,
+            "operation": "Multiply",
+            "operand": 2,
+            "before": 2147483645,
+            "result": {
+              "value": null,
+              "exceptionType": "OverflowException",
+              "display": "OverflowException"
+            }
+          },
+          "image": "alternating-128-checked.repeat.war",
+          "packed": {
+            "value": null,
+            "exceptionType": "OverflowException",
+            "display": "OverflowException"
+          },
+          "run": {
+            "value": null,
+            "exceptionType": "OverflowException",
+            "display": "OverflowException"
+          }
+        },
+        {
+          "fixture": "alternating-128",
+          "policy": "Checked",
+          "input": 134217723,
+          "expected": {
+            "value": null,
+            "exceptionType": "OverflowException",
+            "display": "OverflowException"
+          },
+          "actual": {
+            "value": null,
+            "exceptionType": "OverflowException",
+            "display": "OverflowException"
+          },
+          "fault": {
+            "number": 8,
+            "operation": "Multiply",
+            "operand": 2,
+            "before": 1073741829,
+            "result": {
+              "value": null,
+              "exceptionType": "OverflowException",
+              "display": "OverflowException"
+            }
+          },
+          "image": "alternating-128-checked.repeat.war",
+          "packed": {
+            "value": null,
+            "exceptionType": "OverflowException",
+            "display": "OverflowException"
+          },
+          "run": {
+            "value": null,
+            "exceptionType": "OverflowException",
+            "display": "OverflowException"
+          }
+        },
+        {
+          "fixture": "interrupted",
+          "policy": "Checked",
+          "input": 5,
+          "expected": {
+            "value": 174,
+            "exceptionType": null,
+            "display": "174"
+          },
+          "actual": {
+            "value": 174,
+            "exceptionType": null,
+            "display": "174"
+          },
+          "fault": null,
+          "image": "interrupted-checked.literal.war",
+          "packed": {
+            "value": 174,
+            "exceptionType": null,
+            "display": "174"
+          },
+          "run": {
+            "value": 174,
+            "exceptionType": null,
+            "display": "174"
+          }
+        },
+        {
+          "fixture": "interrupted",
+          "policy": "Checked",
+          "input": 0,
+          "expected": {
+            "value": 94,
+            "exceptionType": null,
+            "display": "94"
+          },
+          "actual": {
+            "value": 94,
+            "exceptionType": null,
+            "display": "94"
+          },
+          "fault": null,
+          "image": "interrupted-checked.literal.war",
+          "packed": {
+            "value": 94,
+            "exceptionType": null,
+            "display": "94"
+          },
+          "run": {
+            "value": 94,
+            "exceptionType": null,
+            "display": "94"
+          }
+        },
+        {
+          "fixture": "interrupted",
+          "policy": "Checked",
+          "input": -1,
+          "expected": {
+            "value": 78,
+            "exceptionType": null,
+            "display": "78"
+          },
+          "actual": {
+            "value": 78,
+            "exceptionType": null,
+            "display": "78"
+          },
+          "fault": null,
+          "image": "interrupted-checked.literal.war",
+          "packed": {
+            "value": 78,
+            "exceptionType": null,
+            "display": "78"
+          },
+          "run": {
+            "value": 78,
+            "exceptionType": null,
+            "display": "78"
+          }
+        },
+        {
+          "fixture": "interrupted",
+          "policy": "Checked",
+          "input": -2147483648,
+          "expected": {
+            "value": null,
+            "exceptionType": "OverflowException",
+            "display": "OverflowException"
+          },
+          "actual": {
+            "value": null,
+            "exceptionType": "OverflowException",
+            "display": "OverflowException"
+          },
+          "fault": {
+            "number": 2,
+            "operation": "Multiply",
+            "operand": 2,
+            "before": -2147483645,
+            "result": {
+              "value": null,
+              "exceptionType": "OverflowException",
+              "display": "OverflowException"
+            }
+          },
+          "image": "interrupted-checked.literal.war",
+          "packed": {
+            "value": null,
+            "exceptionType": "OverflowException",
+            "display": "OverflowException"
+          },
+          "run": {
+            "value": null,
+            "exceptionType": "OverflowException",
+            "display": "OverflowException"
+          }
+        },
+        {
+          "fixture": "interrupted",
+          "policy": "Checked",
+          "input": 2147483647,
+          "expected": {
+            "value": null,
+            "exceptionType": "OverflowException",
+            "display": "OverflowException"
+          },
+          "actual": {
+            "value": null,
+            "exceptionType": "OverflowException",
+            "display": "OverflowException"
+          },
+          "fault": {
+            "number": 1,
+            "operation": "Add",
+            "operand": 3,
+            "before": 2147483647,
+            "result": {
+              "value": null,
+              "exceptionType": "OverflowException",
+              "display": "OverflowException"
+            }
+          },
+          "image": "interrupted-checked.literal.war",
+          "packed": {
+            "value": null,
+            "exceptionType": "OverflowException",
+            "display": "OverflowException"
+          },
+          "run": {
+            "value": null,
+            "exceptionType": "OverflowException",
+            "display": "OverflowException"
+          }
+        },
+        {
+          "fixture": "interrupted",
+          "policy": "Checked",
+          "input": -134217729,
+          "expected": {
+            "value": -2147483570,
+            "exceptionType": null,
+            "display": "-2147483570"
+          },
+          "actual": {
+            "value": -2147483570,
+            "exceptionType": null,
+            "display": "-2147483570"
+          },
+          "fault": null,
+          "image": "interrupted-checked.literal.war",
+          "packed": {
+            "value": -2147483570,
+            "exceptionType": null,
+            "display": "-2147483570"
+          },
+          "run": {
+            "value": -2147483570,
+            "exceptionType": null,
+            "display": "-2147483570"
+          }
+        },
+        {
+          "fixture": "interrupted",
+          "policy": "Checked",
+          "input": 134217722,
+          "expected": {
+            "value": 2147483646,
+            "exceptionType": null,
+            "display": "2147483646"
+          },
+          "actual": {
+            "value": 2147483646,
+            "exceptionType": null,
+            "display": "2147483646"
+          },
+          "fault": null,
+          "image": "interrupted-checked.literal.war",
+          "packed": {
+            "value": 2147483646,
+            "exceptionType": null,
+            "display": "2147483646"
+          },
+          "run": {
+            "value": 2147483646,
+            "exceptionType": null,
+            "display": "2147483646"
+          }
+        },
+        {
+          "fixture": "interrupted",
+          "policy": "Checked",
+          "input": 134217723,
+          "expected": {
+            "value": null,
+            "exceptionType": "OverflowException",
+            "display": "OverflowException"
+          },
+          "actual": {
+            "value": null,
+            "exceptionType": "OverflowException",
+            "display": "OverflowException"
+          },
+          "fault": {
+            "number": 9,
+            "operation": "Multiply",
+            "operand": 2,
+            "before": 1073741831,
+            "result": {
+              "value": null,
+              "exceptionType": "OverflowException",
+              "display": "OverflowException"
+            }
+          },
+          "image": "interrupted-checked.literal.war",
+          "packed": {
+            "value": null,
+            "exceptionType": "OverflowException",
+            "display": "OverflowException"
+          },
+          "run": {
+            "value": null,
+            "exceptionType": "OverflowException",
+            "display": "OverflowException"
+          }
+        },
+        {
+          "fixture": "homogeneous-128",
+          "policy": "Checked",
+          "input": 5,
+          "expected": {
+            "value": 389,
+            "exceptionType": null,
+            "display": "389"
+          },
+          "actual": {
+            "value": 389,
+            "exceptionType": null,
+            "display": "389"
+          },
+          "fault": null,
+          "image": "homogeneous-128-checked.repeat.war",
+          "packed": {
+            "value": 389,
+            "exceptionType": null,
+            "display": "389"
+          },
+          "run": {
+            "value": 389,
+            "exceptionType": null,
+            "display": "389"
+          }
+        },
+        {
+          "fixture": "homogeneous-128",
+          "policy": "Checked",
+          "input": 0,
+          "expected": {
+            "value": 384,
+            "exceptionType": null,
+            "display": "384"
+          },
+          "actual": {
+            "value": 384,
+            "exceptionType": null,
+            "display": "384"
+          },
+          "fault": null,
+          "image": "homogeneous-128-checked.repeat.war",
+          "packed": {
+            "value": 384,
+            "exceptionType": null,
+            "display": "384"
+          },
+          "run": {
+            "value": 384,
+            "exceptionType": null,
+            "display": "384"
+          }
+        },
+        {
+          "fixture": "homogeneous-128",
+          "policy": "Checked",
+          "input": -1,
+          "expected": {
+            "value": 383,
+            "exceptionType": null,
+            "display": "383"
+          },
+          "actual": {
+            "value": 383,
+            "exceptionType": null,
+            "display": "383"
+          },
+          "fault": null,
+          "image": "homogeneous-128-checked.repeat.war",
+          "packed": {
+            "value": 383,
+            "exceptionType": null,
+            "display": "383"
+          },
+          "run": {
+            "value": 383,
+            "exceptionType": null,
+            "display": "383"
+          }
+        },
+        {
+          "fixture": "homogeneous-128",
+          "policy": "Checked",
+          "input": -2147483648,
+          "expected": {
+            "value": -2147483264,
+            "exceptionType": null,
+            "display": "-2147483264"
+          },
+          "actual": {
+            "value": -2147483264,
+            "exceptionType": null,
+            "display": "-2147483264"
+          },
+          "fault": null,
+          "image": "homogeneous-128-checked.repeat.war",
+          "packed": {
+            "value": -2147483264,
+            "exceptionType": null,
+            "display": "-2147483264"
+          },
+          "run": {
+            "value": -2147483264,
+            "exceptionType": null,
+            "display": "-2147483264"
+          }
+        },
+        {
+          "fixture": "homogeneous-128",
+          "policy": "Checked",
+          "input": 2147483647,
+          "expected": {
+            "value": null,
+            "exceptionType": "OverflowException",
+            "display": "OverflowException"
+          },
+          "actual": {
+            "value": null,
+            "exceptionType": "OverflowException",
+            "display": "OverflowException"
+          },
+          "fault": {
+            "number": 1,
+            "operation": "Add",
+            "operand": 3,
+            "before": 2147483647,
+            "result": {
+              "value": null,
+              "exceptionType": "OverflowException",
+              "display": "OverflowException"
+            }
+          },
+          "image": "homogeneous-128-checked.repeat.war",
+          "packed": {
+            "value": null,
+            "exceptionType": "OverflowException",
+            "display": "OverflowException"
+          },
+          "run": {
+            "value": null,
+            "exceptionType": "OverflowException",
+            "display": "OverflowException"
+          }
+        },
+        {
+          "fixture": "homogeneous-128",
+          "policy": "Checked",
+          "input": -134217729,
+          "expected": {
+            "value": -134217345,
+            "exceptionType": null,
+            "display": "-134217345"
+          },
+          "actual": {
+            "value": -134217345,
+            "exceptionType": null,
+            "display": "-134217345"
+          },
+          "fault": null,
+          "image": "homogeneous-128-checked.repeat.war",
+          "packed": {
+            "value": -134217345,
+            "exceptionType": null,
+            "display": "-134217345"
+          },
+          "run": {
+            "value": -134217345,
+            "exceptionType": null,
+            "display": "-134217345"
+          }
+        },
+        {
+          "fixture": "homogeneous-128",
+          "policy": "Checked",
+          "input": 134217722,
+          "expected": {
+            "value": 134218106,
+            "exceptionType": null,
+            "display": "134218106"
+          },
+          "actual": {
+            "value": 134218106,
+            "exceptionType": null,
+            "display": "134218106"
+          },
+          "fault": null,
+          "image": "homogeneous-128-checked.repeat.war",
+          "packed": {
+            "value": 134218106,
+            "exceptionType": null,
+            "display": "134218106"
+          },
+          "run": {
+            "value": 134218106,
+            "exceptionType": null,
+            "display": "134218106"
+          }
+        },
+        {
+          "fixture": "homogeneous-128",
+          "policy": "Checked",
+          "input": 134217723,
+          "expected": {
+            "value": 134218107,
+            "exceptionType": null,
+            "display": "134218107"
+          },
+          "actual": {
+            "value": 134218107,
+            "exceptionType": null,
+            "display": "134218107"
+          },
+          "fault": null,
+          "image": "homogeneous-128-checked.repeat.war",
+          "packed": {
+            "value": 134218107,
+            "exceptionType": null,
+            "display": "134218107"
+          },
+          "run": {
+            "value": 134218107,
+            "exceptionType": null,
+            "display": "134218107"
+          }
+        }
+      ],
+      "rejections": [
+        {
+          "probe": "truncated-at-0",
+          "hex": "",
+          "rejected": true
+        },
+        {
+          "probe": "truncated-at-1",
+          "hex": "57",
+          "rejected": true
+        },
+        {
+          "probe": "truncated-at-2",
+          "hex": "5741",
+          "rejected": true
+        },
+        {
+          "probe": "truncated-at-3",
+          "hex": "574152",
+          "rejected": true
+        },
+        {
+          "probe": "truncated-at-4",
+          "hex": "57415201",
+          "rejected": true
+        },
+        {
+          "probe": "truncated-at-5",
+          "hex": "5741520100",
+          "rejected": true
+        },
+        {
+          "probe": "truncated-at-6",
+          "hex": "574152010001",
+          "rejected": true
+        },
+        {
+          "probe": "truncated-at-7",
+          "hex": "57415201000104",
+          "rejected": true
+        },
+        {
+          "probe": "truncated-at-8",
+          "hex": "5741520100010402",
+          "rejected": true
+        },
+        {
+          "probe": "truncated-at-9",
+          "hex": "574152010001040201",
+          "rejected": true
+        },
+        {
+          "probe": "truncated-at-10",
+          "hex": "57415201000104020106",
+          "rejected": true
+        },
+        {
+          "probe": "truncated-at-11",
+          "hex": "5741520100010402010602",
+          "rejected": true
+        },
+        {
+          "probe": "unknown-mode",
+          "hex": "574152010002040201060204",
+          "rejected": true
+        },
+        {
+          "probe": "oversize-count",
+          "hex": "57415201000181200201060204",
+          "rejected": true
+        },
+        {
+          "probe": "expansion-over-limit",
+          "hex": "57415201000180200201060204",
+          "rejected": true
+        },
+        {
+          "probe": "overlong-count",
+          "hex": "57415201000184000201060204",
+          "rejected": true
+        },
+        {
+          "probe": "empty-body",
+          "hex": "5741520100010400",
+          "rejected": true
+        },
+        {
+          "probe": "oversize-body",
+          "hex": "57415201000104812001060204",
+          "rejected": true
+        },
+        {
+          "probe": "unknown-body-operation",
+          "hex": "57415201000104027F060204",
+          "rejected": true
+        },
+        {
+          "probe": "trailing-byte",
+          "hex": "57415201000104020106020400",
+          "rejected": true
+        }
+      ],
+      "sizeAccounting": {
+        "commonHost": ".NET 10 with the Weightless packed v1 interpreter and 0007/v3 run codec.",
+        "deployedPrograms": 16,
+        "repeatSupport": 3199,
+        "wasSupport": 5173,
+        "explicitImageOnly": {
+          "baselineBytes": 2746,
+          "candidateBytes": 206,
+          "bytesSaved": 2540,
+          "percentSaved": 92.5,
+          "change": "shrink"
+        },
+        "explicitWithSupport": {
+          "baselineBytes": 2746,
+          "candidateBytes": 3405,
+          "bytesSaved": -659,
+          "percentSaved": -24,
+          "change": "growth"
+        },
+        "graphImageOnly": {
+          "baselineBytes": 5868,
+          "candidateBytes": 206,
+          "bytesSaved": 5662,
+          "percentSaved": 96.49,
+          "change": "shrink"
+        },
+        "graphWithSupport": {
+          "baselineBytes": 5868,
+          "candidateBytes": 8578,
+          "bytesSaved": -2710,
+          "percentSaved": -46.18,
+          "change": "growth"
+        }
+      }
+    }
+  }
+}
